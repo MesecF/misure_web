@@ -218,7 +218,14 @@
   function requestFailed(event, offline) {
     const source = event.detail.elt;
     if (source === form) {
-      showError(offline ? message.dataset.saveOffline : message.dataset.saveError);
+      if (offline) {
+        showError(message.dataset.saveOffline);
+      } else if (event.detail.xhr.status === 403) {
+        // Refused (page out of date, see csrf.js): saving again would be refused again
+        showError(message.dataset.saveRefused);
+      } else {
+        showError(message.dataset.saveError);
+      }
       const inputs = elementInputs();
       focusAndSelect(inputs[inputs.length - 1]);
     } else if (source === barcode) {

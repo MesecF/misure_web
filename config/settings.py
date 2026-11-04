@@ -156,6 +156,8 @@ STORAGES = {
 # Django through X-Forwarded-Proto; cookies are only sent over HTTPS
 
 CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
+# Translated "page out of date" page instead of Django's technical one
+CSRF_FAILURE_VIEW = 'config.views.csrf_failure'
 
 if os.environ.get('DJANGO_HTTPS', 'False') == 'True':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

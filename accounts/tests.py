@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.http import HttpResponse
-from django.test import RequestFactory, TestCase
+from django.test import Client, RequestFactory, TestCase
 from django.urls import reverse
 from django.utils import timezone
 from django.views import View
@@ -217,6 +217,45 @@ class LoginFlowTests(TestCase):
         self.client.post(reverse('set_language'), {'language': 'hr', 'next': '/'})
         response = self.login(self.tenant_b, 'admin', 'pw-a')
         self.assertContains(response, 'Neispravna tvrtka, korisničko ime ili lozinka.')
+
+
+class OutdatedPageTests(TestCase):
+    """
+    A page loaded before a new login in another tab of the same browser has an outdated CSRF token.
+    (Opening the login page while logged in does not log in again: it redirects.)
+    """
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.tenant = Tenant.objects.create(code='A', name='Company A')
+        User.objects.create_user('operator', password='pw-op', tenant=cls.tenant, role='user')
+
+    def setUp(self):
+        self.client = Client(enforce_csrf_checks=True)
+
+    def login(self):
+        page = self.client.get(reverse('login'))
+        return self.client.post(reverse('login'), {
+            'tenant': self.tenant.pk, 'username': 'operator', 'password': 'pw-op',
+            'csrfmiddlewaretoken': page.context['csrf_token'],
+        })
+
+    def test_login_in_another_tab_makes_old_page_token_outdated(self):
+        self.login()
+        old_token = self.client.get(reverse('measurements:entry')).context['csrf_token']
+        # Another tab: log out and in again; the token in the cookie is replaced
+        self.client.post(reverse('logout'), {'csrfmiddlewaretoken': self.client.cookies['csrftoken'].value})
+        self.login()
+        post = {'employee_number': '5', 'barcode': '', 'csrfmiddlewaretoken': old_token}
+        response = self.client.post(reverse('measurements:entry'), post)
+        self.assertEqual(response.status_code, 403)
+        self.assertContains(response, 'Page out of date', status_code=403)
+        # The token from the cookie (sent by static/js/csrf.js) is accepted
+        post['csrfmiddlewaretoken'] = self.client.cookies['csrftoken'].value
+        self.assertEqual(self.client.post(reverse('measurements:entry'), post).status_code, 200)
+
+    def test_pages_load_the_token_script(self):
+        self.assertContains(self.client.get(reverse('login')), 'js/csrf.js')
 
 
 class TenantMixinTests(TestCase):

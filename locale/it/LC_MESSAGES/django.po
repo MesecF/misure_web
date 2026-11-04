@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 15:31+0100\n"
+"POT-Creation-Date: 2026-11-04 10:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -163,6 +163,27 @@ msgstr "accesso non riuscito"
 #: accounts/models.py:131
 msgid "login failures"
 msgstr "accessi non riusciti"
+
+#: catalog/deletion.py:48 catalog/deletion.py:73
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measurements. You can "
+"deactivate it."
+msgstr "\"%(record)s\" non si può eliminare perché ha misurazioni. Si può disattivare."
+
+#: catalog/deletion.py:58
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measured values. You can "
+"deactivate it."
+msgstr "\"%(record)s\" non si può eliminare perché ha valori misurati. Si può disattivare."
+
+#: catalog/deletion.py:76
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has articles. Delete the "
+"articles first."
+msgstr "\"%(record)s\" non si può eliminare perché ha articoli. Eliminare prima gli articoli."
 
 #: catalog/export.py:10
 msgid "Yes"
@@ -445,7 +466,7 @@ msgstr "elementi della categoria"
 msgid "Belongs to a different tenant."
 msgstr "Appartiene a un'altra azienda."
 
-#: catalog/views.py:21
+#: catalog/views.py:24
 msgid ""
 "The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
 "delimited)\" or \"CSV UTF-8\" and try again."
@@ -453,44 +474,54 @@ msgstr ""
 "Il file non può essere letto come CSV. Salvarlo da Excel come \"CSV "
 "(delimitato dal separatore di elenco)\" o \"CSV UTF-8\" e riprovare."
 
-#: catalog/views.py:27
+#: catalog/views.py:30
 #, python-format
 msgid "\"%(record)s\" saved."
 msgstr "\"%(record)s\" salvato."
 
-#: catalog/views.py:44
+#: catalog/views.py:47
 #, python-format
 msgid "\"%(record)s\" activated."
 msgstr "\"%(record)s\" attivato."
 
-#: catalog/views.py:46
+#: catalog/views.py:49
 #, python-format
 msgid "\"%(record)s\" deactivated."
 msgstr "\"%(record)s\" disattivato."
 
-#: catalog/views.py:113 templates/base.html:33
+#: catalog/views.py:69
+#, python-format
+msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
+msgstr "\"%(record)s\" non si può eliminare perché è usato nelle misurazioni."
+
+#: catalog/views.py:72
+#, python-format
+msgid "\"%(record)s\" deleted."
+msgstr "\"%(record)s\" eliminato."
+
+#: catalog/views.py:151 templates/base.html:33
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
 msgid "Elements"
 msgstr "Elementi"
 
-#: catalog/views.py:169
+#: catalog/views.py:213
 #, python-format
 msgid "\"%(element)s\" added."
 msgstr "\"%(element)s\" aggiunto."
 
-#: catalog/views.py:191
+#: catalog/views.py:235
 #, python-format
 msgid "\"%(element)s\" saved."
 msgstr "\"%(element)s\" salvato."
 
-#: catalog/views.py:203
+#: catalog/views.py:247
 #, python-format
 msgid "\"%(element)s\" removed from the category."
 msgstr "\"%(element)s\" rimosso dalla categoria."
 
-#: catalog/views.py:252 templates/base.html:34
+#: catalog/views.py:296 templates/base.html:34
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Articoli"
@@ -666,9 +697,23 @@ msgstr "Accesso negato"
 msgid "This page is available only to the company administrator."
 msgstr "Questa pagina è disponibile solo per l'amministratore dell'azienda."
 
-#: templates/403.html:9
+#: templates/403.html:9 templates/403_csrf.html:10
 msgid "Back to start page"
 msgstr "Torna alla pagina iniziale"
+
+#: templates/403_csrf.html:4 templates/403_csrf.html:7
+msgid "Page out of date"
+msgstr "Pagina non aggiornata"
+
+#: templates/403_csrf.html:8
+msgid ""
+"The page was out of date (for example, someone logged in in another tab or "
+"window of this browser), so nothing was saved or changed."
+msgstr "La pagina non era aggiornata (ad esempio qualcuno ha effettuato l'accesso in un'altra scheda o finestra di questo browser), quindi non è stato salvato né modificato nulla."
+
+#: templates/403_csrf.html:9
+msgid "Go back, refresh the page (F5) and try again."
+msgstr "Tornare indietro, aggiornare la pagina (F5) e riprovare."
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:30
 msgid "Log in"
@@ -712,7 +757,7 @@ msgstr "Nuovo articolo"
 #: templates/catalog/article_form.html:15
 #: templates/catalog/category_elements.html:36
 #: templates/catalog/category_form.html:15
-#: templates/catalog/element_form.html:15 templates/measurements/entry.html:69
+#: templates/catalog/element_form.html:15 templates/measurements/entry.html:70
 msgid "Save"
 msgstr "Salva"
 
@@ -852,27 +897,32 @@ msgstr "Tutti"
 msgid "Edit"
 msgstr "Modifica"
 
-#: templates/catalog/article_list.html:78
+#: templates/catalog/article_list.html:77
+#, python-format
+msgid "Delete article %(record)s for good? This cannot be undone."
+msgstr "Eliminare definitivamente l'articolo %(record)s? L'operazione non si può annullare."
+
+#: templates/catalog/article_list.html:83
 msgid "No articles found."
 msgstr "Nessun articolo trovato."
 
-#: templates/catalog/article_list.html:85
+#: templates/catalog/article_list.html:90
 #: templates/measurements/measurement_list.html:125
 msgid "Pages"
 msgstr "Pagine"
 
-#: templates/catalog/article_list.html:87
+#: templates/catalog/article_list.html:92
 #: templates/measurements/measurement_list.html:128
 #, python-format
 msgid "%(start)s–%(end)s of %(total)s"
 msgstr "%(start)s–%(end)s di %(total)s"
 
-#: templates/catalog/article_list.html:91
+#: templates/catalog/article_list.html:96
 #: templates/measurements/measurement_list.html:134
 msgid "Previous"
 msgstr "Precedente"
 
-#: templates/catalog/article_list.html:95
+#: templates/catalog/article_list.html:100
 #: templates/measurements/measurement_list.html:138
 msgid "Next"
 msgstr "Successiva"
@@ -942,7 +992,14 @@ msgstr "Modifica categoria"
 msgid "New category"
 msgstr "Nuova categoria"
 
-#: templates/catalog/category_list.html:42
+#: templates/catalog/category_list.html:41
+#, python-format
+msgid ""
+"Delete category %(record)s for good? Its list of elements is deleted too. "
+"This cannot be undone."
+msgstr "Eliminare definitivamente la categoria %(record)s? Viene eliminato anche il suo elenco di elementi. L'operazione non si può annullare."
+
+#: templates/catalog/category_list.html:47
 msgid "No categories yet."
 msgstr "Nessuna categoria."
 
@@ -982,6 +1039,18 @@ msgid "Rows with errors are skipped and listed."
 msgstr "Le righe con errori vengono saltate ed elencate."
 
 #: templates/catalog/element_list.html:67
+#, python-format
+msgid ""
+"Delete element %(record)s for good? It is also removed from its categories. "
+"This cannot be undone."
+msgstr "Eliminare definitivamente l'elemento %(record)s? Viene tolto anche dalle sue categorie. L'operazione non si può annullare."
+
+#: templates/catalog/element_list.html:69
+#, python-format
+msgid "Delete element %(record)s for good? This cannot be undone."
+msgstr "Eliminare definitivamente l'elemento %(record)s? L'operazione non si può annullare."
+
+#: templates/catalog/element_list.html:76
 msgid "No elements found."
 msgstr "Nessun elemento trovato."
 
@@ -1006,17 +1075,23 @@ msgstr ""
 
 #: templates/measurements/entry.html:47
 msgid ""
+"The page is out of date: the measurement was NOT saved. Note the values, "
+"refresh the page (F5) and enter them again."
+msgstr "La pagina non è aggiornata: la misurazione NON è stata salvata. Annotare i valori, aggiornare la pagina (F5) e inserirli di nuovo."
+
+#: templates/measurements/entry.html:48
+msgid ""
 "No connection to the server: the measurement was NOT saved. Check the "
 "connection and save again."
 msgstr ""
 "Nessuna connessione al server: la misurazione NON è stata salvata. "
 "Controllare la connessione e salvare di nuovo."
 
-#: templates/measurements/entry.html:48
+#: templates/measurements/entry.html:49
 msgid "Server error: the article could not be loaded. Please try again."
 msgstr "Errore del server: impossibile caricare l'articolo. Riprovare."
 
-#: templates/measurements/entry.html:49
+#: templates/measurements/entry.html:50
 msgid ""
 "No connection to the server: the article could not be loaded. Check the "
 "connection and try again."
@@ -1024,15 +1099,15 @@ msgstr ""
 "Nessuna connessione al server: impossibile caricare l'articolo. Controllare "
 "la connessione e riprovare."
 
-#: templates/measurements/entry.html:58
+#: templates/measurements/entry.html:59
 msgid "Save measurement?"
 msgstr "Salvare la misurazione?"
 
-#: templates/measurements/entry.html:62
+#: templates/measurements/entry.html:63
 msgid "No values entered."
 msgstr "Nessun valore inserito."
 
-#: templates/measurements/entry.html:66
+#: templates/measurements/entry.html:67
 msgid "Back"
 msgstr "Indietro"
 
@@ -1152,6 +1227,10 @@ msgstr "Creato da %(user)s, %(date)s."
 #, python-format
 msgid "Last changed by %(user)s, %(date)s."
 msgstr "Ultima modifica di %(user)s, %(date)s."
+
+#: templates/partials/delete_button.html:10
+msgid "Delete"
+msgstr "Elimina"
 
 #: templates/partials/download_script.html:3
 msgid "Preparing file…"

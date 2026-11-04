@@ -72,6 +72,11 @@
               <a href="{% url 'catalog:article_update' article.pk %}" class="btn btn-sm btn-outline-primary">{% translate 'Edit' %}</a>
               {% url 'catalog:article_toggle_active' article.pk as action %}
               {% include 'partials/toggle_active.html' with record=article action=action %}
+              {% if not article.is_used %}
+                {% url 'catalog:article_delete' article.pk as delete_action %}
+                {% blocktranslate asvar confirm with record=article %}Delete article {{ record }} for good? This cannot be undone.{% endblocktranslate %}
+                {% include 'partials/delete_button.html' with action=delete_action confirm=confirm %}
+              {% endif %}
             </td>
           </tr>
         {% empty %}

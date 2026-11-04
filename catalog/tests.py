@@ -5,6 +5,7 @@ from django.db import connection
 from django.test import SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import timezone
 from openpyxl import load_workbook
 
 from accounts.models import Tenant, User
@@ -561,3 +562,125 @@ class UsedRecordLockTests(CatalogTestCase):
         self.client.post(url, {'code': 'ADIDAS', 'name': 'Nike shoes'})
         self.category_a.refresh_from_db()
         self.assertEqual((self.category_a.code, self.category_a.name), ('NIKE', 'Nike shoes'))
+
+
+class DeleteTests(CatalogTestCase):
+    """Deleting records that were never used in measurements; deleted measurements do not count."""
+
+    def setUp(self):
+        super().setUp()
+        self.element = Element.objects.create(tenant=self.tenant_a, code='L1', name='Length', unit='cm',
+                                              created_by=self.admin_a)
+        self.other_element = Element.objects.create(tenant=self.tenant_a, code='W1', name='Width', unit='cm',
+                                                    created_by=self.admin_a)
+        self.article = Article.objects.create(tenant=self.tenant_a, code='A1', color='BLACK', size='M',
+                                              category=self.category_a, barcode='4006381333931',
+                                              created_by=self.admin_a)
+
+    def measure(self, *elements, deleted=False):
+        measurement = Measurement(tenant=self.tenant_a, article=self.article, employee_number=1,
+                                  created_by=self.admin_a, deleted_at=timezone.now() if deleted else None)
+        measurement.copy_article_data()
+        measurement.save()
+        for element in elements:
+            value = MeasurementValue(measurement=measurement, element=element, value='12.5')
+            value.copy_element_data()
+            value.save()
+        return measurement
+
+    def link(self, category, element, sort_order=10):
+        return CategoryElement.objects.create(tenant=self.tenant_a, category=category, element=element,
+                                              sort_order=sort_order, created_by=self.admin_a)
+
+    def delete(self, name, record, next_url=''):
+        return self.client.post(reverse(f'catalog:{name}_delete', args=[record.pk]), {'next': next_url})
+
+    # Articles
+
+    def test_unused_article_is_deleted(self):
+        list_url = reverse('catalog:article_list')
+        self.assertContains(self.client.get(list_url), reverse('catalog:article_delete', args=[self.article.pk]))
+        response = self.delete('article', self.article, f'{list_url}?q=A1')
+        self.assertRedirects(response, f'{list_url}?q=A1')
+        self.assertFalse(Article.objects.filter(pk=self.article.pk).exists())
+
+    def test_measured_article_is_not_deleted(self):
+        self.measure(self.element)
+        self.assertNotContains(self.client.get(reverse('catalog:article_list')),
+                               reverse('catalog:article_delete', args=[self.article.pk]))
+        response = self.delete('article', self.article)
+        self.assertContains(self.client.get(response.url), 'cannot be deleted because it has measurements')
+        self.assertTrue(Article.objects.filter(pk=self.article.pk).exists())
+
+    def test_article_with_only_deleted_measurements_is_deleted_with_them(self):
+        measurement = self.measure(self.element, deleted=True)
+        self.delete('article', self.article)
+        self.assertFalse(Article.objects.filter(pk=self.article.pk).exists())
+        self.assertFalse(Measurement.objects.filter(pk=measurement.pk).exists())
+        self.assertFalse(MeasurementValue.objects.filter(measurement_id=measurement.pk).exists())
+
+    # Elements
+
+    def test_unused_element_is_deleted_with_its_category_links(self):
+        self.link(self.category_a, self.element)
+        self.assertContains(self.client.get(reverse('catalog:element_list')), 'It is also removed from its categories')
+        self.delete('element', self.element)
+        self.assertFalse(Element.objects.filter(pk=self.element.pk).exists())
+        self.assertFalse(CategoryElement.objects.filter(element_id=self.element.pk).exists())
+
+    def test_measured_element_is_not_deleted(self):
+        self.measure(self.element)
+        self.assertNotContains(self.client.get(reverse('catalog:element_list')),
+                               reverse('catalog:element_delete', args=[self.element.pk]))
+        self.delete('element', self.element)
+        self.assertTrue(Element.objects.filter(pk=self.element.pk).exists())
+
+    def test_element_values_in_deleted_measurements_are_removed(self):
+        only_this = self.measure(self.element, deleted=True)
+        with_other = self.measure(self.element, self.other_element, deleted=True)
+        self.delete('element', self.element)
+        self.assertFalse(Element.objects.filter(pk=self.element.pk).exists())
+        # A deleted measurement left without values goes too; the other keeps its other value
+        self.assertFalse(Measurement.objects.filter(pk=only_this.pk).exists())
+        self.assertEqual([v.element_id for v in with_other.values.all()], [self.other_element.pk])
+
+    # Categories
+
+    def test_unused_category_without_articles_is_deleted_with_its_element_list(self):
+        empty = Category.objects.create(tenant=self.tenant_a, code='ADI', name='Adidas', created_by=self.admin_a)
+        self.link(empty, self.element)
+        response = self.client.get(reverse('catalog:category_list'))
+        self.assertContains(response, reverse('catalog:category_delete', args=[empty.pk]))
+        # NIKE has an article: no button
+        self.assertNotContains(response, reverse('catalog:category_delete', args=[self.category_a.pk]))
+        self.delete('category', empty)
+        self.assertFalse(Category.objects.filter(pk=empty.pk).exists())
+        self.assertTrue(Element.objects.filter(pk=self.element.pk).exists())
+
+    def test_category_with_articles_is_not_deleted(self):
+        response = self.delete('category', self.category_a)
+        self.assertContains(self.client.get(response.url), 'Delete the articles first')
+        self.assertTrue(Category.objects.filter(pk=self.category_a.pk).exists())
+
+    def test_measured_category_is_not_deleted_even_without_articles(self):
+        self.measure(self.element)
+        # The article moved to another category; its measurements keep the code NIKE
+        other = Category.objects.create(tenant=self.tenant_a, code='ADI', name='Adidas', created_by=self.admin_a)
+        Article.objects.filter(pk=self.article.pk).update(category=other)
+        response = self.delete('category', self.category_a)
+        self.assertContains(self.client.get(response.url), 'cannot be deleted because it has measurements')
+        self.assertTrue(Category.objects.filter(pk=self.category_a.pk).exists())
+
+    # Access
+
+    def test_regular_user_and_other_tenant_cannot_delete(self):
+        self.client.force_login(self.user_a)
+        self.assertEqual(self.delete('article', self.article).status_code, 403)
+        self.client.force_login(self.admin_b)
+        self.assertEqual(self.delete('article', self.article).status_code, 404)
+        self.assertEqual(self.delete('category', self.category_a).status_code, 404)
+        self.assertTrue(Article.objects.filter(pk=self.article.pk).exists())
+
+    def test_delete_does_not_redirect_to_other_sites(self):
+        response = self.delete('element', self.element, 'https://example.com/')
+        self.assertRedirects(response, reverse('catalog:element_list'))

@@ -1,0 +1,11 @@
+{% load i18n %}
+{% comment %}
+  Deletes the record for good (shown only for records not used in measurements); asks first.
+  The confirm text must not contain a double quote: it comes from blocktranslate asvar (already safe).
+{% endcomment %}
+<form action="{{ action }}" method="post" class="d-inline"
+      onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ confirm }}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" class="btn btn-sm btn-outline-danger">{% translate 'Delete' %}</button>
+</form>

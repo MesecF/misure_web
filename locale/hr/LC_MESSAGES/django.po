@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 15:31+0100\n"
+"POT-Creation-Date: 2026-11-04 10:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -162,6 +162,27 @@ msgstr "neuspjela prijava"
 #: accounts/models.py:131
 msgid "login failures"
 msgstr "neuspjele prijave"
+
+#: catalog/deletion.py:48 catalog/deletion.py:73
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measurements. You can "
+"deactivate it."
+msgstr "\"%(record)s\" se ne može obrisati jer ima mjerenja. Možete ga deaktivirati."
+
+#: catalog/deletion.py:58
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measured values. You can "
+"deactivate it."
+msgstr "\"%(record)s\" se ne može obrisati jer ima izmjerene vrijednosti. Možete ga deaktivirati."
+
+#: catalog/deletion.py:76
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has articles. Delete the "
+"articles first."
+msgstr "\"%(record)s\" se ne može obrisati jer ima artikle. Prvo obrišite artikle."
 
 #: catalog/export.py:10
 msgid "Yes"
@@ -442,7 +463,7 @@ msgstr "elementi kategorije"
 msgid "Belongs to a different tenant."
 msgstr "Pripada drugoj tvrtki."
 
-#: catalog/views.py:21
+#: catalog/views.py:24
 msgid ""
 "The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
 "delimited)\" or \"CSV UTF-8\" and try again."
@@ -450,44 +471,54 @@ msgstr ""
 "Datoteka se ne može pročitati kao CSV. U Excelu je spremite kao \"CSV "
 "(razdvojeno točka-zarezom)\" ili \"CSV UTF-8\" i pokušajte ponovno."
 
-#: catalog/views.py:27
+#: catalog/views.py:30
 #, python-format
 msgid "\"%(record)s\" saved."
 msgstr "\"%(record)s\" spremljeno."
 
-#: catalog/views.py:44
+#: catalog/views.py:47
 #, python-format
 msgid "\"%(record)s\" activated."
 msgstr "\"%(record)s\" aktivirano."
 
-#: catalog/views.py:46
+#: catalog/views.py:49
 #, python-format
 msgid "\"%(record)s\" deactivated."
 msgstr "\"%(record)s\" deaktivirano."
 
-#: catalog/views.py:113 templates/base.html:33
+#: catalog/views.py:69
+#, python-format
+msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
+msgstr "\"%(record)s\" se ne može obrisati jer se koristi u mjerenjima."
+
+#: catalog/views.py:72
+#, python-format
+msgid "\"%(record)s\" deleted."
+msgstr "\"%(record)s\" obrisano."
+
+#: catalog/views.py:151 templates/base.html:33
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
 msgid "Elements"
 msgstr "Elementi"
 
-#: catalog/views.py:169
+#: catalog/views.py:213
 #, python-format
 msgid "\"%(element)s\" added."
 msgstr "\"%(element)s\" dodano."
 
-#: catalog/views.py:191
+#: catalog/views.py:235
 #, python-format
 msgid "\"%(element)s\" saved."
 msgstr "\"%(element)s\" spremljeno."
 
-#: catalog/views.py:203
+#: catalog/views.py:247
 #, python-format
 msgid "\"%(element)s\" removed from the category."
 msgstr "\"%(element)s\" uklonjeno iz kategorije."
 
-#: catalog/views.py:252 templates/base.html:34
+#: catalog/views.py:296 templates/base.html:34
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Artikli"
@@ -662,9 +693,23 @@ msgstr "Pristup odbijen"
 msgid "This page is available only to the company administrator."
 msgstr "Ova stranica dostupna je samo administratoru tvrtke."
 
-#: templates/403.html:9
+#: templates/403.html:9 templates/403_csrf.html:10
 msgid "Back to start page"
 msgstr "Natrag na početnu stranicu"
+
+#: templates/403_csrf.html:4 templates/403_csrf.html:7
+msgid "Page out of date"
+msgstr "Stranica je zastarjela"
+
+#: templates/403_csrf.html:8
+msgid ""
+"The page was out of date (for example, someone logged in in another tab or "
+"window of this browser), so nothing was saved or changed."
+msgstr "Stranica je bila zastarjela (npr. netko se prijavio u drugom tabu ili prozoru ovog preglednika), pa ništa nije spremljeno ni promijenjeno."
+
+#: templates/403_csrf.html:9
+msgid "Go back, refresh the page (F5) and try again."
+msgstr "Vratite se, osvježite stranicu (F5) i pokušajte ponovno."
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:30
 msgid "Log in"
@@ -708,7 +753,7 @@ msgstr "Novi artikl"
 #: templates/catalog/article_form.html:15
 #: templates/catalog/category_elements.html:36
 #: templates/catalog/category_form.html:15
-#: templates/catalog/element_form.html:15 templates/measurements/entry.html:69
+#: templates/catalog/element_form.html:15 templates/measurements/entry.html:70
 msgid "Save"
 msgstr "Spremi"
 
@@ -847,27 +892,32 @@ msgstr "Svi"
 msgid "Edit"
 msgstr "Uredi"
 
-#: templates/catalog/article_list.html:78
+#: templates/catalog/article_list.html:77
+#, python-format
+msgid "Delete article %(record)s for good? This cannot be undone."
+msgstr "Trajno obrisati artikl %(record)s? Ovo se ne može poništiti."
+
+#: templates/catalog/article_list.html:83
 msgid "No articles found."
 msgstr "Nema artikala."
 
-#: templates/catalog/article_list.html:85
+#: templates/catalog/article_list.html:90
 #: templates/measurements/measurement_list.html:125
 msgid "Pages"
 msgstr "Stranice"
 
-#: templates/catalog/article_list.html:87
+#: templates/catalog/article_list.html:92
 #: templates/measurements/measurement_list.html:128
 #, python-format
 msgid "%(start)s–%(end)s of %(total)s"
 msgstr "%(start)s–%(end)s od %(total)s"
 
-#: templates/catalog/article_list.html:91
+#: templates/catalog/article_list.html:96
 #: templates/measurements/measurement_list.html:134
 msgid "Previous"
 msgstr "Prethodna"
 
-#: templates/catalog/article_list.html:95
+#: templates/catalog/article_list.html:100
 #: templates/measurements/measurement_list.html:138
 msgid "Next"
 msgstr "Sljedeća"
@@ -936,7 +986,14 @@ msgstr "Uredi kategoriju"
 msgid "New category"
 msgstr "Nova kategorija"
 
-#: templates/catalog/category_list.html:42
+#: templates/catalog/category_list.html:41
+#, python-format
+msgid ""
+"Delete category %(record)s for good? Its list of elements is deleted too. "
+"This cannot be undone."
+msgstr "Trajno obrisati kategoriju %(record)s? Briše se i njezin popis elemenata. Ovo se ne može poništiti."
+
+#: templates/catalog/category_list.html:47
 msgid "No categories yet."
 msgstr "Još nema kategorija."
 
@@ -975,6 +1032,18 @@ msgid "Rows with errors are skipped and listed."
 msgstr "Retci s greškama se preskaču i navode."
 
 #: templates/catalog/element_list.html:67
+#, python-format
+msgid ""
+"Delete element %(record)s for good? It is also removed from its categories. "
+"This cannot be undone."
+msgstr "Trajno obrisati element %(record)s? Uklanja se i iz svojih kategorija. Ovo se ne može poništiti."
+
+#: templates/catalog/element_list.html:69
+#, python-format
+msgid "Delete element %(record)s for good? This cannot be undone."
+msgstr "Trajno obrisati element %(record)s? Ovo se ne može poništiti."
+
+#: templates/catalog/element_list.html:76
 msgid "No elements found."
 msgstr "Nema elemenata."
 
@@ -998,17 +1067,23 @@ msgstr "Greška na serveru: mjerenje NIJE spremljeno. Spremite ponovno."
 
 #: templates/measurements/entry.html:47
 msgid ""
+"The page is out of date: the measurement was NOT saved. Note the values, "
+"refresh the page (F5) and enter them again."
+msgstr "Stranica je zastarjela: mjerenje NIJE spremljeno. Zapišite vrijednosti, osvježite stranicu (F5) i unesite ih ponovno."
+
+#: templates/measurements/entry.html:48
+msgid ""
 "No connection to the server: the measurement was NOT saved. Check the "
 "connection and save again."
 msgstr ""
 "Nema veze sa serverom: mjerenje NIJE spremljeno. Provjerite vezu i spremite "
 "ponovno."
 
-#: templates/measurements/entry.html:48
+#: templates/measurements/entry.html:49
 msgid "Server error: the article could not be loaded. Please try again."
 msgstr "Greška na serveru: artikl nije učitan. Pokušajte ponovno."
 
-#: templates/measurements/entry.html:49
+#: templates/measurements/entry.html:50
 msgid ""
 "No connection to the server: the article could not be loaded. Check the "
 "connection and try again."
@@ -1016,15 +1091,15 @@ msgstr ""
 "Nema veze sa serverom: artikl nije učitan. Provjerite vezu i pokušajte "
 "ponovno."
 
-#: templates/measurements/entry.html:58
+#: templates/measurements/entry.html:59
 msgid "Save measurement?"
 msgstr "Spremiti mjerenje?"
 
-#: templates/measurements/entry.html:62
+#: templates/measurements/entry.html:63
 msgid "No values entered."
 msgstr "Nije upisana nijedna vrijednost."
 
-#: templates/measurements/entry.html:66
+#: templates/measurements/entry.html:67
 msgid "Back"
 msgstr "Natrag"
 
@@ -1142,6 +1217,10 @@ msgstr "Kreirao %(user)s, %(date)s."
 #, python-format
 msgid "Last changed by %(user)s, %(date)s."
 msgstr "Zadnji mijenjao %(user)s, %(date)s."
+
+#: templates/partials/delete_button.html:10
+msgid "Delete"
+msgstr "Obriši"
 
 #: templates/partials/download_script.html:3
 msgid "Preparing file…"

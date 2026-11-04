@@ -78,6 +78,7 @@
         <li><strong>No article with barcode …</strong> — the article is not in the list of articles. Tell an administrator.</li>
         <li><strong>Article … is inactive</strong> / <strong>Category … is inactive</strong> — this article is not measured at the moment.</li>
         <li><strong>Red message "the measurement was NOT saved"</strong> — the connection to the server was lost or the server reported an error. The entered values are still there. Check the connection (network, Wi-Fi) and save again: <kbd>Enter</kbd> on the last field, then <kbd>Enter</kbd>. <strong>Do not scan the next article until the measurement is saved</strong> (green message).</li>
+        <li><strong>Red message "the page is out of date"</strong> — someone logged in again in another tab or window of this browser. Saving again does not help: note the values, refresh the page (<kbd>F5</kbd>) and enter the measurement again. Use the application in one tab only.</li>
         <li>If the login page opens instead of the entry screen, the session has ended. Log in again; a measurement that was not saved has to be entered again.</li>
       </ul>
     </section>
@@ -128,7 +129,8 @@
             <li><strong>Remove</strong> takes the element out of the category. Saved measurements do not change.</li>
           </ul>
         </li>
-        <li>Categories, elements and articles are not deleted but <strong>deactivated</strong> (<strong>Deactivate</strong> / <strong>Activate</strong>). Inactive records are not offered when measuring, and the measurement history stays complete.</li>
+        <li>Categories, elements and articles that are in use are not deleted but <strong>deactivated</strong> (<strong>Deactivate</strong> / <strong>Activate</strong>). Inactive records are not offered when measuring, and the measurement history stays complete.</li>
+        <li><strong>Delete</strong> removes a record for good. It is shown only for records that were never used in measurements (deleted measurements do not count; they are removed with the record). A category can be deleted only when it has no articles; its list of elements is deleted with it. A deleted element is also removed from its categories. Deleting cannot be undone.</li>
         <li>Once a category has measurements, its <strong>code cannot be changed</strong> (finding measurements depends on it). The name can be changed.</li>
       </ul>
     </section>
@@ -193,7 +195,7 @@
         <dt>I cannot change the code of an element or a category</dt>
         <dd>The element or category already has measurements. See <a href="#elements">Elements</a> and <a href="#categories">Categories</a>.</dd>
         <dt>I cannot delete an article, element or category</dt>
-        <dd>Deleting is not possible, on purpose, so that the measurement history stays complete. Use <strong>Deactivate</strong>.</dd>
+        <dd>The record is used in measurements (a category also when it still has articles), so that the measurement history stays complete. Use <strong>Deactivate</strong>. See <a href="#categories">Categories</a>.</dd>
         {% endif %}
       </dl>
     </section>

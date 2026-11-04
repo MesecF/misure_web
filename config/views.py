@@ -1,7 +1,16 @@
+from django.shortcuts import render
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
 from accounts.mixins import TenantRequiredMixin
+
+
+def csrf_failure(request, reason=''):
+    """
+    Refused form (settings.CSRF_FAILURE_VIEW), instead of Django's technical page. Almost always a page
+    loaded before a login in another tab of the same browser; static/js/csrf.js prevents most of these.
+    """
+    return render(request, '403_csrf.html', status=403)
 
 
 class HomeView(TenantRequiredMixin, TemplateView):

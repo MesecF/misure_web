@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db import IntegrityError
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -11,6 +12,8 @@ from django.views.generic import CreateView, FormView, ListView, UpdateView
 
 from accounts.mixins import TenantAdminRequiredMixin, TenantAuditFormMixin, TenantQuerysetMixin
 
+from .deletion import (CannotDelete, article_used, category_has_articles, category_used, delete_article,
+                       delete_category, delete_element, element_used)
 from .export import article_header, article_rows, element_header, element_rows, export
 from .forms import ArticleForm, CategoryElementForm, CategoryForm, CsvImportForm, ElementForm
 from .importers import InvalidFile, import_articles, import_elements
@@ -29,7 +32,7 @@ class SaveMessageMixin:
 
 
 class ToggleActiveView(TenantAdminRequiredMixin, View):
-    """Activates or deactivates a record; records are never deleted."""
+    """Activates or deactivates a record (used records cannot be deleted, see RecordDeleteView)."""
 
     model = None
     success_url = None
@@ -44,17 +47,45 @@ class ToggleActiveView(TenantAdminRequiredMixin, View):
             messages.success(request, _('"%(record)s" activated.') % {'record': record})
         else:
             messages.success(request, _('"%(record)s" deactivated.') % {'record': record})
-        # Return to the list with its filters, but only within this site
-        next_url = request.POST.get('next', '')
-        if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
-            next_url = self.success_url
-        return redirect(next_url)
+        return redirect(next_url(request, self.success_url))
+
+
+class RecordDeleteView(TenantAdminRequiredMixin, View):
+    """Deletes a record for good if it was never used in measurements (catalog.deletion)."""
+
+    model = None
+    success_url = None
+    delete_record = None
+
+    def post(self, request, pk):
+        record = get_object_or_404(self.model, pk=pk, tenant=request.tenant)
+        name = str(record)
+        try:
+            self.delete_record(record)
+        except CannotDelete as error:
+            messages.error(request, str(error))
+        except IntegrityError:
+            # Used in the meantime (a measurement saved on another device)
+            messages.error(request, _('"%(record)s" cannot be deleted because it is used in measurements.')
+                           % {'record': name})
+        else:
+            messages.success(request, _('"%(record)s" deleted.') % {'record': name})
+        return redirect(next_url(request, self.success_url))
+
+
+def next_url(request, default):
+    """Back to the list with its filters, but only within this site."""
+    url = request.POST.get('next', '')
+    return url if url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()}) else default
 
 
 # Categories
 
 class CategoryListView(TenantAdminRequiredMixin, TenantQuerysetMixin, ListView):
     model = Category
+
+    def get_queryset(self):
+        return super().get_queryset().annotate(is_used=category_used(), has_articles=category_has_articles())
 
 
 class CategoryCreateView(TenantAdminRequiredMixin, TenantAuditFormMixin, SaveMessageMixin, CreateView):
@@ -75,6 +106,12 @@ class CategoryToggleActiveView(ToggleActiveView):
     success_url = reverse_lazy('catalog:category_list')
 
 
+class CategoryDeleteView(RecordDeleteView):
+    model = Category
+    success_url = reverse_lazy('catalog:category_list')
+    delete_record = staticmethod(delete_category)
+
+
 # Elements
 
 def filter_status(records, status_filter):
@@ -90,7 +127,8 @@ class ElementListView(TenantAdminRequiredMixin, TenantQuerysetMixin, ListView):
     model = Element
 
     def get_queryset(self):
-        elements = super().get_queryset().prefetch_related('category_elements__category')
+        elements = super().get_queryset().prefetch_related('category_elements__category').annotate(
+            is_used=element_used())
         self.status_filter = self.request.GET.get('status', 'active')
         return filter_status(elements, self.status_filter)
 
@@ -143,6 +181,12 @@ class ElementUpdateView(TenantAdminRequiredMixin, TenantQuerysetMixin, TenantAud
 class ElementToggleActiveView(ToggleActiveView):
     model = Element
     success_url = reverse_lazy('catalog:element_list')
+
+
+class ElementDeleteView(RecordDeleteView):
+    model = Element
+    success_url = reverse_lazy('catalog:element_list')
+    delete_record = staticmethod(delete_element)
 
 
 # Elements of a category
@@ -220,7 +264,7 @@ class ArticleListView(TenantAdminRequiredMixin, TenantQuerysetMixin, ListView):
     paginate_by = 50
 
     def get_queryset(self):
-        articles = super().get_queryset().select_related('category')
+        articles = super().get_queryset().select_related('category').annotate(is_used=article_used())
         self.search = self.request.GET.get('q', '').strip()
         self.category_filter = self.request.GET.get('category', '')
         self.status_filter = self.request.GET.get('status', 'active')
@@ -269,6 +313,12 @@ class ArticleUpdateView(TenantAdminRequiredMixin, TenantQuerysetMixin, TenantAud
 class ArticleToggleActiveView(ToggleActiveView):
     model = Article
     success_url = reverse_lazy('catalog:article_list')
+
+
+class ArticleDeleteView(RecordDeleteView):
+    model = Article
+    success_url = reverse_lazy('catalog:article_list')
+    delete_record = staticmethod(delete_article)
 
 
 class ArticleImportView(TenantAdminRequiredMixin, FormView):

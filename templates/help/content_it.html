@@ -78,6 +78,7 @@
         <li><strong>Nessun articolo con codice a barre …</strong> — l'articolo non è in anagrafica. Avvisare l'amministratore.</li>
         <li><strong>L'articolo … non è attivo</strong> / <strong>La categoria … non è attiva</strong> — questo articolo al momento non si misura.</li>
         <li><strong>Messaggio rosso "la misurazione NON è stata salvata"</strong> — la connessione al server si è interrotta o il server ha segnalato un errore. I valori inseriti sono ancora presenti. Controllare la connessione (rete, Wi-Fi) e salvare di nuovo: <kbd>Invio</kbd> sull'ultimo campo, poi <kbd>Invio</kbd>. <strong>Non leggere l'articolo successivo finché la misurazione non è salvata</strong> (messaggio verde).</li>
+        <li><strong>Messaggio rosso "la pagina non è aggiornata"</strong> — qualcuno ha effettuato di nuovo l'accesso in un'altra scheda o finestra di questo browser. Salvare di nuovo non serve: annotare i valori, aggiornare la pagina (<kbd>F5</kbd>) e inserire di nuovo la misurazione. Usare l'applicazione in una sola scheda.</li>
         <li>Se al posto dell'inserimento si apre la pagina di accesso, la sessione è scaduta. Accedere di nuovo; una misurazione non salvata va inserita di nuovo.</li>
       </ul>
     </section>
@@ -128,7 +129,8 @@
             <li><strong>Rimuovi</strong> toglie l'elemento dalla categoria. Le misurazioni già salvate non cambiano.</li>
           </ul>
         </li>
-        <li>Categorie, elementi e articoli non si eliminano ma si <strong>disattivano</strong> (<strong>Disattiva</strong> / <strong>Attiva</strong>). I record non attivi non vengono proposti durante la misurazione e lo storico delle misurazioni resta completo.</li>
+        <li>Categorie, elementi e articoli in uso non si eliminano ma si <strong>disattivano</strong> (<strong>Disattiva</strong> / <strong>Attiva</strong>). I record non attivi non vengono proposti durante la misurazione e lo storico delle misurazioni resta completo.</li>
+        <li><strong>Elimina</strong> cancella un record definitivamente. Compare solo per i record mai usati nelle misurazioni (le misurazioni eliminate non contano; vengono cancellate insieme al record). Una categoria si può eliminare solo se non ha articoli; il suo elenco di elementi viene eliminato con essa. Un elemento eliminato viene tolto anche dalle sue categorie. L'eliminazione non si può annullare.</li>
         <li>Quando una categoria ha misurazioni, il suo <strong>codice non si può più modificare</strong> (la ricerca delle misurazioni dipende da esso). Il nome si può modificare.</li>
       </ul>
     </section>
@@ -193,7 +195,7 @@
         <dt>Non riesco a modificare il codice di un elemento o di una categoria</dt>
         <dd>L'elemento o la categoria hanno già misurazioni. Vedere <a href="#elements">Elementi</a> e <a href="#categories">Categorie</a>.</dd>
         <dt>Non riesco a eliminare un articolo, un elemento o una categoria</dt>
-        <dd>L'eliminazione non è possibile, di proposito, affinché lo storico delle misurazioni resti completo. Usare <strong>Disattiva</strong>.</dd>
+        <dd>Il record è usato nelle misurazioni (una categoria anche quando ha ancora articoli), quindi non si elimina affinché lo storico delle misurazioni resti completo. Usare <strong>Disattiva</strong>. Vedere <a href="#categories">Categorie</a>.</dd>
         {% endif %}
       </dl>
     </section>

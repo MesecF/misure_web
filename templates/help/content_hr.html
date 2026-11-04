@@ -78,6 +78,7 @@
         <li><strong>Ne postoji artikl s barkodom …</strong> — artikl nije u šifrarniku. Javite administratoru.</li>
         <li><strong>Artikl … je neaktivan</strong> / <strong>Kategorija … je neaktivna</strong> — taj artikl se trenutno ne mjeri.</li>
         <li><strong>Crvena poruka "mjerenje NIJE spremljeno"</strong> — veza sa serverom je prekinuta ili je server javio grešku. Upisane vrijednosti su ostale. Provjerite vezu (mrežu, Wi-Fi) i spremite ponovno: <kbd>Enter</kbd> na zadnjem polju, pa <kbd>Enter</kbd>. <strong>Ne skenirajte sljedeći artikl dok mjerenje nije spremljeno</strong> (zelena poruka).</li>
+        <li><strong>Crvena poruka "stranica je zastarjela"</strong> — netko se ponovno prijavio u drugom tabu ili prozoru ovog preglednika. Ponovno spremanje ne pomaže: zapišite vrijednosti, osvježite stranicu (<kbd>F5</kbd>) i unesite mjerenje ponovno. Aplikaciju koristite samo u jednom tabu.</li>
         <li>Ako se umjesto unosa otvori stranica za prijavu, prijava je istekla. Prijavite se ponovno; mjerenje koje nije bilo spremljeno treba upisati ponovno.</li>
       </ul>
     </section>
@@ -128,7 +129,8 @@
             <li><strong>Ukloni</strong> miče element iz kategorije. Već spremljena mjerenja se ne mijenjaju.</li>
           </ul>
         </li>
-        <li>Kategorije, elementi i artikli se ne brišu nego <strong>deaktiviraju</strong> (<strong>Deaktiviraj</strong> / <strong>Aktiviraj</strong>). Neaktivni zapisi se ne nude kod unosa, a povijest mjerenja ostaje cijela.</li>
+        <li>Kategorije, elementi i artikli koji se koriste ne brišu se nego <strong>deaktiviraju</strong> (<strong>Deaktiviraj</strong> / <strong>Aktiviraj</strong>). Neaktivni zapisi se ne nude kod unosa, a povijest mjerenja ostaje cijela.</li>
+        <li><strong>Obriši</strong> trajno briše zapis. Prikazuje se samo za zapise koji nikad nisu korišteni u mjerenjima (obrisana mjerenja se ne računaju; brišu se zajedno sa zapisom). Kategorija se može obrisati samo ako nema artikala; s njom se briše i njezin popis elemenata. Obrisani element se uklanja i iz svojih kategorija. Brisanje se ne može poništiti.</li>
         <li>Kad kategorija ima mjerenja, njezina <strong>šifra se više ne može mijenjati</strong> (o njoj ovisi pretraga mjerenja). Naziv se može mijenjati.</li>
       </ul>
     </section>
@@ -193,7 +195,7 @@
         <dt>Ne mogu promijeniti šifru elementa ili kategorije</dt>
         <dd>Element ili kategorija već imaju mjerenja. Vidi <a href="#elements">Elementi</a> i <a href="#categories">Kategorije</a>.</dd>
         <dt>Ne mogu obrisati artikl, element ili kategoriju</dt>
-        <dd>Brisanje nije moguće, namjerno, da povijest mjerenja ostane cijela. Koristite <strong>Deaktiviraj</strong>.</dd>
+        <dd>Zapis se koristi u mjerenjima (kategorija i kad još ima artikle), pa se ne briše da povijest mjerenja ostane cijela. Koristite <strong>Deaktiviraj</strong>. Vidi <a href="#categories">Kategorije</a>.</dd>
         {% endif %}
       </dl>
     </section>

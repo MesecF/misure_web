@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'Page out of date' %} · Misure{% endblock %}
+
+{% block content %}
+  <h1 class="h3">{% translate 'Page out of date' %}</h1>
+  <p>{% translate 'The page was out of date (for example, someone logged in in another tab or window of this browser), so nothing was saved or changed.' %}</p>
+  <p>{% translate 'Go back, refresh the page (F5) and try again.' %}</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">{% translate 'Back to start page' %}</a>
+{% endblock %}

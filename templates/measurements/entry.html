@@ -44,6 +44,7 @@
     {# Errors of loading and saving; the panel and the entered values stay as they are #}
     <div id="entry-message" aria-live="assertive"
          data-save-error="{% translate 'Server error: the measurement was NOT saved. Please save again.' %}"
+         data-save-refused="{% translate 'The page is out of date: the measurement was NOT saved. Note the values, refresh the page (F5) and enter them again.' %}"
          data-save-offline="{% translate 'No connection to the server: the measurement was NOT saved. Check the connection and save again.' %}"
          data-load-error="{% translate 'Server error: the article could not be loaded. Please try again.' %}"
          data-load-offline="{% translate 'No connection to the server: the article could not be loaded. Check the connection and try again.' %}"></div>

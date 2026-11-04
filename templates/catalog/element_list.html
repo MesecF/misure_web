@@ -61,6 +61,15 @@
               <a href="{% url 'catalog:element_update' element.pk %}" class="btn btn-sm btn-outline-primary">{% translate 'Edit' %}</a>
               {% url 'catalog:element_toggle_active' element.pk as action %}
               {% include 'partials/toggle_active.html' with record=element action=action %}
+              {% if not element.is_used %}
+                {% url 'catalog:element_delete' element.pk as delete_action %}
+                {% if element.category_elements.all %}
+                  {% blocktranslate asvar confirm with record=element %}Delete element {{ record }} for good? It is also removed from its categories. This cannot be undone.{% endblocktranslate %}
+                {% else %}
+                  {% blocktranslate asvar confirm with record=element %}Delete element {{ record }} for good? This cannot be undone.{% endblocktranslate %}
+                {% endif %}
+                {% include 'partials/delete_button.html' with action=delete_action confirm=confirm %}
+              {% endif %}
             </td>
           </tr>
         {% empty %}

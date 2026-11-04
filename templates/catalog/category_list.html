@@ -36,6 +36,11 @@
               <a href="{% url 'catalog:category_update' category.pk %}" class="btn btn-sm btn-outline-primary">{% translate 'Edit' %}</a>
               {% url 'catalog:category_toggle_active' category.pk as action %}
               {% include 'partials/toggle_active.html' with record=category action=action %}
+              {% if not category.is_used and not category.has_articles %}
+                {% url 'catalog:category_delete' category.pk as delete_action %}
+                {% blocktranslate asvar confirm with record=category %}Delete category {{ record }} for good? Its list of elements is deleted too. This cannot be undone.{% endblocktranslate %}
+                {% include 'partials/delete_button.html' with action=delete_action confirm=confirm %}
+              {% endif %}
             </td>
           </tr>
         {% empty %}
