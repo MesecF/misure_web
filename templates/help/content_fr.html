@@ -1,0 +1,209 @@
+{% with is_admin=request.user.is_tenant_admin %}
+<div class="row g-4">
+  <nav class="col-lg-3">
+    <div class="help-toc card">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-body-secondary">Sommaire</h2>
+        <ul class="nav flex-column small">
+          <li><a class="nav-link px-0 py-1" href="#start">Connexion et notions de base</a></li>
+          <li><a class="nav-link px-0 py-1" href="#entry">Saisie des mesures</a></li>
+          <li><a class="nav-link px-0 py-1" href="#list">Consultation des mesures</a></li>
+          <li><a class="nav-link px-0 py-1" href="#export">Export vers Excel et CSV</a></li>
+          {% if is_admin %}
+            <li class="mt-2 text-body-secondary">Administration</li>
+            <li><a class="nav-link px-0 py-1" href="#correct">Correction et suppression des mesures</a></li>
+            <li><a class="nav-link px-0 py-1" href="#categories">Catégories</a></li>
+            <li><a class="nav-link px-0 py-1" href="#elements">Éléments</a></li>
+            <li><a class="nav-link px-0 py-1" href="#articles">Articles</a></li>
+            <li><a class="nav-link px-0 py-1" href="#csv">Fichiers CSV et Excel</a></li>
+          {% endif %}
+          <li class="mt-2"><a class="nav-link px-0 py-1" href="#faq">Problèmes fréquents</a></li>
+          <li><a class="nav-link px-0 py-1" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="col-lg-9 help-content">
+    <h1 class="h3 mb-4">Guide d'utilisation</h1>
+
+    <section id="start" class="mb-5">
+      <h2 class="h4">Connexion et notions de base</h2>
+      <ul>
+        <li>Pour vous connecter, sélectionnez la <strong>société</strong>, saisissez votre <strong>nom d'utilisateur</strong> et votre <strong>mot de passe</strong>, puis cliquez sur <strong>Se connecter</strong>.</li>
+        <li>Chaque société ne voit que ses propres données.</li>
+        <li>Il existe deux rôles :
+          <ul>
+            <li><strong>Utilisateur</strong> saisit et consulte les mesures.</li>
+            <li><strong>Administrateur</strong> gère aussi les catégories, les éléments et les articles, et corrige et supprime les mesures (menu <strong>Administration</strong>).</li>
+          </ul>
+        </li>
+        <li>Après <strong>5 tentatives de connexion échouées</strong> en 15 minutes, le nom d'utilisateur est bloqué pendant 15 minutes, même avec le bon mot de passe. Attendez et réessayez.</li>
+        <li>Changez la langue dans le menu des langues en haut à droite (English / Hrvatski / Italiano / Français), aussi avant la connexion. Le choix est mémorisé dans le navigateur.</li>
+        <li>Quand vous avez terminé, cliquez sur <strong>Se déconnecter</strong>, surtout sur un ordinateur partagé.</li>
+        <li>Le <span class="badge rounded-pill text-bg-light border">?</span> à côté du titre d'une page ouvre l'aide de cette page dans un nouvel onglet.</li>
+      </ul>
+    </section>
+
+    <section id="entry" class="mb-5">
+      <h2 class="h4">Saisie des mesures</h2>
+      <p>Menu <strong>Nouvelle mesure</strong>. L'écran est conçu pour un lecteur de codes-barres et un appareil de mesure qui envoient <kbd>Tab</kbd> après chaque lecture. Tout fonctionne aussi avec le clavier seul.</p>
+      <ol>
+        <li>Saisissez votre <strong>matricule</strong>. Il reste pour les mesures suivantes jusqu'à ce que vous le changiez.</li>
+        <li>Scannez le code-barres de l'article dans le champ <strong>Code-barres</strong>, ou saisissez-le et appuyez sur <kbd>Tab</kbd> ou <kbd>Entrée</kbd>. Les données de l'article (code, couleur, taille, catégorie) s'affichent, avec un champ pour chaque élément de sa catégorie.</li>
+        <li>Saisissez les valeurs. <kbd>Tab</kbd> ou <kbd>Entrée</kbd> passe à l'élément suivant.
+          <ul>
+            <li>Un champ peut rester vide, mais au moins une valeur est obligatoire.</li>
+            <li>Une valeur est un nombre supérieur ou égal à 0 avec au plus une décimale. Le séparateur décimal peut être une virgule ou un point, par ex. <code>12,5</code> ou <code>12.5</code>.</li>
+          </ul>
+        </li>
+        <li>Après le dernier élément, la fenêtre <strong>Enregistrer la mesure ?</strong> affiche ce qui a été saisi :
+          <ul>
+            <li><kbd>Entrée</kbd> (ou le bouton <strong>Enregistrer</strong>) enregistre la mesure ;</li>
+            <li><kbd>Échap</kbd> (ou <strong>Retour</strong>) revient aux champs pour une correction.</li>
+          </ul>
+        </li>
+        <li>Après l'enregistrement, un message vert affiche l'heure de l'enregistrement et les champs sont vides pour la <strong>mesure suivante du même article</strong>. En dessous, vous voyez les <strong>Mesures d'aujourd'hui de cet article</strong>.</li>
+      </ol>
+      <h3 class="h6 mt-3">Touches et boutons</h3>
+      <table class="table table-sm w-auto">
+        <tbody>
+          <tr><td><kbd>F2</kbd> / <strong>Nouvel article</strong></td><td>efface le code-barres ; scannez l'article suivant</td></tr>
+          <tr><td><kbd>F3</kbd> / <strong>Changer d'opérateur</strong></td><td>efface le matricule ; saisissez le nouveau</td></tr>
+          <tr><td><strong>Afficher les noms des éléments</strong></td><td>affiche les noms des éléments au lieu des codes à côté des champs ; mémorisé dans le navigateur</td></tr>
+        </tbody>
+      </table>
+      <h3 class="h6 mt-3">Messages</h3>
+      <ul>
+        <li><strong>Aucun article avec le code-barres …</strong> — l'article ne figure pas dans la liste des articles. Prévenez un administrateur.</li>
+        <li><strong>L'article … est inactif</strong> / <strong>La catégorie … est inactive</strong> — cet article n'est pas mesuré pour le moment.</li>
+        <li><strong>Message rouge « la mesure n'a PAS été enregistrée »</strong> — la connexion au serveur a été perdue ou le serveur a signalé une erreur. Les valeurs saisies sont toujours là. Vérifiez la connexion (réseau, Wi-Fi) et enregistrez à nouveau : <kbd>Entrée</kbd> sur le dernier champ, puis <kbd>Entrée</kbd>. <strong>Ne scannez pas l'article suivant tant que la mesure n'est pas enregistrée</strong> (message vert).</li>
+        <li><strong>Message rouge « la page est obsolète »</strong> — quelqu'un s'est reconnecté dans un autre onglet ou une autre fenêtre de ce navigateur. Enregistrer à nouveau ne sert à rien : notez les valeurs, actualisez la page (<kbd>F5</kbd>) et saisissez à nouveau la mesure. Utilisez l'application dans un seul onglet.</li>
+        <li>Si la page de connexion s'ouvre à la place de l'écran de saisie, la session a expiré. Reconnectez-vous ; une mesure qui n'a pas été enregistrée doit être saisie à nouveau.</li>
+      </ul>
+    </section>
+
+    <section id="list" class="mb-5">
+      <h2 class="h4">Consultation des mesures</h2>
+      <p>Menu <strong>Mesures</strong>. Il s'ouvre avec les mesures d'aujourd'hui de toutes les catégories, 50 par page, les plus récentes en premier.</p>
+      <ul>
+        <li><strong>Filtres :</strong> période (<strong>Du</strong> – <strong>Au</strong>), <strong>Catégorie</strong> (ou <strong>Toutes les catégories</strong>), code article ou code-barres (une partie suffit), couleur, taille et matricule. Cliquez sur <strong>Filtrer</strong> ; <strong>Réinitialiser</strong> rétablit les valeurs par défaut.</li>
+        <li>Choisissez une date dans le calendrier ou saisissez-la au format <code>jj/mm/aaaa</code>. Si <strong>Du</strong> est postérieur à <strong>Au</strong>, les dates sont inversées automatiquement.</li>
+        <li><strong>Colonnes des éléments :</strong> pour une catégorie, tous ses éléments sont affichés, dans l'ordre de la catégorie. Pour toutes les catégories, seuls les éléments ayant une valeur dans les mesures affichées apparaissent.</li>
+        <li><strong>Afficher les noms des éléments</strong> bascule les en-têtes des colonnes entre codes et noms. L'export suit ce choix.</li>
+        <li>Les mesures affichent le code, la couleur, la taille et la catégorie tels qu'ils étaient <strong>au moment de la mesure</strong>. Les modifications ultérieures d'un article ne changent pas les mesures précédentes.</li>
+        <li>L'étiquette <span class="badge text-bg-warning">corrigée</span> signifie qu'un administrateur a corrigé la mesure par la suite.</li>
+        <li><strong>Détails</strong> ouvre une mesure : qui l'a saisie et quand, et qui l'a corrigée et quand.</li>
+      </ul>
+    </section>
+
+    <section id="export" class="mb-5">
+      <h2 class="h4">Export vers Excel et CSV</h2>
+      <ul>
+        <li><strong>Exporter vers Excel</strong> et <strong>Exporter en CSV</strong> exportent <strong>tous</strong> les enregistrements correspondant aux filtres, pas seulement la page affichée. Pendant la préparation du fichier, le bouton affiche <em>Préparation du fichier…</em>.</li>
+        <li>Un export de mesures peut couvrir <strong>366 jours au maximum</strong>. Pour une période plus longue, faites plusieurs exports.</li>
+        <li><strong>Excel (.xlsx)</strong> est recommandé pour l'ouverture dans Excel : les nombres, les dates et les codes-barres sont écrits correctement.</li>
+        <li><strong>CSV</strong> est destiné à d'autres programmes : les colonnes sont séparées par <code>;</code>, le séparateur décimal est la virgule. Ouverts dans Excel, les codes-barres s'affichent comme <code>8,05952E+12</code>. C'est le comportement d'Excel ; utilisez l'export Excel.</li>
+      </ul>
+    </section>
+
+    {% if is_admin %}
+    <section id="correct" class="mb-5">
+      <h2 class="h4">Correction et suppression des mesures <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <ul>
+        <li>Dans la liste des mesures, cliquez sur <strong>Modifier</strong>. Le matricule et les valeurs peuvent être corrigés, pas l'article ni l'heure de la mesure. Cliquez sur <strong>Enregistrer la correction</strong>. Qui a corrigé la mesure en dernier et quand est enregistré ; les valeurs précédentes ne sont pas conservées.</li>
+        <li><strong>Supprimer la mesure</strong> la retire de la liste et de l'export. Elle n'est pas supprimée définitivement : activez <strong>Afficher les supprimées</strong>, ouvrez-la et cliquez sur <strong>Restaurer la mesure</strong>.</li>
+        <li>Les utilisateurs ayant le rôle Utilisateur ne voient pas les mesures supprimées.</li>
+      </ul>
+    </section>
+
+    <section id="categories" class="mb-5">
+      <h2 class="h4">Catégories <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <p>Une catégorie détermine quels éléments sont mesurés sur ses articles. Menu <strong>Administration → Catégories</strong>.</p>
+      <ul>
+        <li><strong>Nouvelle catégorie</strong> : code et nom. Le code est unique sans tenir compte des majuscules et minuscules.</li>
+        <li><strong>Éléments</strong> à côté d'une catégorie ouvre les éléments mesurés dans celle-ci :
+          <ul>
+            <li>ajoutez un élément avec son <strong>ordre</strong>, qui détermine l'ordre des champs lors de la mesure. Le numéro suivant est proposé (par pas de 10, pour pouvoir insérer un élément entre deux plus tard) ;</li>
+            <li>l'ordre peut être modifié et enregistré ;</li>
+            <li><strong>Retirer</strong> enlève l'élément de la catégorie. Les mesures enregistrées ne changent pas.</li>
+          </ul>
+        </li>
+        <li>Les catégories, éléments et articles utilisés ne sont pas supprimés mais <strong>désactivés</strong> (<strong>Désactiver</strong> / <strong>Activer</strong>). Les enregistrements inactifs ne sont pas proposés lors de la mesure, et l'historique des mesures reste complet.</li>
+        <li><strong>Supprimer</strong> efface un enregistrement définitivement. Le bouton n'apparaît que pour les enregistrements jamais utilisés dans des mesures (les mesures supprimées ne comptent pas ; elles sont effacées avec l'enregistrement). Une catégorie ne peut être supprimée que si elle n'a pas d'articles ; sa liste d'éléments est supprimée avec elle. Un élément supprimé est aussi retiré de ses catégories. La suppression est irréversible.</li>
+        <li>Dès qu'une catégorie a des mesures, son <strong>code ne peut plus être modifié</strong> (la recherche des mesures en dépend). Le nom peut être modifié.</li>
+      </ul>
+    </section>
+
+    <section id="elements" class="mb-5">
+      <h2 class="h4">Éléments <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <p>Un élément est une dimension mesurée, par ex. une longueur ou une largeur. Un même élément peut figurer dans plusieurs catégories. Menu <strong>Administration → Éléments</strong>.</p>
+      <ul>
+        <li><strong>Nouvel élément</strong> : code (enregistré en majuscules), nom et unité (par ex. <code>cm</code>).</li>
+        <li>Dès qu'un élément a des valeurs mesurées, son <strong>code et son unité ne peuvent plus être modifiés</strong>.
+          <ul>
+            <li>Le nom peut être corrigé, mais le nouveau nom s'affiche aussi pour les mesures précédentes dans la liste et l'export.</li>
+            <li>Si l'élément doit mesurer autre chose, créez un <strong>nouvel élément</strong> et désactivez l'ancien.</li>
+          </ul>
+        </li>
+        <li><strong>Importer un CSV</strong> : colonnes <code>code;nom;unité</code>, la première ligne est un en-tête. Seuls les nouveaux éléments sont importés ; un code qui existe déjà (même comme élément inactif) est refusé. Exemple : <code>B05;Longueur totale;cm</code>. Ajoutez ensuite les éléments aux catégories.</li>
+        <li>L'<strong>export</strong> suit le filtre de statut et indique les catégories de chaque élément.</li>
+      </ul>
+    </section>
+
+    <section id="articles" class="mb-5">
+      <h2 class="h4">Articles <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <p>Menu <strong>Administration → Articles</strong>. Recherche par code ou code-barres, filtre par catégorie et statut.</p>
+      <ul>
+        <li>Un article a un code (15 caractères maximum), une couleur (10 maximum), une taille (10 maximum), une catégorie et un code-barres. Le code, la couleur et la taille sont enregistrés en majuscules.</li>
+        <li>Le code-barres doit être un <strong>EAN-13</strong> valide (13 chiffres avec une clé de contrôle correcte).</li>
+        <li>Au sein d'une société, ni le code-barres ni la combinaison code, couleur et taille ne peuvent se répéter.</li>
+        <li><strong>Importer un CSV</strong> : colonnes <code>code;couleur;taille;code catégorie;code-barres</code>, la première ligne est un en-tête. Exemple : <code>UMC250C;8984;50;MAGLIA;8059522105740</code>.
+          <ul>
+            <li>Un nouveau code-barres ajoute un article. Un code-barres existant met à jour l'article (un article inactif reste inactif).</li>
+            <li>La catégorie doit exister et être active.</li>
+            <li>Les lignes avec erreurs sont ignorées et listées avec le numéro de ligne et le motif ; les lignes valides sont importées. Le fichier peut faire jusqu'à 5 Mo.</li>
+          </ul>
+        </li>
+        <li>La modification d'un article ne change pas les mesures enregistrées.</li>
+      </ul>
+    </section>
+
+    <section id="csv" class="mb-5">
+      <h2 class="h4">Fichiers CSV et Excel <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <ul>
+        <li>Dans Excel : <strong>Fichier → Enregistrer sous</strong> et choisissez le type <strong>CSV UTF-8</strong> ou <strong>CSV</strong>. Avec des paramètres Windows français, croates ou italiens, Excel sépare les colonnes par <code>;</code>, comme il faut.</li>
+        <li><strong>Formatez la colonne du code-barres en texte</strong> avant de saisir ou de coller des codes-barres (clic droit → Format de cellule → Texte). Sinon Excel transforme le code-barres en nombre (<code>8,05952E+12</code>) et perd des chiffres, et l'importation refuse la ligne.</li>
+        <li>Si l'importation indique <em>Colonnes attendues : 5, trouvées : 1</em>, le fichier n'est pas séparé par <code>;</code>, généralement parce qu'il a été enregistré avec des virgules.</li>
+        <li>Si elle indique que le fichier ne peut pas être lu en CSV, un classeur Excel (<code>.xlsx</code>) ou un autre format a été choisi. Enregistrez-le en CSV.</li>
+      </ul>
+    </section>
+    {% endif %}
+
+    <section id="faq" class="mb-5">
+      <h2 class="h4">Problèmes fréquents</h2>
+      <dl>
+        <dt>Rien ne se passe après le scan</dt>
+        <dd>Le curseur doit être dans le champ <strong>Code-barres</strong>. Le lecteur doit envoyer <kbd>Tab</kbd> ou <kbd>Entrée</kbd> après le code-barres ; sinon appuyez sur <kbd>Tab</kbd> après le scan. Le même code-barres n'est pas chargé deux fois de suite : pour le recharger, appuyez sur <kbd>F2</kbd> et scannez à nouveau.</dd>
+        <dt>Je ne peux pas enregistrer, le message indique « Saisissez au moins une valeur. »</dt>
+        <dd>Tous les champs des éléments sont vides. Saisissez au moins une valeur.</dd>
+        <dt>Une mesure manque dans la liste</dt>
+        <dd>Vérifiez la période (par défaut seulement aujourd'hui) et les autres filtres, ou cliquez sur <strong>Réinitialiser</strong>.</dd>
+        <dt>Je n'arrive pas à me connecter</dt>
+        <dd>Vérifiez que la bonne société est sélectionnée. Après 5 mots de passe erronés, la connexion est bloquée pendant 15 minutes. Pour un nouveau mot de passe, contactez votre administrateur.</dd>
+        {% if is_admin %}
+        <dt>Je ne peux pas modifier le code d'un élément ou d'une catégorie</dt>
+        <dd>L'élément ou la catégorie a déjà des mesures. Voir <a href="#elements">Éléments</a> et <a href="#categories">Catégories</a>.</dd>
+        <dt>Je ne peux pas supprimer un article, un élément ou une catégorie</dt>
+        <dd>L'enregistrement est utilisé dans des mesures (une catégorie aussi quand elle a encore des articles), il n'est donc pas supprimé pour que l'historique des mesures reste complet. Utilisez <strong>Désactiver</strong>. Voir <a href="#categories">Catégories</a>.</dd>
+        {% endif %}
+      </dl>
+    </section>
+
+    <section id="contact" class="mb-5">
+      <h2 class="h4">Contact</h2>
+      <p>Pour les problèmes et les questions que ce guide ne couvre pas, contactez <a href="mailto:filip.mesec@intinova.com.hr">filip.mesec@intinova.com.hr</a>.</p>
+    </section>
+  </div>
+</div>
+{% endwith %}

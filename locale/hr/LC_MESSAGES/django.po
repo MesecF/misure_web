@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 10:47+0100\n"
+"POT-Creation-Date: 2026-11-06 11:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -168,21 +168,25 @@ msgstr "neuspjele prijave"
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measurements. You can "
 "deactivate it."
-msgstr "\"%(record)s\" se ne može obrisati jer ima mjerenja. Možete ga deaktivirati."
+msgstr ""
+"\"%(record)s\" se ne može obrisati jer ima mjerenja. Možete ga deaktivirati."
 
 #: catalog/deletion.py:58
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measured values. You can "
 "deactivate it."
-msgstr "\"%(record)s\" se ne može obrisati jer ima izmjerene vrijednosti. Možete ga deaktivirati."
+msgstr ""
+"\"%(record)s\" se ne može obrisati jer ima izmjerene vrijednosti. Možete ga "
+"deaktivirati."
 
 #: catalog/deletion.py:76
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has articles. Delete the "
 "articles first."
-msgstr "\"%(record)s\" se ne može obrisati jer ima artikle. Prvo obrišite artikle."
+msgstr ""
+"\"%(record)s\" se ne može obrisati jer ima artikle. Prvo obrišite artikle."
 
 #: catalog/export.py:10
 msgid "Yes"
@@ -535,6 +539,10 @@ msgstr "Hrvatski"
 msgid "Italian"
 msgstr "Talijanski"
 
+#: config/settings.py:127
+msgid "French"
+msgstr "Francuski"
+
 #: measurements/entry.py:26
 msgid "Enter the employee number."
 msgstr "Upišite matični broj."
@@ -705,7 +713,9 @@ msgstr "Stranica je zastarjela"
 msgid ""
 "The page was out of date (for example, someone logged in in another tab or "
 "window of this browser), so nothing was saved or changed."
-msgstr "Stranica je bila zastarjela (npr. netko se prijavio u drugom tabu ili prozoru ovog preglednika), pa ništa nije spremljeno ni promijenjeno."
+msgstr ""
+"Stranica je bila zastarjela (npr. netko se prijavio u drugom tabu ili "
+"prozoru ovog preglednika), pa ništa nije spremljeno ni promijenjeno."
 
 #: templates/403_csrf.html:9
 msgid "Go back, refresh the page (F5) and try again."
@@ -991,7 +1001,9 @@ msgstr "Nova kategorija"
 msgid ""
 "Delete category %(record)s for good? Its list of elements is deleted too. "
 "This cannot be undone."
-msgstr "Trajno obrisati kategoriju %(record)s? Briše se i njezin popis elemenata. Ovo se ne može poništiti."
+msgstr ""
+"Trajno obrisati kategoriju %(record)s? Briše se i njezin popis elemenata. "
+"Ovo se ne može poništiti."
 
 #: templates/catalog/category_list.html:47
 msgid "No categories yet."
@@ -1036,7 +1048,9 @@ msgstr "Retci s greškama se preskaču i navode."
 msgid ""
 "Delete element %(record)s for good? It is also removed from its categories. "
 "This cannot be undone."
-msgstr "Trajno obrisati element %(record)s? Uklanja se i iz svojih kategorija. Ovo se ne može poništiti."
+msgstr ""
+"Trajno obrisati element %(record)s? Uklanja se i iz svojih kategorija. Ovo "
+"se ne može poništiti."
 
 #: templates/catalog/element_list.html:69
 #, python-format
@@ -1069,7 +1083,9 @@ msgstr "Greška na serveru: mjerenje NIJE spremljeno. Spremite ponovno."
 msgid ""
 "The page is out of date: the measurement was NOT saved. Note the values, "
 "refresh the page (F5) and enter them again."
-msgstr "Stranica je zastarjela: mjerenje NIJE spremljeno. Zapišite vrijednosti, osvježite stranicu (F5) i unesite ih ponovno."
+msgstr ""
+"Stranica je zastarjela: mjerenje NIJE spremljeno. Zapišite vrijednosti, "
+"osvježite stranicu (F5) i unesite ih ponovno."
 
 #: templates/measurements/entry.html:48
 msgid ""

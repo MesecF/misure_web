@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 10:47+0100\n"
+"POT-Creation-Date: 2026-11-06 11:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,8 +19,7 @@ msgstr ""
 
 #: accounts/admin.py:19
 msgid "Tenant users cannot have staff or superuser access."
-msgstr ""
-"Gli utenti di un'azienda non possono avere accesso staff o superutente."
+msgstr "Gli utenti di un'azienda non possono avere accesso staff o superutente."
 
 #: accounts/admin.py:49
 msgid "Personal info"
@@ -169,21 +168,27 @@ msgstr "accessi non riusciti"
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measurements. You can "
 "deactivate it."
-msgstr "\"%(record)s\" non si può eliminare perché ha misurazioni. Si può disattivare."
+msgstr ""
+"\"%(record)s\" non si può eliminare perché ha misurazioni. Si può "
+"disattivare."
 
 #: catalog/deletion.py:58
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measured values. You can "
 "deactivate it."
-msgstr "\"%(record)s\" non si può eliminare perché ha valori misurati. Si può disattivare."
+msgstr ""
+"\"%(record)s\" non si può eliminare perché ha valori misurati. Si può "
+"disattivare."
 
 #: catalog/deletion.py:76
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has articles. Delete the "
 "articles first."
-msgstr "\"%(record)s\" non si può eliminare perché ha articoli. Eliminare prima gli articoli."
+msgstr ""
+"\"%(record)s\" non si può eliminare perché ha articoli. Eliminare prima gli "
+"articoli."
 
 #: catalog/export.py:10
 msgid "Yes"
@@ -538,6 +543,10 @@ msgstr "Croato"
 msgid "Italian"
 msgstr "Italiano"
 
+#: config/settings.py:127
+msgid "French"
+msgstr "Francese"
+
 #: measurements/entry.py:26
 msgid "Enter the employee number."
 msgstr "Inserire la matricola."
@@ -709,7 +718,10 @@ msgstr "Pagina non aggiornata"
 msgid ""
 "The page was out of date (for example, someone logged in in another tab or "
 "window of this browser), so nothing was saved or changed."
-msgstr "La pagina non era aggiornata (ad esempio qualcuno ha effettuato l'accesso in un'altra scheda o finestra di questo browser), quindi non è stato salvato né modificato nulla."
+msgstr ""
+"La pagina non era aggiornata (ad esempio qualcuno ha effettuato l'accesso in "
+"un'altra scheda o finestra di questo browser), quindi non è stato salvato né "
+"modificato nulla."
 
 #: templates/403_csrf.html:9
 msgid "Go back, refresh the page (F5) and try again."
@@ -900,7 +912,9 @@ msgstr "Modifica"
 #: templates/catalog/article_list.html:77
 #, python-format
 msgid "Delete article %(record)s for good? This cannot be undone."
-msgstr "Eliminare definitivamente l'articolo %(record)s? L'operazione non si può annullare."
+msgstr ""
+"Eliminare definitivamente l'articolo %(record)s? L'operazione non si può "
+"annullare."
 
 #: templates/catalog/article_list.html:83
 msgid "No articles found."
@@ -997,7 +1011,9 @@ msgstr "Nuova categoria"
 msgid ""
 "Delete category %(record)s for good? Its list of elements is deleted too. "
 "This cannot be undone."
-msgstr "Eliminare definitivamente la categoria %(record)s? Viene eliminato anche il suo elenco di elementi. L'operazione non si può annullare."
+msgstr ""
+"Eliminare definitivamente la categoria %(record)s? Viene eliminato anche il "
+"suo elenco di elementi. L'operazione non si può annullare."
 
 #: templates/catalog/category_list.html:47
 msgid "No categories yet."
@@ -1043,12 +1059,16 @@ msgstr "Le righe con errori vengono saltate ed elencate."
 msgid ""
 "Delete element %(record)s for good? It is also removed from its categories. "
 "This cannot be undone."
-msgstr "Eliminare definitivamente l'elemento %(record)s? Viene tolto anche dalle sue categorie. L'operazione non si può annullare."
+msgstr ""
+"Eliminare definitivamente l'elemento %(record)s? Viene tolto anche dalle sue "
+"categorie. L'operazione non si può annullare."
 
 #: templates/catalog/element_list.html:69
 #, python-format
 msgid "Delete element %(record)s for good? This cannot be undone."
-msgstr "Eliminare definitivamente l'elemento %(record)s? L'operazione non si può annullare."
+msgstr ""
+"Eliminare definitivamente l'elemento %(record)s? L'operazione non si può "
+"annullare."
 
 #: templates/catalog/element_list.html:76
 msgid "No elements found."
@@ -1077,7 +1097,9 @@ msgstr ""
 msgid ""
 "The page is out of date: the measurement was NOT saved. Note the values, "
 "refresh the page (F5) and enter them again."
-msgstr "La pagina non è aggiornata: la misurazione NON è stata salvata. Annotare i valori, aggiornare la pagina (F5) e inserirli di nuovo."
+msgstr ""
+"La pagina non è aggiornata: la misurazione NON è stata salvata. Annotare i "
+"valori, aggiornare la pagina (F5) e inserirli di nuovo."
 
 #: templates/measurements/entry.html:48
 msgid ""

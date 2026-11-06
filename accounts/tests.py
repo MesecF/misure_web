@@ -150,7 +150,7 @@ class LoginFlowTests(TestCase):
         self.assertEqual(self.client.get(reverse('measurements:article_panel')).status_code, 302)
 
     def test_help_in_ui_language_with_admin_sections_for_admin_only(self):
-        expected = {'en': 'User guide', 'hr': 'Upute za korištenje', 'it': "Guida all'uso"}
+        expected = {'en': 'User guide', 'hr': 'Upute za korištenje', 'it': "Guida all'uso", 'fr': "Guide d'utilisation"}
         for user, admin_sections in ((self.user_a, False), (self.admin_a, True)):
             self.client.force_login(user)
             for language, title in expected.items():
@@ -205,6 +205,7 @@ class LoginFlowTests(TestCase):
         expected = {
             'hr': ['Novo mjerenje', 'Administracija', 'Odjava', 'Kategorije'],
             'it': ['Nuova misurazione', 'Amministrazione', 'Esci', 'Categorie'],
+            'fr': ['Nouvelle mesure', 'Administration', 'Se déconnecter', 'Catégories'],
             'en': ['New measurement', 'Administration', 'Log out', 'Categories'],
         }
         for language, texts in expected.items():
