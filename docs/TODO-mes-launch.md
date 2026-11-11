@@ -42,7 +42,7 @@ tablet). The worker must not do anything: Misure opens already logged in to the 
    hidden)?
 3. Show progress, e.g. "Measurement 2 of 5"? (recommended)
 4. If the worker closes the window before M measurements, the saved ones stay and the rest are not made. OK?
-5. Language: does the MES send the language (en/hr/it), or keep the language last chosen on the device?
+5. Language: does the MES send the language (en/hr/it/fr/ar), or keep the language last chosen on the device?
 6. Limits: proposed M 1–50, N 0–60000 ms, N default 2000 ms.
 7. Link validity: proposed 2 minutes, single use.
 

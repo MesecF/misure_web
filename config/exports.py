@@ -5,6 +5,7 @@ import io
 
 from django.http import HttpResponse
 from django.utils import timezone
+from django.utils.translation import get_language_bidi
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
 from openpyxl.styles import Font
@@ -28,11 +29,13 @@ def xlsx_response(title, names, rows, filename):
     get a number format; text, such as barcodes, stays text.
     Write-only workbook: rows are streamed, which keeps large exports fast. Column widths must
     be set before the first row, so the rows are collected first to measure them.
+    In a right-to-left UI language (Arabic) the sheet is right-to-left too: column A is on the right.
     """
     rows = list(rows)
     workbook = Workbook(write_only=True)
     sheet = workbook.create_sheet(title[:31])
     sheet.freeze_panes = 'A2'
+    sheet.sheet_view.rightToLeft = get_language_bidi()
 
     for index, name in enumerate(names):
         values = [row[index] for row in rows if row[index] is not None]

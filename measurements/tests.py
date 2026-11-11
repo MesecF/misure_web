@@ -292,6 +292,15 @@ class MeasurementListTests(MeasurementTestCase):
         self.assertEqual(rows[2][1], 111)
         self.assertEqual(rows[2][7:9], (12.5, 7))
         self.assertEqual(rows[2][9], 'operator')
+        self.assertFalse(sheet.sheet_view.rightToLeft)
+
+    def test_export_xlsx_in_arabic_is_right_to_left(self):
+        self.client.cookies['django_language'] = 'ar'
+        response = self.client.get(reverse('measurements:export', args=['xlsx']), {'category': self.category.pk})
+        sheet = load_workbook(BytesIO(response.content)).active
+        self.assertTrue(sheet.sheet_view.rightToLeft)
+        self.assertEqual(sheet.freeze_panes, 'A2')
+        self.assertEqual(next(sheet.values)[0], 'وقت القياس')
 
     def test_export_of_too_long_range_returns_to_list_with_message(self):
         params = {'date_from': '2025-01-01', 'date_to': '2026-01-02', 'labels': 'names'}

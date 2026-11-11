@@ -150,7 +150,8 @@ class LoginFlowTests(TestCase):
         self.assertEqual(self.client.get(reverse('measurements:article_panel')).status_code, 302)
 
     def test_help_in_ui_language_with_admin_sections_for_admin_only(self):
-        expected = {'en': 'User guide', 'hr': 'Upute za korištenje', 'it': "Guida all'uso", 'fr': "Guide d'utilisation"}
+        expected = {'en': 'User guide', 'hr': 'Upute za korištenje', 'it': "Guida all'uso", 'fr': "Guide d'utilisation",
+                    'ar': 'دليل المستخدم'}
         for user, admin_sections in ((self.user_a, False), (self.admin_a, True)):
             self.client.force_login(user)
             for language, title in expected.items():
@@ -206,6 +207,7 @@ class LoginFlowTests(TestCase):
             'hr': ['Novo mjerenje', 'Administracija', 'Odjava', 'Kategorije'],
             'it': ['Nuova misurazione', 'Amministrazione', 'Esci', 'Categorie'],
             'fr': ['Nouvelle mesure', 'Administration', 'Se déconnecter', 'Catégories'],
+            'ar': ['قياس جديد', 'الإدارة', 'تسجيل الخروج', 'الفئات'],
             'en': ['New measurement', 'Administration', 'Log out', 'Categories'],
         }
         for language, texts in expected.items():
@@ -213,6 +215,17 @@ class LoginFlowTests(TestCase):
             response = self.client.get(reverse('home'))
             for text in texts:
                 self.assertContains(response, text, msg_prefix=language)
+
+    def test_arabic_is_right_to_left(self):
+        self.client.post(reverse('set_language'), {'language': 'ar', 'next': reverse('login')})
+        response = self.client.get(reverse('login'))
+        self.assertContains(response, '<html lang="ar" dir="rtl">')
+        self.assertContains(response, 'bootstrap.rtl.min.css')
+        # Other languages keep the left-to-right stylesheet
+        self.client.post(reverse('set_language'), {'language': 'fr', 'next': reverse('login')})
+        response = self.client.get(reverse('login'))
+        self.assertContains(response, '<html lang="fr">')
+        self.assertNotContains(response, 'bootstrap.rtl.min.css')
 
     def test_login_error_is_translated(self):
         self.client.post(reverse('set_language'), {'language': 'hr', 'next': '/'})

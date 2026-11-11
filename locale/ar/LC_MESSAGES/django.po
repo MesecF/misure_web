@@ -1,0 +1,1258 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-11 14:31+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: accounts/admin.py:19
+msgid "Tenant users cannot have staff or superuser access."
+msgstr "مستخدمو الشركات لا يمكن أن يكون لهم وصول الموظفين (staff) أو المشرف العام."
+
+#: accounts/admin.py:49
+msgid "Personal info"
+msgstr "معلومات شخصية"
+
+#: accounts/admin.py:50
+msgid "Permissions"
+msgstr "الصلاحيات"
+
+#: accounts/admin.py:51
+msgid "Important dates"
+msgstr "تواريخ مهمة"
+
+#: accounts/forms.py:14
+msgid "Company"
+msgstr "الشركة"
+
+#: accounts/forms.py:15
+msgid "Select company"
+msgstr "اختر الشركة"
+
+#: accounts/forms.py:17
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: accounts/forms.py:18
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: accounts/forms.py:36
+#, python-format
+msgid "Too many failed login attempts. Try again in %(minutes)d minutes."
+msgstr "محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد %(minutes)d دقيقة."
+
+#: accounts/forms.py:40
+msgid "Invalid company, username or password."
+msgstr "الشركة أو اسم المستخدم أو كلمة المرور غير صحيحة."
+
+#: accounts/models.py:13 catalog/models.py:14 catalog/models.py:34
+#: catalog/models.py:71 templates/catalog/article_import.html:26
+#: templates/catalog/article_import.html:34
+#: templates/catalog/element_import.html:26
+#: templates/catalog/element_import.html:32
+msgid "code"
+msgstr "رمز"
+
+#: accounts/models.py:14 catalog/models.py:15 catalog/models.py:72
+#: templates/catalog/element_import.html:26
+#: templates/catalog/element_import.html:32
+msgid "name"
+msgstr "اسم"
+
+#: accounts/models.py:15 catalog/models.py:16 catalog/models.py:39
+#: catalog/models.py:74
+msgid "active"
+msgstr "نشط"
+
+#: accounts/models.py:20 accounts/models.py:54 accounts/models.py:123
+#: catalog/models.py:13 catalog/models.py:33 catalog/models.py:70
+#: catalog/models.py:98 measurements/models.py:18
+msgid "tenant"
+msgstr "شركة"
+
+#: accounts/models.py:21
+msgid "tenants"
+msgstr "شركات"
+
+#: accounts/models.py:41
+msgid "Administrator"
+msgstr "مسؤول"
+
+#: accounts/models.py:42
+msgid "User"
+msgstr "مستخدم"
+
+#: accounts/models.py:45 accounts/models.py:125
+msgid "username"
+msgstr "اسم المستخدم"
+
+#: accounts/models.py:46
+msgid "Letters, digits and @ . + - _ only."
+msgstr "أحرف وأرقام و @ . + - _ فقط."
+
+#: accounts/models.py:56
+msgid "role"
+msgstr "الدور"
+
+#: accounts/models.py:63
+msgid "user"
+msgstr "مستخدم"
+
+#: accounts/models.py:64
+msgid "users"
+msgstr "مستخدمون"
+
+#: accounts/models.py:69
+msgid "This tenant already has a user with this username."
+msgstr "لهذه الشركة مستخدم بهذا الاسم مسبقاً."
+
+#: accounts/models.py:75
+msgid "A superadmin with this username already exists."
+msgstr "يوجد مسبقاً مشرف عام (superadmin) بهذا الاسم."
+
+#: accounts/models.py:80
+msgid "This tenant already has a user with this role."
+msgstr "لهذه الشركة مستخدم بهذا الدور مسبقاً."
+
+#: accounts/models.py:86
+msgid ""
+"Tenant users must have a role; superadmins must not have a tenant or role."
+msgstr "مستخدمو الشركات يجب أن يكون لهم دور؛ المشرفون العامون يجب ألا تكون لهم شركة أو دور."
+
+#: accounts/models.py:98
+msgid "created at"
+msgstr "تاريخ الإنشاء"
+
+#: accounts/models.py:103
+msgid "created by"
+msgstr "أنشأه"
+
+#: accounts/models.py:105
+msgid "updated at"
+msgstr "تاريخ التعديل"
+
+#: accounts/models.py:112
+msgid "updated by"
+msgstr "عدّله"
+
+#: accounts/models.py:126
+msgid "failed at"
+msgstr "وقت الفشل"
+
+#: accounts/models.py:130
+msgid "login failure"
+msgstr "فشل تسجيل الدخول"
+
+#: accounts/models.py:131
+msgid "login failures"
+msgstr "حالات فشل تسجيل الدخول"
+
+#: catalog/deletion.py:48 catalog/deletion.py:73
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measurements. You can "
+"deactivate it."
+msgstr "لا يمكن حذف \"%(record)s\" لأن له قياسات. يمكنك تعطيله."
+
+#: catalog/deletion.py:58
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has measured values. You can "
+"deactivate it."
+msgstr "لا يمكن حذف \"%(record)s\" لأن له قيماً مقاسة. يمكنك تعطيله."
+
+#: catalog/deletion.py:76
+#, python-format
+msgid ""
+"\"%(record)s\" cannot be deleted because it has articles. Delete the "
+"articles first."
+msgstr "لا يمكن حذف \"%(record)s\" لأن له أصنافاً. احذف الأصناف أولاً."
+
+#: catalog/export.py:10
+msgid "Yes"
+msgstr "نعم"
+
+#: catalog/export.py:10
+msgid "No"
+msgstr "لا"
+
+#: catalog/export.py:16 templates/catalog/article_list.html:33
+#: templates/catalog/article_list.html:66
+#: templates/catalog/category_list.html:29
+#: templates/catalog/element_list.html:21
+#: templates/catalog/element_list.html:55
+msgid "Active"
+msgstr "نشط"
+
+#: catalog/export.py:16
+msgid "Created by"
+msgstr "أنشأه"
+
+#: catalog/export.py:16
+msgid "Created at"
+msgstr "تاريخ الإنشاء"
+
+#: catalog/export.py:16
+msgid "Changed by"
+msgstr "عدّله"
+
+#: catalog/export.py:16
+msgid "Changed at"
+msgstr "تاريخ التعديل"
+
+#: catalog/export.py:20 catalog/export.py:30 catalog/importers.py:158
+#: catalog/importers.py:223 templates/catalog/article_list.html:47
+#: templates/catalog/category_elements.html:22
+#: templates/catalog/category_list.html:16
+#: templates/catalog/element_list.html:32
+#: templates/measurements/measurement_list.html:87
+msgid "Code"
+msgstr "الرمز"
+
+#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:10
+#: templates/catalog/article_list.html:48
+#: templates/measurements/measurement_detail.html:21
+#: templates/measurements/measurement_list.html:56
+#: templates/measurements/measurement_list.html:88
+#: templates/measurements/partials/article_panel.html:10
+msgid "Color"
+msgstr "اللون"
+
+#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:10
+#: templates/catalog/article_list.html:49
+#: templates/measurements/measurement_detail.html:22
+#: templates/measurements/measurement_list.html:60
+#: templates/measurements/measurement_list.html:89
+#: templates/measurements/partials/article_panel.html:11
+msgid "Size"
+msgstr "المقاس"
+
+#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:11
+#: templates/catalog/article_list.html:24
+#: templates/catalog/article_list.html:50
+#: templates/measurements/measurement_detail.html:23
+#: templates/measurements/measurement_list.html:37
+#: templates/measurements/measurement_list.html:91
+#: templates/measurements/partials/article_panel.html:12
+msgid "Category"
+msgstr "الفئة"
+
+#: catalog/export.py:20
+msgid "Category name"
+msgstr "اسم الفئة"
+
+#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:10
+#: templates/catalog/article_list.html:51 templates/measurements/entry.html:36
+#: templates/measurements/measurement_list.html:90
+msgid "Barcode"
+msgstr "الباركود"
+
+#: catalog/export.py:30 catalog/importers.py:223
+#: templates/catalog/category_elements.html:23
+#: templates/catalog/category_list.html:17
+#: templates/catalog/element_list.html:33
+msgid "Name"
+msgstr "الاسم"
+
+#: catalog/export.py:30 catalog/importers.py:223
+#: templates/catalog/category_elements.html:24
+#: templates/catalog/element_list.html:34
+msgid "Unit"
+msgstr "الوحدة"
+
+#: catalog/export.py:30 templates/base.html:34
+#: templates/catalog/category_list.html:4
+#: templates/catalog/category_list.html:8
+#: templates/catalog/element_list.html:35
+msgid "Categories"
+msgstr "الفئات"
+
+#: catalog/forms.py:36
+msgid "The code cannot be changed because the category has measurements."
+msgstr "لا يمكن تغيير الرمز لأن للفئة قياسات."
+
+#: catalog/forms.py:42
+msgid "A category with this code already exists."
+msgstr "توجد مسبقاً فئة بهذا الرمز."
+
+#: catalog/forms.py:58
+msgid "Cannot be changed because the element has measured values."
+msgstr "لا يمكن التغيير لأن للعنصر قيماً مقاسة."
+
+#: catalog/forms.py:60
+msgid ""
+"The element has measured values: a new name is also shown for earlier "
+"measurements in the measurement list and export."
+msgstr "للعنصر قيم مقاسة: الاسم الجديد يظهر أيضاً للقياسات السابقة في قائمة القياسات وفي التصدير."
+
+#: catalog/forms.py:67
+msgid "An element with this code already exists."
+msgstr "يوجد مسبقاً عنصر بهذا الرمز."
+
+#: catalog/forms.py:89
+msgid ""
+"Unique within the category. Numbering in steps of 10 leaves room to insert "
+"elements later."
+msgstr "فريد داخل الفئة. الترقيم بخطوات من 10 يترك مجالاً لإدراج عناصر لاحقاً."
+
+#: catalog/forms.py:95
+msgid "This category already has an element with this sort order."
+msgstr "لهذه الفئة عنصر بهذا الترتيب مسبقاً."
+
+#: catalog/forms.py:133 catalog/importers.py:187
+#, python-format
+msgid ""
+"An article with this code, color and size already exists (barcode "
+"%(barcode)s)."
+msgstr "يوجد مسبقاً صنف بهذا الرمز واللون والمقاس (الباركود %(barcode)s)."
+
+#: catalog/forms.py:142
+msgid "An article with this barcode already exists."
+msgstr "يوجد مسبقاً صنف بهذا الباركود."
+
+#: catalog/forms.py:150
+msgid "CSV file"
+msgstr "ملف CSV"
+
+#: catalog/forms.py:157
+#, python-format
+msgid "The file is larger than %(size)d MB."
+msgstr "الملف أكبر من %(size)d ميغابايت."
+
+#: catalog/importers.py:84
+#, python-format
+msgid "Expected %(count)d columns, found %(found)d."
+msgstr "عدد الأعمدة المتوقع: %(count)d، الموجود: %(found)d."
+
+#: catalog/importers.py:86
+msgid "Too many columns."
+msgstr "أعمدة أكثر من اللازم."
+
+#: catalog/importers.py:161 catalog/importers.py:227
+#, python-format
+msgid "%(field)s is empty."
+msgstr "%(field)s: الحقل فارغ."
+
+#: catalog/importers.py:165 catalog/importers.py:229
+#, python-format
+msgid "%(field)s is longer than %(max)d characters."
+msgstr "%(field)s: أطول من %(max)d حرفاً."
+
+#: catalog/importers.py:170
+#, python-format
+msgid "Category \"%(code)s\" does not exist."
+msgstr "الفئة \"%(code)s\" غير موجودة."
+
+#: catalog/importers.py:172
+#, python-format
+msgid "Category \"%(code)s\" is inactive."
+msgstr "الفئة \"%(code)s\" غير نشطة."
+
+#: catalog/importers.py:177 catalog/validators.py:16
+#, python-format
+msgid "\"%(value)s\" is not a valid EAN-13 barcode."
+msgstr "\"%(value)s\" ليس باركود EAN-13 صالحاً."
+
+#: catalog/importers.py:179
+msgid "Barcode appears more than once in the file."
+msgstr "الباركود يظهر أكثر من مرة في الملف."
+
+#: catalog/importers.py:184
+msgid "The same code, color and size appear more than once in the file."
+msgstr "الرمز واللون والمقاس نفسها تظهر أكثر من مرة في الملف."
+
+#: catalog/importers.py:233
+msgid "Code appears more than once in the file."
+msgstr "الرمز يظهر أكثر من مرة في الملف."
+
+#: catalog/importers.py:236
+#, python-format
+msgid "Element \"%(code)s\" already exists."
+msgstr "العنصر \"%(code)s\" موجود مسبقاً."
+
+#: catalog/importers.py:238
+#, python-format
+msgid "Element \"%(code)s\" already exists and is inactive."
+msgstr "العنصر \"%(code)s\" موجود مسبقاً وهو غير نشط."
+
+#: catalog/models.py:21 catalog/models.py:37 catalog/models.py:101
+#: templates/catalog/article_import.html:34
+msgid "category"
+msgstr "فئة"
+
+#: catalog/models.py:22
+msgid "categories"
+msgstr "فئات"
+
+#: catalog/models.py:35 measurements/models.py:27
+#: templates/catalog/article_import.html:26
+#: templates/catalog/article_import.html:34
+msgid "color"
+msgstr "لون"
+
+#: catalog/models.py:36 measurements/models.py:28
+#: templates/catalog/article_import.html:26
+#: templates/catalog/article_import.html:34
+msgid "size"
+msgstr "مقاس"
+
+#: catalog/models.py:38 measurements/models.py:29
+#: templates/catalog/article_import.html:26
+#: templates/catalog/article_import.html:34
+msgid "barcode"
+msgstr "باركود"
+
+#: catalog/models.py:44 measurements/models.py:21
+msgid "article"
+msgstr "صنف"
+
+#: catalog/models.py:45
+msgid "articles"
+msgstr "أصناف"
+
+#: catalog/models.py:64
+msgid "Category belongs to a different tenant."
+msgstr "الفئة تابعة لشركة أخرى."
+
+#: catalog/models.py:73 measurements/models.py:78
+msgid "unit of measure"
+msgstr "وحدة القياس"
+
+#: catalog/models.py:79 catalog/models.py:104 measurements/models.py:74
+msgid "element"
+msgstr "عنصر"
+
+#: catalog/models.py:80
+msgid "elements"
+msgstr "عناصر"
+
+#: catalog/models.py:106
+msgid "sort order"
+msgstr "الترتيب"
+
+#: catalog/models.py:113
+msgid "category element"
+msgstr "عنصر الفئة"
+
+#: catalog/models.py:114
+msgid "category elements"
+msgstr "عناصر الفئة"
+
+#: catalog/models.py:127
+msgid "Belongs to a different tenant."
+msgstr "تابع لشركة أخرى."
+
+#: catalog/views.py:24
+msgid ""
+"The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
+"delimited)\" or \"CSV UTF-8\" and try again."
+msgstr "لا يمكن قراءة الملف كملف CSV. احفظه من Excel بالنوع \"CSV (مفصول بفاصلة منقوطة)\" أو \"CSV UTF-8\" وحاول مرة أخرى."
+
+#: catalog/views.py:30
+#, python-format
+msgid "\"%(record)s\" saved."
+msgstr "تم حفظ \"%(record)s\"."
+
+#: catalog/views.py:47
+#, python-format
+msgid "\"%(record)s\" activated."
+msgstr "تم تفعيل \"%(record)s\"."
+
+#: catalog/views.py:49
+#, python-format
+msgid "\"%(record)s\" deactivated."
+msgstr "تم تعطيل \"%(record)s\"."
+
+#: catalog/views.py:69
+#, python-format
+msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
+msgstr "لا يمكن حذف \"%(record)s\" لأنه مستخدم في القياسات."
+
+#: catalog/views.py:72
+#, python-format
+msgid "\"%(record)s\" deleted."
+msgstr "تم حذف \"%(record)s\"."
+
+#: catalog/views.py:151 templates/base.html:35
+#: templates/catalog/category_elements.html:4
+#: templates/catalog/category_list.html:35
+#: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
+msgid "Elements"
+msgstr "العناصر"
+
+#: catalog/views.py:213
+#, python-format
+msgid "\"%(element)s\" added."
+msgstr "تمت إضافة \"%(element)s\"."
+
+#: catalog/views.py:235
+#, python-format
+msgid "\"%(element)s\" saved."
+msgstr "تم حفظ \"%(element)s\"."
+
+#: catalog/views.py:247
+#, python-format
+msgid "\"%(element)s\" removed from the category."
+msgstr "تمت إزالة \"%(element)s\" من الفئة."
+
+#: catalog/views.py:296 templates/base.html:36
+#: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
+msgid "Articles"
+msgstr "الأصناف"
+
+#: config/settings.py:124
+msgid "English"
+msgstr "الإنجليزية"
+
+#: config/settings.py:125
+msgid "Croatian"
+msgstr "الكرواتية"
+
+#: config/settings.py:126
+msgid "Italian"
+msgstr "الإيطالية"
+
+#: config/settings.py:127
+msgid "French"
+msgstr "الفرنسية"
+
+#: config/settings.py:128
+msgid "Arabic"
+msgstr "العربية"
+
+#: measurements/entry.py:26
+msgid "Enter the employee number."
+msgstr "أدخل رقم الموظف."
+
+#: measurements/entry.py:29
+msgid "The employee number must be a positive whole number."
+msgstr "رقم الموظف يجب أن يكون عدداً صحيحاً موجباً."
+
+#: measurements/entry.py:37
+msgid "Scan the article barcode."
+msgstr "امسح باركود الصنف."
+
+#: measurements/entry.py:40
+#, python-format
+msgid "No article with barcode %(barcode)s."
+msgstr "لا يوجد صنف بالباركود %(barcode)s."
+
+#: measurements/entry.py:42
+#, python-format
+msgid "Article %(article)s is inactive."
+msgstr "الصنف %(article)s غير نشط."
+
+#: measurements/entry.py:44
+#, python-format
+msgid "Category %(category)s is inactive."
+msgstr "الفئة %(category)s غير نشطة."
+
+#: measurements/entry.py:59
+msgid "Enter a number of 0 or more with at most one decimal place."
+msgstr "أدخل عدداً يساوي 0 أو أكثر بخانة عشرية واحدة على الأكثر."
+
+#: measurements/entry.py:83
+msgid "Enter at least one value."
+msgstr "أدخل قيمة واحدة على الأقل."
+
+#: measurements/export.py:10 templates/measurements/measurement_list.html:85
+msgid "Measured at"
+msgstr "وقت القياس"
+
+#: measurements/export.py:10 templates/measurements/entry.html:31
+#: templates/measurements/measurement_detail.html:32
+#: templates/measurements/measurement_detail.html:53
+#: templates/measurements/measurement_list.html:52
+msgid "Employee number"
+msgstr "رقم الموظف"
+
+#: measurements/export.py:10
+msgid "Article code"
+msgstr "رمز الصنف"
+
+#: measurements/export.py:13 templates/measurements/measurement_detail.html:72
+msgid "Entered by"
+msgstr "أدخله"
+
+#: measurements/export.py:13
+msgid "Edited by"
+msgstr "صحّحه"
+
+#: measurements/export.py:13
+msgid "Edited at"
+msgstr "تاريخ التصحيح"
+
+#: measurements/export.py:15 templates/measurements/measurement_detail.html:77
+msgid "Deleted by"
+msgstr "حذفه"
+
+#: measurements/export.py:15
+msgid "Deleted at"
+msgstr "تاريخ الحذف"
+
+#: measurements/export.py:32 templates/base.html:28
+#: templates/measurements/measurement_list.html:4
+#: templates/measurements/measurement_list.html:12
+msgid "Measurements"
+msgstr "القياسات"
+
+#: measurements/models.py:23
+msgid "employee number"
+msgstr "رقم الموظف"
+
+#: measurements/models.py:24
+msgid "measured at"
+msgstr "وقت القياس"
+
+#: measurements/models.py:26
+msgid "article code"
+msgstr "رمز الصنف"
+
+#: measurements/models.py:30 templates/catalog/article_import.html:26
+msgid "category code"
+msgstr "رمز الفئة"
+
+#: measurements/models.py:31
+msgid "category name"
+msgstr "اسم الفئة"
+
+#: measurements/models.py:33
+msgid "deleted at"
+msgstr "تاريخ الحذف"
+
+#: measurements/models.py:40
+msgid "deleted by"
+msgstr "حذفه"
+
+#: measurements/models.py:46 measurements/models.py:71
+msgid "measurement"
+msgstr "قياس"
+
+#: measurements/models.py:47
+msgid "measurements"
+msgstr "قياسات"
+
+#: measurements/models.py:76
+msgid "element code"
+msgstr "رمز العنصر"
+
+#: measurements/models.py:77
+msgid "element name"
+msgstr "اسم العنصر"
+
+#: measurements/models.py:79
+msgid "value"
+msgstr "القيمة"
+
+#: measurements/models.py:83
+msgid "measurement value"
+msgstr "قيمة مقاسة"
+
+#: measurements/models.py:84
+msgid "measurement values"
+msgstr "قيم مقاسة"
+
+#: measurements/views.py:121
+#, python-format
+msgid "An export can cover at most %(days)d days. Choose a shorter date range."
+msgstr "التصدير يغطي %(days)d يوماً على الأكثر. اختر فترة أقصر."
+
+#: measurements/views.py:160
+msgid "Measurement corrected."
+msgstr "تم تصحيح القياس."
+
+#: measurements/views.py:206
+msgid "Measurement deleted."
+msgstr "تم حذف القياس."
+
+#: measurements/views.py:218
+msgid "Measurement restored."
+msgstr "تمت استعادة القياس."
+
+#: templates/403.html:4 templates/403.html:7
+msgid "Access denied"
+msgstr "تم رفض الوصول"
+
+#: templates/403.html:8
+msgid "This page is available only to the company administrator."
+msgstr "هذه الصفحة متاحة لمسؤول الشركة فقط."
+
+#: templates/403.html:9 templates/403_csrf.html:10
+msgid "Back to start page"
+msgstr "العودة إلى الصفحة الرئيسية"
+
+#: templates/403_csrf.html:4 templates/403_csrf.html:7
+msgid "Page out of date"
+msgstr "الصفحة قديمة"
+
+#: templates/403_csrf.html:8
+msgid ""
+"The page was out of date (for example, someone logged in in another tab or "
+"window of this browser), so nothing was saved or changed."
+msgstr "كانت الصفحة قديمة (مثلاً سجّل أحدهم الدخول في تبويب آخر أو نافذة أخرى من هذا المتصفح)، لذلك لم يُحفظ أو يُغيَّر شيء."
+
+#: templates/403_csrf.html:9
+msgid "Go back, refresh the page (F5) and try again."
+msgstr "ارجع، حدّث الصفحة (F5) وحاول مرة أخرى."
+
+#: templates/accounts/login.html:4 templates/accounts/login.html:30
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: templates/base.html:21
+msgid "Menu"
+msgstr "القائمة"
+
+#: templates/base.html:27 templates/measurements/entry.html:4
+#: templates/measurements/entry.html:8
+msgid "New measurement"
+msgstr "قياس جديد"
+
+#: templates/base.html:32
+msgid "Administration"
+msgstr "الإدارة"
+
+#: templates/base.html:40 templates/help/help.html:4
+#: templates/partials/help_link.html:3
+msgid "Help"
+msgstr "مساعدة"
+
+#: templates/base.html:51
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: templates/base.html:64
+msgid "Close"
+msgstr "إغلاق"
+
+#: templates/catalog/article_form.html:4 templates/catalog/article_form.html:9
+msgid "Edit article"
+msgstr "تعديل الصنف"
+
+#: templates/catalog/article_form.html:4 templates/catalog/article_form.html:9
+#: templates/catalog/article_list.html:13 templates/measurements/entry.html:16
+msgid "New article"
+msgstr "صنف جديد"
+
+#: templates/catalog/article_form.html:15
+#: templates/catalog/category_elements.html:36
+#: templates/catalog/category_form.html:15
+#: templates/catalog/element_form.html:15 templates/measurements/entry.html:70
+msgid "Save"
+msgstr "حفظ"
+
+#: templates/catalog/article_form.html:16
+#: templates/catalog/category_form.html:16
+#: templates/catalog/element_form.html:16
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: templates/catalog/article_import.html:4
+#: templates/catalog/article_import.html:7
+msgid "Import articles"
+msgstr "استيراد الأصناف"
+
+#: templates/catalog/article_import.html:18
+#: templates/catalog/element_import.html:18
+msgid "Import"
+msgstr "استيراد"
+
+#: templates/catalog/article_import.html:19
+msgid "Back to articles"
+msgstr "العودة إلى الأصناف"
+
+#: templates/catalog/article_import.html:23
+#: templates/catalog/element_import.html:23
+msgid "File format"
+msgstr "تنسيق الملف"
+
+#: templates/catalog/article_import.html:25
+#: templates/catalog/element_import.html:25
+msgid "Columns separated by a semicolon (;), in this order:"
+msgstr "أعمدة مفصولة بفاصلة منقوطة (;) بهذا الترتيب:"
+
+#: templates/catalog/article_import.html:27
+#: templates/catalog/element_import.html:27
+msgid "The first row is a header and is ignored."
+msgstr "الصف الأول عنوان ويُتجاهل."
+
+#: templates/catalog/article_import.html:28
+msgid ""
+"All columns are required. Category codes are matched regardless of upper or "
+"lower case."
+msgstr "كل الأعمدة مطلوبة. رموز الفئات تُطابَق بغض النظر عن الأحرف الكبيرة والصغيرة."
+
+#: templates/catalog/article_import.html:29
+msgid "Code, color and size are saved in upper case."
+msgstr "الرمز واللون والمقاس تُحفظ بأحرف كبيرة."
+
+#: templates/catalog/article_import.html:30
+msgid ""
+"Each barcode and each combination of code, color and size may exist only "
+"once."
+msgstr "كل باركود وكل تركيبة من الرمز واللون والمقاس يجوز أن توجد مرة واحدة فقط."
+
+#: templates/catalog/article_import.html:31
+msgid ""
+"An existing barcode updates that article; rows with errors are skipped and "
+"listed."
+msgstr "الباركود الموجود يحدّث ذلك الصنف؛ الصفوف التي فيها أخطاء تُتخطى وتُعرض."
+
+#: templates/catalog/article_import.html:32
+msgid ""
+"In Excel, format the barcode column as text, otherwise leading zeros or "
+"digits can be lost."
+msgstr "في Excel نسّق عمود الباركود كنص، وإلا قد تُفقد الأصفار البادئة أو بعض الأرقام."
+
+#: templates/catalog/article_import.html:34
+#: templates/catalog/element_import.html:32
+msgid "Example"
+msgstr "مثال"
+
+#: templates/catalog/article_list.html:10
+#: templates/catalog/element_list.html:10
+#: templates/measurements/measurement_list.html:19
+msgid "Export to Excel"
+msgstr "تصدير إلى Excel"
+
+#: templates/catalog/article_list.html:11
+#: templates/catalog/element_list.html:11
+#: templates/measurements/measurement_list.html:20
+msgid "Export to CSV"
+msgstr "تصدير إلى CSV"
+
+#: templates/catalog/article_list.html:12
+#: templates/catalog/element_list.html:12
+msgid "Import CSV"
+msgstr "استيراد CSV"
+
+#: templates/catalog/article_list.html:21
+msgid "Search by code or barcode"
+msgstr "بحث بالرمز أو الباركود"
+
+#: templates/catalog/article_list.html:21
+#: templates/catalog/article_list.html:39
+msgid "Search"
+msgstr "بحث"
+
+#: templates/catalog/article_list.html:25
+#: templates/measurements/measurement_list.html:39
+msgid "All categories"
+msgstr "كل الفئات"
+
+#: templates/catalog/article_list.html:32
+#: templates/catalog/article_list.html:52
+#: templates/catalog/category_list.html:18
+#: templates/catalog/element_list.html:20
+#: templates/catalog/element_list.html:36
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/catalog/article_list.html:34
+#: templates/catalog/article_list.html:68
+#: templates/catalog/category_elements.html:42
+#: templates/catalog/category_list.html:31
+#: templates/catalog/element_list.html:22
+#: templates/catalog/element_list.html:57
+msgid "Inactive"
+msgstr "غير نشط"
+
+#: templates/catalog/article_list.html:35
+#: templates/catalog/element_list.html:23
+msgid "All"
+msgstr "الكل"
+
+#: templates/catalog/article_list.html:72
+#: templates/catalog/category_list.html:36
+#: templates/catalog/element_list.html:61
+#: templates/measurements/measurement_list.html:115
+msgid "Edit"
+msgstr "تعديل"
+
+#: templates/catalog/article_list.html:77
+#, python-format
+msgid "Delete article %(record)s for good? This cannot be undone."
+msgstr "حذف الصنف %(record)s نهائياً؟ لا يمكن التراجع عن ذلك."
+
+#: templates/catalog/article_list.html:83
+msgid "No articles found."
+msgstr "لم يُعثر على أصناف."
+
+#: templates/catalog/article_list.html:90
+#: templates/measurements/measurement_list.html:125
+msgid "Pages"
+msgstr "الصفحات"
+
+#: templates/catalog/article_list.html:92
+#: templates/measurements/measurement_list.html:128
+#, python-format
+msgid "%(start)s–%(end)s of %(total)s"
+msgstr "%(start)s–%(end)s من %(total)s"
+
+#: templates/catalog/article_list.html:96
+#: templates/measurements/measurement_list.html:134
+msgid "Previous"
+msgstr "السابق"
+
+#: templates/catalog/article_list.html:100
+#: templates/measurements/measurement_list.html:138
+msgid "Next"
+msgstr "التالي"
+
+#: templates/catalog/category_elements.html:9
+#, python-format
+msgid "Elements of category %(category)s"
+msgstr "عناصر الفئة %(category)s"
+
+#: templates/catalog/category_elements.html:12
+msgid "Back to categories"
+msgstr "العودة إلى الفئات"
+
+#: templates/catalog/category_elements.html:21
+#: templates/catalog/category_elements.html:35
+msgid "Order"
+msgstr "الترتيب"
+
+#: templates/catalog/category_elements.html:48
+#, python-format
+msgid "Remove %(element)s from this category?"
+msgstr "إزالة %(element)s من هذه الفئة؟"
+
+#: templates/catalog/category_elements.html:50
+msgid "Remove"
+msgstr "إزالة"
+
+#: templates/catalog/category_elements.html:55
+msgid "No elements in this category yet."
+msgstr "لا توجد عناصر في هذه الفئة بعد."
+
+#: templates/catalog/category_elements.html:61
+msgid ""
+"Inactive elements stay in the list but are not offered when measuring. "
+"Removing an element from the category does not change recorded measurements."
+msgstr "العناصر غير النشطة تبقى في القائمة لكنها لا تُعرض عند القياس. إزالة عنصر من الفئة لا تغيّر القياسات المسجلة."
+
+#: templates/catalog/category_elements.html:68
+msgid "Add element"
+msgstr "إضافة عنصر"
+
+#: templates/catalog/category_elements.html:73
+msgid "Add"
+msgstr "إضافة"
+
+#: templates/catalog/category_elements.html:77
+msgid "All active elements are already in this category."
+msgstr "كل العناصر النشطة موجودة في هذه الفئة مسبقاً."
+
+#: templates/catalog/category_elements.html:78
+#: templates/catalog/element_form.html:4 templates/catalog/element_form.html:9
+#: templates/catalog/element_list.html:13
+msgid "New element"
+msgstr "عنصر جديد"
+
+#: templates/catalog/category_form.html:4
+#: templates/catalog/category_form.html:9
+msgid "Edit category"
+msgstr "تعديل الفئة"
+
+#: templates/catalog/category_form.html:4
+#: templates/catalog/category_form.html:9
+#: templates/catalog/category_list.html:9
+msgid "New category"
+msgstr "فئة جديدة"
+
+#: templates/catalog/category_list.html:41
+#, python-format
+msgid ""
+"Delete category %(record)s for good? Its list of elements is deleted too. "
+"This cannot be undone."
+msgstr "حذف الفئة %(record)s نهائياً؟ قائمة عناصرها تُحذف أيضاً. لا يمكن التراجع عن ذلك."
+
+#: templates/catalog/category_list.html:47
+msgid "No categories yet."
+msgstr "لا توجد فئات بعد."
+
+#: templates/catalog/element_form.html:4 templates/catalog/element_form.html:9
+msgid "Edit element"
+msgstr "تعديل العنصر"
+
+#: templates/catalog/element_import.html:4
+#: templates/catalog/element_import.html:7
+msgid "Import elements"
+msgstr "استيراد العناصر"
+
+#: templates/catalog/element_import.html:19
+msgid "Back to elements"
+msgstr "العودة إلى العناصر"
+
+#: templates/catalog/element_import.html:26
+#: templates/catalog/element_import.html:32
+msgid "unit"
+msgstr "وحدة"
+
+#: templates/catalog/element_import.html:28
+msgid "All columns are required. The code is saved in upper case."
+msgstr "كل الأعمدة مطلوبة. الرمز يُحفظ بأحرف كبيرة."
+
+#: templates/catalog/element_import.html:29
+msgid ""
+"Only new elements are imported: a code that already exists, also as an "
+"inactive element, is rejected."
+msgstr "تُستورد العناصر الجديدة فقط: الرمز الموجود مسبقاً، حتى كعنصر غير نشط، يُرفض."
+
+#: templates/catalog/element_import.html:30
+msgid "Rows with errors are skipped and listed."
+msgstr "الصفوف التي فيها أخطاء تُتخطى وتُعرض."
+
+#: templates/catalog/element_list.html:67
+#, python-format
+msgid ""
+"Delete element %(record)s for good? It is also removed from its categories. "
+"This cannot be undone."
+msgstr "حذف العنصر %(record)s نهائياً؟ يُزال أيضاً من فئاته. لا يمكن التراجع عن ذلك."
+
+#: templates/catalog/element_list.html:69
+#, python-format
+msgid "Delete element %(record)s for good? This cannot be undone."
+msgstr "حذف العنصر %(record)s نهائياً؟ لا يمكن التراجع عن ذلك."
+
+#: templates/catalog/element_list.html:76
+msgid "No elements found."
+msgstr "لم يُعثر على عناصر."
+
+#: templates/home.html:7
+#, python-format
+msgid "Logged in as %(username)s."
+msgstr "تم تسجيل الدخول باسم %(username)s."
+
+#: templates/measurements/entry.html:13
+#: templates/measurements/measurement_list.html:17
+msgid "Show element names"
+msgstr "إظهار أسماء العناصر"
+
+#: templates/measurements/entry.html:19
+msgid "Change employee"
+msgstr "تغيير الموظف"
+
+#: templates/measurements/entry.html:46
+msgid "Server error: the measurement was NOT saved. Please save again."
+msgstr "خطأ في الخادم: لم يتم حفظ القياس. احفظ مرة أخرى."
+
+#: templates/measurements/entry.html:47
+msgid ""
+"The page is out of date: the measurement was NOT saved. Note the values, "
+"refresh the page (F5) and enter them again."
+msgstr "الصفحة قديمة: لم يتم حفظ القياس. دوّن القيم، حدّث الصفحة (F5) وأدخلها من جديد."
+
+#: templates/measurements/entry.html:48
+msgid ""
+"No connection to the server: the measurement was NOT saved. Check the "
+"connection and save again."
+msgstr "لا يوجد اتصال بالخادم: لم يتم حفظ القياس. تحقق من الاتصال واحفظ مرة أخرى."
+
+#: templates/measurements/entry.html:49
+msgid "Server error: the article could not be loaded. Please try again."
+msgstr "خطأ في الخادم: تعذّر تحميل الصنف. حاول مرة أخرى."
+
+#: templates/measurements/entry.html:50
+msgid ""
+"No connection to the server: the article could not be loaded. Check the "
+"connection and try again."
+msgstr "لا يوجد اتصال بالخادم: تعذّر تحميل الصنف. تحقق من الاتصال وحاول مرة أخرى."
+
+#: templates/measurements/entry.html:59
+msgid "Save measurement?"
+msgstr "حفظ القياس؟"
+
+#: templates/measurements/entry.html:63
+msgid "No values entered."
+msgstr "لم تُدخل أي قيم."
+
+#: templates/measurements/entry.html:67
+msgid "Back"
+msgstr "رجوع"
+
+#: templates/measurements/measurement_detail.html:4
+#: templates/measurements/measurement_detail.html:9
+msgid "Measurement"
+msgstr "قياس"
+
+#: templates/measurements/measurement_detail.html:10
+#: templates/measurements/measurement_list.html:112
+msgid "deleted"
+msgstr "محذوف"
+
+#: templates/measurements/measurement_detail.html:13
+msgid "Back to measurements"
+msgstr "العودة إلى القياسات"
+
+#: templates/measurements/measurement_detail.html:50
+msgid "Save correction"
+msgstr "حفظ التصحيح"
+
+#: templates/measurements/measurement_detail.html:74
+msgid "Last corrected by"
+msgstr "آخر تصحيح بواسطة"
+
+#: templates/measurements/measurement_detail.html:87
+msgid "Restore measurement"
+msgstr "استعادة القياس"
+
+#: templates/measurements/measurement_detail.html:91
+msgid "Delete this measurement?"
+msgstr "حذف هذا القياس؟"
+
+#: templates/measurements/measurement_detail.html:94
+msgid "Delete measurement"
+msgstr "حذف القياس"
+
+#: templates/measurements/measurement_list.html:29
+msgid "From"
+msgstr "من"
+
+#: templates/measurements/measurement_list.html:33
+msgid "To"
+msgstr "إلى"
+
+#: templates/measurements/measurement_list.html:42
+msgid "inactive"
+msgstr "غير نشطة"
+
+#: templates/measurements/measurement_list.html:48
+msgid "Article code or barcode"
+msgstr "رمز الصنف أو الباركود"
+
+#: templates/measurements/measurement_list.html:67
+msgid "Show deleted"
+msgstr "إظهار المحذوفة"
+
+#: templates/measurements/measurement_list.html:72
+msgid "Filter"
+msgstr "تصفية"
+
+#: templates/measurements/measurement_list.html:73
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#: templates/measurements/measurement_list.html:79
+msgid "There are no categories yet."
+msgstr "لا توجد فئات بعد."
+
+#: templates/measurements/measurement_list.html:86
+#: templates/measurements/partials/article_panel.html:54
+msgid "Employee"
+msgstr "الموظف"
+
+#: templates/measurements/measurement_list.html:113
+msgid "corrected"
+msgstr "مصحَّح"
+
+#: templates/measurements/measurement_list.html:115
+msgid "Details"
+msgstr "التفاصيل"
+
+#: templates/measurements/measurement_list.html:119
+msgid "No measurements found."
+msgstr "لم يُعثر على قياسات."
+
+#: templates/measurements/partials/article_panel.html:18
+#, python-format
+msgid "Measurement saved at %(time)s. Next measurement of the same article:"
+msgstr "تم حفظ القياس في %(time)s. القياس التالي لنفس الصنف:"
+
+#: templates/measurements/partials/article_panel.html:41
+#, python-format
+msgid "No elements are defined for category %(category)s."
+msgstr "لا توجد عناصر معرّفة للفئة %(category)s."
+
+#: templates/measurements/partials/article_panel.html:47
+msgid "Today's measurements of this article"
+msgstr "قياسات اليوم لهذا الصنف"
+
+#: templates/measurements/partials/article_panel.html:53
+msgid "Time"
+msgstr "الوقت"
+
+#: templates/measurements/partials/article_panel.html:74
+msgid "No measurements yet today."
+msgstr "لا توجد قياسات اليوم بعد."
+
+#: templates/partials/audit_info.html:4
+#, python-format
+msgid "Created by %(user)s, %(date)s."
+msgstr "أنشأه %(user)s، %(date)s."
+
+#: templates/partials/audit_info.html:6
+#, python-format
+msgid "Last changed by %(user)s, %(date)s."
+msgstr "آخر تغيير بواسطة %(user)s، %(date)s."
+
+#: templates/partials/delete_button.html:10
+msgid "Delete"
+msgstr "حذف"
+
+#: templates/partials/download_script.html:3
+msgid "Preparing file…"
+msgstr "جارٍ تحضير الملف…"
+
+#: templates/partials/download_script.html:4
+msgid "The export failed. Please try again."
+msgstr "فشل التصدير. حاول مرة أخرى."
+
+#: templates/partials/import_result.html:6
+msgid "Import result"
+msgstr "نتيجة الاستيراد"
+
+#: templates/partials/import_result.html:8
+msgid "New"
+msgstr "جديدة"
+
+#: templates/partials/import_result.html:10
+msgid "Updated"
+msgstr "محدَّثة"
+
+#: templates/partials/import_result.html:11
+msgid "Unchanged"
+msgstr "بدون تغيير"
+
+#: templates/partials/import_result.html:13
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#: templates/partials/import_result.html:21
+msgid "Line"
+msgstr "السطر"
+
+#: templates/partials/import_result.html:22
+msgid "Content"
+msgstr "المحتوى"
+
+#: templates/partials/import_result.html:23
+msgid "Reason"
+msgstr "السبب"
+
+#: templates/partials/language_switch.html:8
+msgid "Language"
+msgstr "اللغة"
+
+#: templates/partials/toggle_active.html:6
+msgid "Deactivate"
+msgstr "تعطيل"
+
+#: templates/partials/toggle_active.html:8
+msgid "Activate"
+msgstr "تفعيل"

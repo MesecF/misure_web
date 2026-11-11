@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 11:42+0100\n"
+"POT-Creation-Date: 2026-11-11 14:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -280,7 +280,7 @@ msgstr "Naziv"
 msgid "Unit"
 msgstr "Jedinica"
 
-#: catalog/export.py:30 templates/base.html:32
+#: catalog/export.py:30 templates/base.html:34
 #: templates/catalog/category_list.html:4
 #: templates/catalog/category_list.html:8
 #: templates/catalog/element_list.html:35
@@ -500,7 +500,7 @@ msgstr "\"%(record)s\" se ne može obrisati jer se koristi u mjerenjima."
 msgid "\"%(record)s\" deleted."
 msgstr "\"%(record)s\" obrisano."
 
-#: catalog/views.py:151 templates/base.html:33
+#: catalog/views.py:151 templates/base.html:35
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
@@ -522,7 +522,7 @@ msgstr "\"%(element)s\" spremljeno."
 msgid "\"%(element)s\" removed from the category."
 msgstr "\"%(element)s\" uklonjeno iz kategorije."
 
-#: catalog/views.py:296 templates/base.html:34
+#: catalog/views.py:296 templates/base.html:36
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Artikli"
@@ -542,6 +542,10 @@ msgstr "Talijanski"
 #: config/settings.py:127
 msgid "French"
 msgstr "Francuski"
+
+#: config/settings.py:128
+msgid "Arabic"
+msgstr "Arapski"
 
 #: measurements/entry.py:26
 msgid "Enter the employee number."
@@ -613,7 +617,7 @@ msgstr "Obrisao"
 msgid "Deleted at"
 msgstr "Obrisano"
 
-#: measurements/export.py:32 templates/base.html:26
+#: measurements/export.py:32 templates/base.html:28
 #: templates/measurements/measurement_list.html:4
 #: templates/measurements/measurement_list.html:12
 msgid "Measurements"
@@ -725,29 +729,29 @@ msgstr "Vratite se, osvježite stranicu (F5) i pokušajte ponovno."
 msgid "Log in"
 msgstr "Prijava"
 
-#: templates/base.html:19
+#: templates/base.html:21
 msgid "Menu"
 msgstr "Izbornik"
 
-#: templates/base.html:25 templates/measurements/entry.html:4
+#: templates/base.html:27 templates/measurements/entry.html:4
 #: templates/measurements/entry.html:8
 msgid "New measurement"
 msgstr "Novo mjerenje"
 
-#: templates/base.html:30
+#: templates/base.html:32
 msgid "Administration"
 msgstr "Administracija"
 
-#: templates/base.html:38 templates/help/help.html:4
+#: templates/base.html:40 templates/help/help.html:4
 #: templates/partials/help_link.html:3
 msgid "Help"
 msgstr "Pomoć"
 
-#: templates/base.html:49
+#: templates/base.html:51
 msgid "Log out"
 msgstr "Odjava"
 
-#: templates/base.html:62
+#: templates/base.html:64
 msgid "Close"
 msgstr "Zatvori"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 11:42+0100\n"
+"POT-Creation-Date: 2026-11-11 14:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,9 @@ msgstr ""
 
 #: accounts/admin.py:19
 msgid "Tenant users cannot have staff or superuser access."
-msgstr "Les utilisateurs d'une société ne peuvent pas avoir d'accès staff ou superutilisateur."
+msgstr ""
+"Les utilisateurs d'une société ne peuvent pas avoir d'accès staff ou "
+"superutilisateur."
 
 #: accounts/admin.py:49
 msgid "Personal info"
@@ -52,7 +54,8 @@ msgstr "Mot de passe"
 #: accounts/forms.py:36
 #, python-format
 msgid "Too many failed login attempts. Try again in %(minutes)d minutes."
-msgstr "Trop de tentatives de connexion échouées. Réessayez dans %(minutes)d minutes."
+msgstr ""
+"Trop de tentatives de connexion échouées. Réessayez dans %(minutes)d minutes."
 
 #: accounts/forms.py:40
 msgid "Invalid company, username or password."
@@ -130,7 +133,9 @@ msgstr "Cette société a déjà un utilisateur avec ce rôle."
 #: accounts/models.py:86
 msgid ""
 "Tenant users must have a role; superadmins must not have a tenant or role."
-msgstr "Les utilisateurs d'une société doivent avoir un rôle ; les superadmins ne doivent avoir ni société ni rôle."
+msgstr ""
+"Les utilisateurs d'une société doivent avoir un rôle ; les superadmins ne "
+"doivent avoir ni société ni rôle."
 
 #: accounts/models.py:98
 msgid "created at"
@@ -165,21 +170,27 @@ msgstr "échecs de connexion"
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measurements. You can "
 "deactivate it."
-msgstr "« %(record)s » ne peut pas être supprimé car il a des mesures. Vous pouvez le désactiver."
+msgstr ""
+"« %(record)s » ne peut pas être supprimé car il a des mesures. Vous pouvez "
+"le désactiver."
 
 #: catalog/deletion.py:58
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has measured values. You can "
 "deactivate it."
-msgstr "« %(record)s » ne peut pas être supprimé car il a des valeurs mesurées. Vous pouvez le désactiver."
+msgstr ""
+"« %(record)s » ne peut pas être supprimé car il a des valeurs mesurées. Vous "
+"pouvez le désactiver."
 
 #: catalog/deletion.py:76
 #, python-format
 msgid ""
 "\"%(record)s\" cannot be deleted because it has articles. Delete the "
 "articles first."
-msgstr "« %(record)s » ne peut pas être supprimé car il a des articles. Supprimez d'abord les articles."
+msgstr ""
+"« %(record)s » ne peut pas être supprimé car il a des articles. Supprimez "
+"d'abord les articles."
 
 #: catalog/export.py:10
 msgid "Yes"
@@ -273,7 +284,7 @@ msgstr "Nom"
 msgid "Unit"
 msgstr "Unité"
 
-#: catalog/export.py:30 templates/base.html:32
+#: catalog/export.py:30 templates/base.html:34
 #: templates/catalog/category_list.html:4
 #: templates/catalog/category_list.html:8
 #: templates/catalog/element_list.html:35
@@ -296,7 +307,9 @@ msgstr "Ne peut pas être modifié car l'élément a des valeurs mesurées."
 msgid ""
 "The element has measured values: a new name is also shown for earlier "
 "measurements in the measurement list and export."
-msgstr "L'élément a des valeurs mesurées : un nouveau nom s'affiche aussi pour les mesures précédentes dans la liste des mesures et l'export."
+msgstr ""
+"L'élément a des valeurs mesurées : un nouveau nom s'affiche aussi pour les "
+"mesures précédentes dans la liste des mesures et l'export."
 
 #: catalog/forms.py:67
 msgid "An element with this code already exists."
@@ -306,7 +319,9 @@ msgstr "Un élément avec ce code existe déjà."
 msgid ""
 "Unique within the category. Numbering in steps of 10 leaves room to insert "
 "elements later."
-msgstr "Unique dans la catégorie. Une numérotation par pas de 10 laisse de la place pour insérer des éléments plus tard."
+msgstr ""
+"Unique dans la catégorie. Une numérotation par pas de 10 laisse de la place "
+"pour insérer des éléments plus tard."
 
 #: catalog/forms.py:95
 msgid "This category already has an element with this sort order."
@@ -317,7 +332,9 @@ msgstr "Cette catégorie a déjà un élément avec ce numéro d'ordre."
 msgid ""
 "An article with this code, color and size already exists (barcode "
 "%(barcode)s)."
-msgstr "Un article avec ce code, cette couleur et cette taille existe déjà (code-barres %(barcode)s)."
+msgstr ""
+"Un article avec ce code, cette couleur et cette taille existe déjà (code-"
+"barres %(barcode)s)."
 
 #: catalog/forms.py:142
 msgid "An article with this barcode already exists."
@@ -372,7 +389,9 @@ msgstr "Le code-barres apparaît plusieurs fois dans le fichier."
 
 #: catalog/importers.py:184
 msgid "The same code, color and size appear more than once in the file."
-msgstr "Le même code, la même couleur et la même taille apparaissent plusieurs fois dans le fichier."
+msgstr ""
+"Le même code, la même couleur et la même taille apparaissent plusieurs fois "
+"dans le fichier."
 
 #: catalog/importers.py:233
 msgid "Code appears more than once in the file."
@@ -459,7 +478,9 @@ msgstr "Appartient à une autre société."
 msgid ""
 "The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
 "delimited)\" or \"CSV UTF-8\" and try again."
-msgstr "Le fichier ne peut pas être lu en CSV. Enregistrez-le depuis Excel au format « CSV (séparateur : point-virgule) » ou « CSV UTF-8 » et réessayez."
+msgstr ""
+"Le fichier ne peut pas être lu en CSV. Enregistrez-le depuis Excel au format "
+"« CSV (séparateur : point-virgule) » ou « CSV UTF-8 » et réessayez."
 
 #: catalog/views.py:30
 #, python-format
@@ -479,14 +500,15 @@ msgstr "« %(record)s » désactivé."
 #: catalog/views.py:69
 #, python-format
 msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
-msgstr "« %(record)s » ne peut pas être supprimé car il est utilisé dans des mesures."
+msgstr ""
+"« %(record)s » ne peut pas être supprimé car il est utilisé dans des mesures."
 
 #: catalog/views.py:72
 #, python-format
 msgid "\"%(record)s\" deleted."
 msgstr "« %(record)s » supprimé."
 
-#: catalog/views.py:151 templates/base.html:33
+#: catalog/views.py:151 templates/base.html:35
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
@@ -508,7 +530,7 @@ msgstr "« %(element)s » enregistré."
 msgid "\"%(element)s\" removed from the category."
 msgstr "« %(element)s » retiré de la catégorie."
 
-#: catalog/views.py:296 templates/base.html:34
+#: catalog/views.py:296 templates/base.html:36
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Articles"
@@ -528,6 +550,10 @@ msgstr "Italien"
 #: config/settings.py:127
 msgid "French"
 msgstr "Français"
+
+#: config/settings.py:128
+msgid "Arabic"
+msgstr "Arabe"
 
 #: measurements/entry.py:26
 msgid "Enter the employee number."
@@ -599,7 +625,7 @@ msgstr "Supprimé par"
 msgid "Deleted at"
 msgstr "Supprimé le"
 
-#: measurements/export.py:32 templates/base.html:26
+#: measurements/export.py:32 templates/base.html:28
 #: templates/measurements/measurement_list.html:4
 #: templates/measurements/measurement_list.html:12
 msgid "Measurements"
@@ -664,7 +690,9 @@ msgstr "valeurs mesurées"
 #: measurements/views.py:121
 #, python-format
 msgid "An export can cover at most %(days)d days. Choose a shorter date range."
-msgstr "Un export peut couvrir au maximum %(days)d jours. Choisissez une période plus courte."
+msgstr ""
+"Un export peut couvrir au maximum %(days)d jours. Choisissez une période "
+"plus courte."
 
 #: measurements/views.py:160
 msgid "Measurement corrected."
@@ -698,7 +726,10 @@ msgstr "Page obsolète"
 msgid ""
 "The page was out of date (for example, someone logged in in another tab or "
 "window of this browser), so nothing was saved or changed."
-msgstr "La page était obsolète (par exemple, quelqu'un s'est connecté dans un autre onglet ou une autre fenêtre de ce navigateur), donc rien n'a été enregistré ni modifié."
+msgstr ""
+"La page était obsolète (par exemple, quelqu'un s'est connecté dans un autre "
+"onglet ou une autre fenêtre de ce navigateur), donc rien n'a été enregistré "
+"ni modifié."
 
 #: templates/403_csrf.html:9
 msgid "Go back, refresh the page (F5) and try again."
@@ -708,29 +739,29 @@ msgstr "Revenez en arrière, actualisez la page (F5) et réessayez."
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:19
+#: templates/base.html:21
 msgid "Menu"
 msgstr "Menu"
 
-#: templates/base.html:25 templates/measurements/entry.html:4
+#: templates/base.html:27 templates/measurements/entry.html:4
 #: templates/measurements/entry.html:8
 msgid "New measurement"
 msgstr "Nouvelle mesure"
 
-#: templates/base.html:30
+#: templates/base.html:32
 msgid "Administration"
 msgstr "Administration"
 
-#: templates/base.html:38 templates/help/help.html:4
+#: templates/base.html:40 templates/help/help.html:4
 #: templates/partials/help_link.html:3
 msgid "Help"
 msgstr "Aide"
 
-#: templates/base.html:49
+#: templates/base.html:51
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: templates/base.html:62
+#: templates/base.html:64
 msgid "Close"
 msgstr "Fermer"
 
@@ -789,7 +820,9 @@ msgstr "La première ligne est un en-tête et est ignorée."
 msgid ""
 "All columns are required. Category codes are matched regardless of upper or "
 "lower case."
-msgstr "Toutes les colonnes sont obligatoires. Les codes catégorie sont comparés sans tenir compte des majuscules et minuscules."
+msgstr ""
+"Toutes les colonnes sont obligatoires. Les codes catégorie sont comparés "
+"sans tenir compte des majuscules et minuscules."
 
 #: templates/catalog/article_import.html:29
 msgid "Code, color and size are saved in upper case."
@@ -799,19 +832,25 @@ msgstr "Le code, la couleur et la taille sont enregistrés en majuscules."
 msgid ""
 "Each barcode and each combination of code, color and size may exist only "
 "once."
-msgstr "Chaque code-barres et chaque combinaison de code, couleur et taille ne peut exister qu'une seule fois."
+msgstr ""
+"Chaque code-barres et chaque combinaison de code, couleur et taille ne peut "
+"exister qu'une seule fois."
 
 #: templates/catalog/article_import.html:31
 msgid ""
 "An existing barcode updates that article; rows with errors are skipped and "
 "listed."
-msgstr "Un code-barres existant met à jour cet article ; les lignes avec erreurs sont ignorées et listées."
+msgstr ""
+"Un code-barres existant met à jour cet article ; les lignes avec erreurs "
+"sont ignorées et listées."
 
 #: templates/catalog/article_import.html:32
 msgid ""
 "In Excel, format the barcode column as text, otherwise leading zeros or "
 "digits can be lost."
-msgstr "Dans Excel, formatez la colonne du code-barres en texte, sinon des zéros initiaux ou des chiffres peuvent être perdus."
+msgstr ""
+"Dans Excel, formatez la colonne du code-barres en texte, sinon des zéros "
+"initiaux ou des chiffres peuvent être perdus."
 
 #: templates/catalog/article_import.html:34
 #: templates/catalog/element_import.html:32
@@ -881,7 +920,9 @@ msgstr "Modifier"
 #: templates/catalog/article_list.html:77
 #, python-format
 msgid "Delete article %(record)s for good? This cannot be undone."
-msgstr "Supprimer définitivement l'article %(record)s ? Cette action est irréversible."
+msgstr ""
+"Supprimer définitivement l'article %(record)s ? Cette action est "
+"irréversible."
 
 #: templates/catalog/article_list.html:83
 msgid "No articles found."
@@ -939,7 +980,10 @@ msgstr "Aucun élément dans cette catégorie."
 msgid ""
 "Inactive elements stay in the list but are not offered when measuring. "
 "Removing an element from the category does not change recorded measurements."
-msgstr "Les éléments inactifs restent dans la liste mais ne sont pas proposés lors de la mesure. Retirer un élément de la catégorie ne modifie pas les mesures enregistrées."
+msgstr ""
+"Les éléments inactifs restent dans la liste mais ne sont pas proposés lors "
+"de la mesure. Retirer un élément de la catégorie ne modifie pas les mesures "
+"enregistrées."
 
 #: templates/catalog/category_elements.html:68
 msgid "Add element"
@@ -975,7 +1019,9 @@ msgstr "Nouvelle catégorie"
 msgid ""
 "Delete category %(record)s for good? Its list of elements is deleted too. "
 "This cannot be undone."
-msgstr "Supprimer définitivement la catégorie %(record)s ? Sa liste d'éléments est aussi supprimée. Cette action est irréversible."
+msgstr ""
+"Supprimer définitivement la catégorie %(record)s ? Sa liste d'éléments est "
+"aussi supprimée. Cette action est irréversible."
 
 #: templates/catalog/category_list.html:47
 msgid "No categories yet."
@@ -1001,13 +1047,16 @@ msgstr "unité"
 
 #: templates/catalog/element_import.html:28
 msgid "All columns are required. The code is saved in upper case."
-msgstr "Toutes les colonnes sont obligatoires. Le code est enregistré en majuscules."
+msgstr ""
+"Toutes les colonnes sont obligatoires. Le code est enregistré en majuscules."
 
 #: templates/catalog/element_import.html:29
 msgid ""
 "Only new elements are imported: a code that already exists, also as an "
 "inactive element, is rejected."
-msgstr "Seuls les nouveaux éléments sont importés : un code qui existe déjà, même comme élément inactif, est refusé."
+msgstr ""
+"Seuls les nouveaux éléments sont importés : un code qui existe déjà, même "
+"comme élément inactif, est refusé."
 
 #: templates/catalog/element_import.html:30
 msgid "Rows with errors are skipped and listed."
@@ -1018,12 +1067,16 @@ msgstr "Les lignes avec erreurs sont ignorées et listées."
 msgid ""
 "Delete element %(record)s for good? It is also removed from its categories. "
 "This cannot be undone."
-msgstr "Supprimer définitivement l'élément %(record)s ? Il est aussi retiré de ses catégories. Cette action est irréversible."
+msgstr ""
+"Supprimer définitivement l'élément %(record)s ? Il est aussi retiré de ses "
+"catégories. Cette action est irréversible."
 
 #: templates/catalog/element_list.html:69
 #, python-format
 msgid "Delete element %(record)s for good? This cannot be undone."
-msgstr "Supprimer définitivement l'élément %(record)s ? Cette action est irréversible."
+msgstr ""
+"Supprimer définitivement l'élément %(record)s ? Cette action est "
+"irréversible."
 
 #: templates/catalog/element_list.html:76
 msgid "No elements found."
@@ -1045,19 +1098,24 @@ msgstr "Changer d'opérateur"
 
 #: templates/measurements/entry.html:46
 msgid "Server error: the measurement was NOT saved. Please save again."
-msgstr "Erreur du serveur : la mesure n'a PAS été enregistrée. Enregistrez à nouveau."
+msgstr ""
+"Erreur du serveur : la mesure n'a PAS été enregistrée. Enregistrez à nouveau."
 
 #: templates/measurements/entry.html:47
 msgid ""
 "The page is out of date: the measurement was NOT saved. Note the values, "
 "refresh the page (F5) and enter them again."
-msgstr "La page est obsolète : la mesure n'a PAS été enregistrée. Notez les valeurs, actualisez la page (F5) et saisissez-les à nouveau."
+msgstr ""
+"La page est obsolète : la mesure n'a PAS été enregistrée. Notez les valeurs, "
+"actualisez la page (F5) et saisissez-les à nouveau."
 
 #: templates/measurements/entry.html:48
 msgid ""
 "No connection to the server: the measurement was NOT saved. Check the "
 "connection and save again."
-msgstr "Pas de connexion au serveur : la mesure n'a PAS été enregistrée. Vérifiez la connexion et enregistrez à nouveau."
+msgstr ""
+"Pas de connexion au serveur : la mesure n'a PAS été enregistrée. Vérifiez la "
+"connexion et enregistrez à nouveau."
 
 #: templates/measurements/entry.html:49
 msgid "Server error: the article could not be loaded. Please try again."
@@ -1067,7 +1125,9 @@ msgstr "Erreur du serveur : impossible de charger l'article. Réessayez."
 msgid ""
 "No connection to the server: the article could not be loaded. Check the "
 "connection and try again."
-msgstr "Pas de connexion au serveur : impossible de charger l'article. Vérifiez la connexion et réessayez."
+msgstr ""
+"Pas de connexion au serveur : impossible de charger l'article. Vérifiez la "
+"connexion et réessayez."
 
 #: templates/measurements/entry.html:59
 msgid "Save measurement?"

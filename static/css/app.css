@@ -47,3 +47,24 @@
   flex: 1 1 0;
   min-width: 7rem;
 }
+
+/* Right-to-left UI (Arabic): Bootstrap's RTL stylesheet mirrors the layout. Table cells and field labels
+   take their text direction from their content, so left-to-right data (codes, names, "L (cm)",
+   "12.5 cm", date and time) is not reordered; they stay aligned to the right like the Arabic texts. */
+[dir="rtl"] td,
+[dir="rtl"] th,
+[dir="rtl"] label {
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] td,
+[dir="rtl"] th {
+  text-align: right;
+}
+
+/* Keys, file examples and codes are always left-to-right */
+[dir="rtl"] code,
+[dir="rtl"] kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

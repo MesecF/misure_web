@@ -116,7 +116,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization: English is the default, the UI is translated to Croatian, Italian and French
+# Internationalization: English is the default, the UI is translated to Croatian, Italian, French and Arabic
 
 LANGUAGE_CODE = 'en'
 
@@ -125,11 +125,12 @@ LANGUAGES = [
     ('hr', _('Croatian')),
     ('it', _('Italian')),
     ('fr', _('French')),
+    ('ar', _('Arabic')),
 ]
 
 LOCALE_PATHS = [BASE_DIR / 'locale']
 
-# Dates follow the UI language: en 27/10/2026 (British), hr 27.10.2026, it and fr 27/10/2026
+# Dates follow the UI language: en 27/10/2026 (British), hr 27.10.2026, it, fr and ar 27/10/2026
 FORMAT_MODULE_PATH = ['config.formats']
 
 TIME_ZONE = 'Europe/Zagreb'

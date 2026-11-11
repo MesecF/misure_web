@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 11:42+0100\n"
+"POT-Creation-Date: 2026-11-11 14:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,8 @@ msgstr ""
 
 #: accounts/admin.py:19
 msgid "Tenant users cannot have staff or superuser access."
-msgstr "Gli utenti di un'azienda non possono avere accesso staff o superutente."
+msgstr ""
+"Gli utenti di un'azienda non possono avere accesso staff o superutente."
 
 #: accounts/admin.py:49
 msgid "Personal info"
@@ -282,7 +283,7 @@ msgstr "Nome"
 msgid "Unit"
 msgstr "Unità"
 
-#: catalog/export.py:30 templates/base.html:32
+#: catalog/export.py:30 templates/base.html:34
 #: templates/catalog/category_list.html:4
 #: templates/catalog/category_list.html:8
 #: templates/catalog/element_list.html:35
@@ -504,7 +505,7 @@ msgstr "\"%(record)s\" non si può eliminare perché è usato nelle misurazioni.
 msgid "\"%(record)s\" deleted."
 msgstr "\"%(record)s\" eliminato."
 
-#: catalog/views.py:151 templates/base.html:33
+#: catalog/views.py:151 templates/base.html:35
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
@@ -526,7 +527,7 @@ msgstr "\"%(element)s\" salvato."
 msgid "\"%(element)s\" removed from the category."
 msgstr "\"%(element)s\" rimosso dalla categoria."
 
-#: catalog/views.py:296 templates/base.html:34
+#: catalog/views.py:296 templates/base.html:36
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Articoli"
@@ -546,6 +547,10 @@ msgstr "Italiano"
 #: config/settings.py:127
 msgid "French"
 msgstr "Francese"
+
+#: config/settings.py:128
+msgid "Arabic"
+msgstr "Arabo"
 
 #: measurements/entry.py:26
 msgid "Enter the employee number."
@@ -617,7 +622,7 @@ msgstr "Eliminato da"
 msgid "Deleted at"
 msgstr "Eliminato il"
 
-#: measurements/export.py:32 templates/base.html:26
+#: measurements/export.py:32 templates/base.html:28
 #: templates/measurements/measurement_list.html:4
 #: templates/measurements/measurement_list.html:12
 msgid "Measurements"
@@ -731,29 +736,29 @@ msgstr "Tornare indietro, aggiornare la pagina (F5) e riprovare."
 msgid "Log in"
 msgstr "Accedi"
 
-#: templates/base.html:19
+#: templates/base.html:21
 msgid "Menu"
 msgstr "Menu"
 
-#: templates/base.html:25 templates/measurements/entry.html:4
+#: templates/base.html:27 templates/measurements/entry.html:4
 #: templates/measurements/entry.html:8
 msgid "New measurement"
 msgstr "Nuova misurazione"
 
-#: templates/base.html:30
+#: templates/base.html:32
 msgid "Administration"
 msgstr "Amministrazione"
 
-#: templates/base.html:38 templates/help/help.html:4
+#: templates/base.html:40 templates/help/help.html:4
 #: templates/partials/help_link.html:3
 msgid "Help"
 msgstr "Guida"
 
-#: templates/base.html:49
+#: templates/base.html:51
 msgid "Log out"
 msgstr "Esci"
 
-#: templates/base.html:62
+#: templates/base.html:64
 msgid "Close"
 msgstr "Chiudi"
 

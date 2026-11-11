@@ -24,7 +24,7 @@ class HelpView(TenantRequiredMixin, TemplateView):
     """
 
     template_name = 'help/help.html'
-    LANGUAGES = ('en', 'hr', 'it', 'fr')
+    LANGUAGES = ('en', 'hr', 'it', 'fr', 'ar')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
