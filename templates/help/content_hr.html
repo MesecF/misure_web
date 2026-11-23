@@ -15,6 +15,8 @@
             <li><a class="nav-link px-0 py-1" href="#categories">Kategorije</a></li>
             <li><a class="nav-link px-0 py-1" href="#elements">Elementi</a></li>
             <li><a class="nav-link px-0 py-1" href="#articles">Artikli</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal">Zadane vrijednosti</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal-copy">Kopiranje zadanih vrijednosti</a></li>
             <li><a class="nav-link px-0 py-1" href="#csv">CSV datoteke i Excel</a></li>
           {% endif %}
           <li class="mt-2"><a class="nav-link px-0 py-1" href="#faq">Česti problemi</a></li>
@@ -35,7 +37,7 @@
         <li>Postoje dvije uloge:
           <ul>
             <li><strong>Korisnik</strong> unosi i pregledava mjerenja.</li>
-            <li><strong>Administrator</strong> uz to vodi kategorije, elemente i artikle te ispravlja i briše mjerenja (izbornik <strong>Administracija</strong>).</li>
+            <li><strong>Administrator</strong> uz to vodi kategorije, elemente, artikle i zadane vrijednosti te ispravlja i briše mjerenja (izbornik <strong>Administracija</strong>).</li>
           </ul>
         </li>
         <li>Nakon <strong>5 neuspjelih pokušaja prijave</strong> u 15 minuta to korisničko ime je zaključano 15 minuta, i s točnom lozinkom. Pričekajte pa pokušajte ponovno.</li>
@@ -54,7 +56,7 @@
         <li>Upisujte vrijednosti. <kbd>Tab</kbd> ili <kbd>Enter</kbd> prelazi na sljedeći element.
           <ul>
             <li>Polje se može ostaviti prazno, ali barem jedna vrijednost mora biti upisana.</li>
-            <li>Vrijednost je broj 0 ili veći, s najviše jednom decimalom. Decimalni znak može biti zarez ili točka, npr. <code>12,5</code> ili <code>12.5</code>.</li>
+            <li>Vrijednost je broj 0 ili veći s <strong>jednom decimalom</strong>. Decimalni znak može biti zarez ili točka, npr. <code>12,5</code> ili <code>12.5</code>. Polje ne prima drugu decimalu, a kad ga napustite, vrijednost dobije jednu decimalu (<code>35</code> postaje <code>35,0</code>).</li>
           </ul>
         </li>
         <li>Nakon zadnjeg elementa otvara se prozor <strong>Spremiti mjerenje?</strong> s pregledom upisanog:
@@ -65,11 +67,25 @@
         </li>
         <li>Nakon spremanja pojavljuje se zelena poruka s vremenom spremanja, a polja su prazna za <strong>sljedeće mjerenje istog artikla</strong>. Ispod se vide <strong>Današnja mjerenja ovog artikla</strong>.</li>
       </ol>
+      <h3 class="h6 mt-3">Zadana vrijednost i tolerancija</h3>
+      <ul>
+        <li>Ako je administrator za artikl upisao zadane vrijednosti, iznad svakog polja su dva retka: <strong>zadana vrijednost</strong> (očekivana mjera) i <strong>tolerancija</strong>, npr. <code>−1,0 / +2,0</code> (koliko vrijednost smije biti manja ili veća).</li>
+        <li>Kad napustite polje, ono postane <span class="badge text-bg-success">zeleno</span> ako je vrijednost unutar tolerancije (uključujući granice), a <span class="badge text-bg-danger">crveno</span> ako je izvan. Prazno polje i element bez zadane vrijednosti ostaju bez boje.</li>
+        <li>Vrijednost izvan tolerancije <strong>može se spremiti</strong>; boja je samo upozorenje. Iste boje vide se u prozoru <strong>Spremiti mjerenje?</strong> i u današnjim mjerenjima.</li>
+        <li>Svaka spremljena vrijednost pamti zadanu vrijednost i toleranciju koje su vrijedile u trenutku spremanja; kasnije promjene zadanih vrijednosti ne mijenjaju stara mjerenja.</li>
+      </ul>
+      <h3 class="h6 mt-3">Napomena</h3>
+      <ul>
+        <li>Polje <strong>Napomena</strong> ispod elemenata nije obavezno (do 200 znakova), npr. za primjedbu o komadu.</li>
+        <li><kbd>Tab</kbd> nikad ne ulazi u njega, pa ne smeta čitaču i mjernom uređaju. Pritisnite <kbd>F4</kbd> ili kliknite u polje; <kbd>Enter</kbd>, <kbd>Tab</kbd> ili <kbd>Esc</kbd> vraća na element na kojem ste bili.</li>
+        <li>Napomena se sprema s mjerenjem, a za sljedeće mjerenje polje je prazno.</li>
+      </ul>
       <h3 class="h6 mt-3">Tipke i gumbi</h3>
       <table class="table table-sm w-auto">
         <tbody>
           <tr><td><kbd>F2</kbd> / <strong>Novi artikl</strong></td><td>briše barkod; skenirajte sljedeći artikl</td></tr>
           <tr><td><kbd>F3</kbd> / <strong>Promijeni radnika</strong></td><td>briše matični broj; upišite novi</td></tr>
+          <tr><td><kbd>F4</kbd></td><td>prelazi u polje <strong>Napomena</strong></td></tr>
           <tr><td><strong>Prikaži nazive elemenata</strong></td><td>uz polja prikazuje nazive elemenata umjesto šifri; odabir se pamti u pregledniku</td></tr>
         </tbody>
       </table>
@@ -88,12 +104,16 @@
       <p>Izbornik <strong>Mjerenja</strong>. Kad se otvori, prikazuje današnja mjerenja svih kategorija, 50 po stranici, najnovija prva.</p>
       <ul>
         <li><strong>Filteri:</strong> razdoblje (<strong>Od</strong> – <strong>Do</strong>), <strong>Kategorija</strong> (ili <strong>Sve kategorije</strong>), šifra ili barkod artikla (dovoljan je dio), boja, veličina i matični broj. Kliknite <strong>Filtriraj</strong>; <strong>Poništi</strong> vraća početne postavke.</li>
+        <li><strong>Izvan tolerancije</strong> (kvačica) prikazuje samo mjerenja s barem jednom vrijednošću izvan tolerancije.</li>
         <li>Datum se bira u kalendaru ili upisuje u obliku <code>dd.mm.gggg</code>. Ako je datum <strong>Od</strong> nakon datuma <strong>Do</strong>, aplikacija ih sama zamijeni.</li>
         <li><strong>Stupci elemenata:</strong> za jednu kategoriju prikazuju se svi njezini elementi, redom kao u kategoriji. Za sve kategorije prikazuju se samo elementi koji u prikazanim mjerenjima imaju vrijednost.</li>
+        <li>Vrijednosti mjerene uz zadanu vrijednost su <span class="badge text-bg-success">zelene</span> (unutar tolerancije) ili <span class="badge text-bg-danger">crvene</span> (izvan); vrijednosti bez zadane vrijednosti nisu obojane.</li>
+        <li>Stupac <strong>Izvan tol.</strong> (nakon kategorije) prikazuje broj elemenata izvan tolerancije: crveni broj, zelenu <span class="badge text-bg-success">0</span> kad su svi unutar, a ništa kad mjerenje nema zadanih vrijednosti.</li>
+        <li>Stupac <strong>Napomena</strong> prikazuje napomenu upisanu uz mjerenje.</li>
         <li><strong>Prikaži nazive elemenata</strong> mijenja zaglavlja stupaca između šifri i naziva. Isto vrijedi i za izvoz.</li>
         <li>Mjerenja se prikazuju sa šifrom, bojom, veličinom i kategorijom kakve su bile <strong>u trenutku mjerenja</strong>. Kasnije promjene artikla ne mijenjaju stara mjerenja.</li>
         <li>Oznaka <span class="badge text-bg-warning">ispravljeno</span> znači da je administrator naknadno ispravio mjerenje.</li>
-        <li><strong>Detalji</strong> otvara pojedinačno mjerenje: tko ga je unio i kada, te tko ga je i kada ispravio.</li>
+        <li>Gumb u prvom stupcu (<strong>Detalji</strong>, za administratora <strong>Uredi</strong>) otvara pojedinačno mjerenje: zadanu vrijednost i toleranciju svake vrijednosti, napomenu, MES referencu, tko ga je unio i kada, te tko ga je i kada ispravio.</li>
       </ul>
     </section>
 
@@ -102,8 +122,9 @@
       <ul>
         <li>Gumbi <strong>Izvoz u Excel</strong> i <strong>Izvoz u CSV</strong> izvoze <strong>sve</strong> zapise koji odgovaraju filterima, ne samo prikazanu stranicu. Dok se datoteka priprema, gumb pokazuje <em>Priprema datoteke…</em>.</li>
         <li>Izvoz mjerenja može obuhvatiti <strong>najviše 366 dana</strong>. Za dulje razdoblje napravite više izvoza.</li>
-        <li><strong>Excel (.xlsx)</strong> je preporučen za otvaranje u Excelu: brojevi, datumi i barkodovi su ispravno zapisani.</li>
-        <li><strong>CSV</strong> je za druge programe: stupci su razdvojeni s <code>;</code>, decimalni znak je zarez. Ako ga otvorite u Excelu, Excel barkodove prikazuje kao <code>8,05952E+12</code>. To je ponašanje Excela; koristite izvoz u Excel.</li>
+        <li>Izvoz mjerenja ima stupac <strong>Izvan tolerancije</strong> (nakon kategorije, kao u pregledu) te stupce <strong>Napomena</strong> i <strong>MES referenca</strong> nakon elemenata.</li>
+        <li><strong>Excel (.xlsx)</strong> je preporučen za otvaranje u Excelu: brojevi, datumi i barkodovi su ispravno zapisani. Vrijednosti su obojane: zeleno = unutar tolerancije, crveno = izvan, bez boje = mjereno bez zadane vrijednosti.</li>
+        <li><strong>CSV</strong> je za druge programe: stupci su razdvojeni s <code>;</code>, decimalni znak je zarez, a boja nema. Ako ga otvorite u Excelu, Excel barkodove prikazuje kao <code>8,05952E+12</code>. To je ponašanje Excela; koristite izvoz u Excel.</li>
       </ul>
     </section>
 
@@ -111,7 +132,9 @@
     <section id="correct" class="mb-5">
       <h2 class="h4">Ispravak i brisanje mjerenja <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
       <ul>
-        <li>U pregledu mjerenja kliknite <strong>Uredi</strong>. Mogu se ispraviti matični broj i vrijednosti, ali ne artikl ni vrijeme mjerenja. Kliknite <strong>Spremi ispravak</strong>. Pamti se tko je i kada zadnji ispravio mjerenje; stare vrijednosti se ne pamte.</li>
+        <li>U pregledu mjerenja kliknite <strong>Uredi</strong> (prvi stupac). Mogu se ispraviti matični broj, vrijednosti i napomena, ali ne artikl ni vrijeme mjerenja. Kliknite <strong>Spremi ispravak</strong>. Pamti se tko je i kada zadnji ispravio mjerenje; stare vrijednosti se ne pamte.</li>
+        <li>Vrijednosti imaju jednu decimalu i boje se prema toleranciji, kao kod unosa. Ispravljena vrijednost zadržava zadanu vrijednost uz koju je izmjerena; vrijednost dopisana praznom elementu dobiva trenutnu zadanu vrijednost artikla.</li>
+        <li><strong>Prikaži nazive elemenata</strong> i ovdje mijenja prikaz između šifri i naziva elemenata.</li>
         <li><strong>Obriši mjerenje</strong> uklanja mjerenje iz pregleda i izvoza. Mjerenje nije trajno izbrisano: uključite <strong>Prikaži obrisana</strong>, otvorite ga i kliknite <strong>Vrati mjerenje</strong>.</li>
         <li>Korisnici s ulogom Korisnik obrisana mjerenja ne vide.</li>
       </ul>
@@ -130,7 +153,7 @@
           </ul>
         </li>
         <li>Kategorije, elementi i artikli koji se koriste ne brišu se nego <strong>deaktiviraju</strong> (<strong>Deaktiviraj</strong> / <strong>Aktiviraj</strong>). Neaktivni zapisi se ne nude kod unosa, a povijest mjerenja ostaje cijela.</li>
-        <li><strong>Obriši</strong> trajno briše zapis. Prikazuje se samo za zapise koji nikad nisu korišteni u mjerenjima (obrisana mjerenja se ne računaju; brišu se zajedno sa zapisom). Kategorija se može obrisati samo ako nema artikala; s njom se briše i njezin popis elemenata. Obrisani element se uklanja i iz svojih kategorija. Brisanje se ne može poništiti.</li>
+        <li><strong>Obriši</strong> trajno briše zapis. Prikazuje se samo za zapise koji nikad nisu korišteni u mjerenjima (obrisana mjerenja se ne računaju; brišu se zajedno sa zapisom). Kategorija se može obrisati samo ako nema artikala; s njom se briše i njezin popis elemenata. Obrisani element se uklanja i iz svojih kategorija. Brisanjem artikla ili elementa brišu se i njegove zadane vrijednosti. Brisanje se ne može poništiti.</li>
         <li>Kad kategorija ima mjerenja, njezina <strong>šifra se više ne može mijenjati</strong> (o njoj ovisi pretraga mjerenja). Naziv se može mijenjati.</li>
       </ul>
     </section>
@@ -153,7 +176,7 @@
 
     <section id="articles" class="mb-5">
       <h2 class="h4">Artikli <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
-      <p>Izbornik <strong>Administracija → Artikli</strong>. Pretraga po šifri ili barkodu, filter po kategoriji i statusu.</p>
+      <p>Izbornik <strong>Administracija → Artikli</strong>. Pretraga po šifri ili barkodu, filter po boji, veličini (cijela boja ili veličina, npr. veličina <code>S</code> ne nalazi <code>XS</code>), kategoriji i statusu. Izvoz prati filtere.</p>
       <ul>
         <li>Artikl ima šifru (do 15 znakova), boju (do 10), veličinu (do 10), kategoriju i barkod. Šifra, boja i veličina spremaju se velikim slovima.</li>
         <li>Barkod mora biti ispravan <strong>EAN-13</strong> (13 znamenki s ispravnom kontrolnom znamenkom).</li>
@@ -169,13 +192,67 @@
       </ul>
     </section>
 
+    <section id="nominal" class="mb-5">
+      <h2 class="h4">Zadane vrijednosti <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
+      <p>Zadana vrijednost je očekivana mjera elementa na artiklu, s dopuštenom tolerancijom prema dolje (<strong>Tol. −</strong>) i prema gore (<strong>Tol. +</strong>). Izbornik <strong>Administracija → Zadane vrijednosti</strong>.</p>
+      <ul>
+        <li>Popis prikazuje <strong>artikl-boje</strong>: sve veličine jedne šifre artikla i boje zajedno, s kategorijom i veličinama. Oznaka pokazuje imaju li veličine zadane vrijednosti: <span class="badge text-bg-secondary">Nema</span>, <span class="badge text-bg-warning">2 od 3 veličina</span> ili <span class="badge text-bg-success">Sve veličine</span>.</li>
+        <li>Pretraga po šifri artikla (dovoljan je dio) i filter po kategoriji.</li>
+        <li>Zadane vrijednosti i tolerancije imaju najviše jednu decimalu.</li>
+        <li>Promijenjena zadana vrijednost vrijedi samo za nova mjerenja; spremljena mjerenja zadržavaju zadanu vrijednost uz koju su izmjerena.</li>
+      </ul>
+      <h3 class="h6 mt-3">Ručni unos</h3>
+      <ul>
+        <li><strong>Uredi</strong> kod artikl-boje otvara tablicu: redak za svaki element kategorije, zatim stupci <strong>Tol. −</strong>, <strong>Tol. +</strong> i po jedan stupac za svaku veličinu.</li>
+        <li>Tolerancija se upisuje jednom po elementu i vrijedi za sve njegove veličine. Prazna tolerancija je 0.</li>
+        <li>Prazna zadana vrijednost znači da je veličina nema; pražnjenjem polja briše se spremljena vrijednost. Kliknite <strong>Spremi</strong>.</li>
+        <li>Oznaka <span class="badge text-bg-warning">Različite tolerancije</span> znači da veličine elementa imaju različite tolerancije (npr. nakon uvoza različitih datoteka). Spremanjem se prikazana tolerancija postavlja za sve veličine.</li>
+        <li>Neaktivni elementi i veličine prikazani su sivo; njihove vrijednosti mogu se održavati.</li>
+      </ul>
+      <h3 class="h6 mt-3">Uvoz iz datoteke</h3>
+      <ol>
+        <li>Odaberite artikl-boje: kliknite bilo gdje na redak (ne na <strong>Uredi</strong>); <kbd>Shift</kbd> + klik odabire sve retke od prethodnog klika do ovog. Kvačica u zaglavlju odabire cijelu stranicu. Uvoze se samo retci na prikazanoj stranici (najviše 50 odjednom).</li>
+        <li>Odaberite datoteku, kliknite <strong>Uvezi</strong> i potvrdite. Datoteka se primjenjuje na <strong>sve odabrane artikl-boje</strong>.</li>
+        <li>Izvještaj prikazuje broj novih, ažuriranih, nepromijenjenih i odbijenih vrijednosti, odbijene retke s razlogom, te za svaku artikl-boju veličine koje se ne poklapaju i, crveno, elemente njezine kategorije kojih nema u datoteci.</li>
+      </ol>
+      <p class="mb-1"><strong>Format datoteke</strong> (Excel <code>.xlsx</code>, samo prvi list, ili CSV razdvojen s <code>;</code>):</p>
+      <ul>
+        <li>Redak 1 je zaglavlje. Stupac <strong>D</strong> = šifra elementa, <strong>G</strong> = tolerancija minus, <strong>H</strong> = tolerancija plus, od stupca <strong>K</strong> nadalje po jedan stupac za svaku veličinu, s veličinom upisanom u zaglavlju. Ostali stupci se ne čitaju.</li>
+        <li>Veličine su navedene <strong>dvaput</strong>: prvi set sadrži vrijednosti bez tenzije, drugi vrijednosti u tenziji. Element ima vrijednosti samo u jednom setu.</li>
+        <li>Prazna tolerancija je 0. Prazna zadana vrijednost preskače tu veličinu (spremljena vrijednost ostaje).</li>
+        <li>Elementi kojih nema u datoteci zadržavaju svoje zadane vrijednosti. Postojeće vrijednosti elemenata iz datoteke se prepisuju.</li>
+        <li>Retci elemenata koji nisu u kategoriji nijedne odabrane artikl-boje (i nepostojeće ili prazne šifre elemenata) <strong>preskaču se bez greške</strong>. Ako su odabrane artikl-boje iz različitih kategorija, element se uvozi samo tamo gdje ga kategorija ima.</li>
+        <li>Elementi kategorije koji iz datoteke ne dobiju nijednu vrijednost (nema retka ili ima vrijednosti samo za veličine koje artikl nema) navode se crveno za svaku artikl-boju; ostalo se svejedno uveze. Veličine iz datoteke koje artikl nema, i veličine artikla kojih nema u datoteci, samo se navode u izvještaju.</li>
+        <li>Redak se odbija ako ima vrijednosti u oba seta, nema vrijednosti, ima ponovljenu šifru elementa, ili broj koji je negativan ili ima više od jedne decimale. Ispravni retci se svejedno uvezu.</li>
+      </ul>
+    </section>
+
+    <section id="nominal-copy" class="mb-5">
+      <h2 class="h4">Kopiranje zadanih vrijednosti <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
+      <p>Zadane vrijednosti jedne artikl-boje (ishodišta) mogu se kopirati u druge artikl-boje: svaka vrijednost ide u veličinu istog naziva i isti element.</p>
+      <ol>
+        <li><strong>Kopiraj…</strong> kod artikl-boje u popisu zadanih vrijednosti ili <strong>Kopiraj u druge artikl-boje…</strong> na stranici za uređivanje (prije toga spremite promjene).</li>
+        <li>Maknite kvačicu s elemenata koje ne želite kopirati (na početku su svi označeni).</li>
+        <li>Pronađite odredišne artikl-boje po šifri i kategoriji (na početku se prikazuje kategorija ishodišta) i odaberite ih: klik na redak, <kbd>Shift</kbd> + klik odabire raspon. Odabir ostaje kad ponovno tražite ili prijeđete na drugu stranicu; sve odabrane artikl-boje prikazane su iznad tablice i tamo se mogu ukloniti. <strong>Odaberi sve ostale boje artikla …</strong> odabire sve ostale boje iste šifre. Stupac <strong>Zajedničke veličine</strong> pokazuje koliko veličina ishodišta artikl-boja ima; bez zajedničkih veličina ne može se odabrati.</li>
+        <li><strong>Pregled kopiranja</strong> za svaku artikl-boju pokazuje koliko je vrijednosti novih, koliko ih već postoji s <strong>različitom</strong> vrijednošću ili tolerancijom (s popisom postojeće i nove vrijednosti) i koliko ih je istih. Još ništa nije spremljeno.</li>
+        <li>Ako se neke postojeće vrijednosti razlikuju, odaberite <strong>Prepiši postojeće vrijednosti</strong> (i označite potvrdu) ili <strong>Zadrži postojeće vrijednosti</strong> (popunjavaju se samo prazna mjesta). Kliknite <strong>Kopiraj</strong>. Izvještaj pokazuje što je napravljeno.</li>
+      </ol>
+      <ul>
+        <li>Tolerancija se kopira točno kako je spremljena za svaku veličinu ishodišta.</li>
+        <li>Ništa se ne briše: vrijednosti odredišta kojih nema u ishodištu ostaju kakve jesu.</li>
+        <li>Veličine koje odredište nema i elementi kojih nema u kategoriji odredišta preskaču se i navode u pregledu i izvještaju. Kopiranje između različitih kategorija je dopušteno.</li>
+        <li>I neaktivne veličine odredišta dobivaju vrijednosti.</li>
+        <li>Ako se zadane vrijednosti promijene između pregleda i klika na <strong>Kopiraj</strong> (npr. drugi administrator), ništa se ne kopira i ponovno se prikazuje pregled.</li>
+      </ul>
+    </section>
+
     <section id="csv" class="mb-5">
       <h2 class="h4">CSV datoteke i Excel <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
       <ul>
         <li>U Excelu: <strong>Datoteka → Spremi kao</strong> i odaberite vrstu <strong>CSV UTF-8</strong> ili <strong>CSV</strong>. Uz hrvatske, talijanske ili francuske postavke Windowsa Excel stupce razdvaja s <code>;</code>, kako treba.</li>
         <li><strong>Stupac barkoda oblikujte kao tekst</strong> prije upisa ili lijepljenja barkodova (desni klik → Oblikovanje ćelija → Tekst). Inače Excel barkod pretvori u broj (<code>8,05952E+12</code>) i izgubi znamenke, pa uvoz takav redak odbije.</li>
         <li>Ako uvoz javi <em>Očekivano stupaca: 5, pronađeno: 1</em>, datoteka nije razdvojena s <code>;</code>. Najčešće je spremljena sa zarezima.</li>
-        <li>Ako javi da se datoteka ne može pročitati kao CSV, odabrana je Excel datoteka (<code>.xlsx</code>) ili drugi format. Spremite je kao CSV.</li>
+        <li>Ako javi da se datoteka ne može pročitati kao CSV, odabrana je Excel datoteka (<code>.xlsx</code>) ili drugi format. Spremite je kao CSV. (Uvoz zadanih vrijednosti čita i <code>.xlsx</code> izravno.)</li>
       </ul>
     </section>
     {% endif %}
@@ -186,9 +263,11 @@
         <dt>Nakon skeniranja se ništa ne događa</dt>
         <dd>Kursor mora biti u polju <strong>Barkod</strong>. Čitač treba nakon barkoda slati <kbd>Tab</kbd> ili <kbd>Enter</kbd>; inače nakon skeniranja pritisnite <kbd>Tab</kbd>. Isti barkod se ne učitava dvaput zaredom: za ponovno učitavanje pritisnite <kbd>F2</kbd> i skenirajte ponovno.</dd>
         <dt>Ne mogu spremiti, javlja "Upišite barem jednu vrijednost."</dt>
-        <dd>Sva polja elemenata su prazna. Upišite barem jednu vrijednost.</dd>
+        <dd>Sva polja elemenata su prazna. Upišite barem jednu vrijednost; sama napomena nije mjerenje.</dd>
+        <dt>Polje ne postaje zeleno ni crveno</dt>
+        <dd>Artikl nema zadanu vrijednost za taj element ili je polje prazno. Zadane vrijednosti upisuje administrator.</dd>
         <dt>Mjerenje nije u pregledu</dt>
-        <dd>Provjerite razdoblje (po defaultu je samo današnji dan) i ostale filtere, ili kliknite <strong>Poništi</strong>.</dd>
+        <dd>Provjerite razdoblje (po defaultu je samo današnji dan) i ostale filtere, i kvačicu <strong>Izvan tolerancije</strong>, ili kliknite <strong>Poništi</strong>.</dd>
         <dt>Ne mogu se prijaviti</dt>
         <dd>Provjerite je li odabrana prava tvrtka. Nakon 5 krivih lozinki prijava je zaključana 15 minuta. Za novu lozinku obratite se administratoru.</dd>
         {% if is_admin %}
@@ -196,6 +275,8 @@
         <dd>Element ili kategorija već imaju mjerenja. Vidi <a href="#elements">Elementi</a> i <a href="#categories">Kategorije</a>.</dd>
         <dt>Ne mogu obrisati artikl, element ili kategoriju</dt>
         <dd>Zapis se koristi u mjerenjima (kategorija i kad još ima artikle), pa se ne briše da povijest mjerenja ostane cijela. Koristite <strong>Deaktiviraj</strong>. Vidi <a href="#categories">Kategorije</a>.</dd>
+        <dt>Uvoz zadanih vrijednosti nije uvezao element</dt>
+        <dd>Element nije u kategoriji artikla; takvi retci se preskaču bez poruke. Dodajte ga u kategoriju (<a href="#categories">Kategorije</a> → <strong>Elementi</strong>) i ponovno uvezite datoteku.</dd>
         {% endif %}
       </dl>
     </section>

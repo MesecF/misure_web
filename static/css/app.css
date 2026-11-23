@@ -48,6 +48,60 @@
   min-width: 7rem;
 }
 
+/* The row scrolls sideways, which also clips what sticks out of it: room for the focus frame of the
+   first and last field, taken back by the margin so the fields stay in line with the rest of the card */
+.element-row {
+  padding: 0.25rem 0.25rem 0.5rem;
+  margin: -0.25rem -0.25rem 0;
+}
+
+/* "Nominal value" and "Tolerance" before the first element; stays in place when the row is scrolled */
+.element-row-labels {
+  flex: 0 0 auto;
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--bs-body-bg);
+}
+
+/* A value within (green) or outside (red) the tolerance of its nominal value: the field while
+   entering (static/js/tolerance.js) and the table cell of a saved value */
+.form-control.in-tolerance {
+  background-color: var(--bs-success-bg-subtle);
+  border-color: var(--bs-success);
+}
+
+.form-control.out-of-tolerance {
+  background-color: var(--bs-danger-bg-subtle);
+  border-color: var(--bs-danger);
+}
+
+/* Bootstrap paints table cells through these variables (also striped and hovered rows) */
+.table > tbody > tr > .tolerance-in {
+  --bs-table-bg-type: var(--bs-success-bg-subtle);
+  --bs-table-bg-state: var(--bs-success-bg-subtle);
+}
+
+.table > tbody > tr > .tolerance-out {
+  --bs-table-bg-type: var(--bs-danger-bg-subtle);
+  --bs-table-bg-state: var(--bs-danger-bg-subtle);
+}
+
+/* Nominal values list: a click anywhere on a row selects it (static/js/nominal_import.js) */
+.selectable-rows tbody tr {
+  cursor: pointer;
+}
+
+/* Nominal values of an article-colour: a narrow field per size, the element stays readable */
+.nominal-input {
+  width: 5rem;
+  min-width: 5rem;
+}
+
+.nominal-table td:first-child {
+  min-width: 14rem;
+}
+
 /* Right-to-left UI (Arabic): Bootstrap's RTL stylesheet mirrors the layout. Table cells and field labels
    take their text direction from their content, so left-to-right data (codes, names, "L (cm)",
    "12.5 cm", date and time) is not reordered; they stay aligned to the right like the Arabic texts. */
@@ -67,4 +121,9 @@
 [dir="rtl"] kbd {
   direction: ltr;
   unicode-bidi: isolate;
+}
+
+/* Measurement list: all text in the table 14 px, so more columns fit on the screen */
+.measurement-table .table {
+  font-size: 0.875rem;
 }

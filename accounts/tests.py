@@ -160,6 +160,7 @@ class LoginFlowTests(TestCase):
                 self.assertContains(response, title)
                 self.assertContains(response, 'id="entry"')
                 self.assertEqual('id="articles"' in response.content.decode(), admin_sections)
+                self.assertEqual('id="nominal"' in response.content.decode(), admin_sections)
         # The "?" on a page leads to its section
         self.assertContains(self.client.get(reverse('measurements:entry')), f"{reverse('help')}#entry")
 

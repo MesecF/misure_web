@@ -1,3 +1,4 @@
+from decimal import Decimal
 from io import BytesIO
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -6,13 +7,14 @@ from django.test import SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 
 from accounts.models import Tenant, User
 from measurements.models import Measurement, MeasurementValue
 
 from .importers import import_articles, import_elements
-from .models import Article, Category, CategoryElement, Element
+from .models import Article, ArticleElement, Category, CategoryElement, Element
+from .nominal import size_sort_key
 from .validators import ean13_is_valid
 
 
@@ -484,6 +486,27 @@ class ArticleViewTests(CatalogTestCase):
         self.assertEqual(codes({'status': 'all'}), ['A1', 'B2'])
         self.assertEqual(codes({'status': 'all', 'q': '590123'}), ['B2'])
 
+    def test_list_search_by_color_and_size(self):
+        Article.objects.bulk_create([
+            Article(tenant=self.tenant_a, code=code, color=color, size=size, category=self.category_a,
+                    barcode=f'{index:013d}', created_by=self.admin_a)
+            for index, (code, color, size) in enumerate(
+                [('A1', 'BLACK', 'S'), ('A1', 'BLACK', 'XS'), ('A1', 'RED', 'S'), ('B2', 'BLACK', 'M')], start=1)
+        ])
+        url = reverse('catalog:article_list')
+
+        def found(params):
+            return [(a.code, a.color, a.size) for a in self.client.get(url, params).context['object_list']]
+
+        self.assertEqual(found({'color': 'black'}), [('A1', 'BLACK', 'S'), ('A1', 'BLACK', 'XS'), ('B2', 'BLACK', 'M')])
+        # The whole size: S does not find XS
+        self.assertEqual(found({'size': 's'}), [('A1', 'BLACK', 'S'), ('A1', 'RED', 'S')])
+        self.assertEqual(found({'q': 'a1', 'color': 'BLACK', 'size': 'XS'}), [('A1', 'BLACK', 'XS')])
+        self.assertEqual(found({'color': 'BLA'}), [])
+        # The export follows the same filters
+        response = self.client.get(reverse('catalog:article_export', args=['csv']), {'color': 'red'})
+        self.assertEqual(len(response.content.decode('utf-8-sig').strip().splitlines()), 2)
+
     def test_category_code_is_unique_regardless_of_case(self):
         response = self.client.post(reverse('catalog:category_create'), {'code': 'nike', 'name': 'Lowercase'})
         self.assertContains(response, 'A category with this code already exists.')
@@ -684,3 +707,463 @@ class DeleteTests(CatalogTestCase):
     def test_delete_does_not_redirect_to_other_sites(self):
         response = self.delete('element', self.element, 'https://example.com/')
         self.assertRedirects(response, reverse('catalog:element_list'))
+
+
+class NominalTestCase(CatalogTestCase):
+    """Article CL169T 9278 in sizes S, M, L (and colour 0001 in M); the category has elements A01 and L03."""
+
+    def setUp(self):
+        super().setUp()
+        self.chest = Element.objects.create(tenant=self.tenant_a, code='A01', name='Chest', unit='cm',
+                                            created_by=self.admin_a)
+        self.length = Element.objects.create(tenant=self.tenant_a, code='L03', name='Length', unit='cm',
+                                             created_by=self.admin_a)
+        for order, element in enumerate([self.chest, self.length], start=1):
+            CategoryElement.objects.create(tenant=self.tenant_a, category=self.category_a, element=element,
+                                           sort_order=order * 10, created_by=self.admin_a)
+        self.sizes = {
+            size: Article.objects.create(tenant=self.tenant_a, code='CL169T', color='9278', size=size,
+                                         category=self.category_a, barcode=f'{index:013d}', created_by=self.admin_a)
+            for index, size in enumerate(['L', 'S', 'M'], start=1)
+        }
+        Article.objects.create(tenant=self.tenant_a, code='CL169T', color='0001', size='M',
+                               category=self.category_a, barcode='0000000000099', created_by=self.admin_a)
+        self.url = f"{reverse('catalog:nominal_edit')}?code=CL169T&color=9278&category={self.category_a.pk}"
+
+    def nominal(self, element, size):
+        return ArticleElement.objects.filter(article=self.sizes[size], element=element).first()
+
+
+class NominalValueTests(NominalTestCase):
+    def post(self, **values):
+        """Posts the form; keys are '<element code>_<size>', '<element code>_minus' and '<element code>_plus'."""
+        elements = {'A01': self.chest, 'L03': self.length}
+        data = {}
+        for key, value in values.items():
+            code, column = key.split('_')
+            element = elements[code]
+            if column in ('minus', 'plus'):
+                data[f'tolerance_{column}_{element.pk}'] = value
+            else:
+                data[f'nominal_{element.pk}_{self.sizes[column].pk}'] = value
+        return self.client.post(self.url, data)
+
+    def test_size_order(self):
+        sizes = ['XL', '48', 'M', 'UNI', 'S', '46', 'XXL', 'L', 'XS', '2XL', '100']
+        self.assertEqual(sorted(sizes, key=size_sort_key),
+                         ['46', '48', '100', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', 'UNI'])
+
+    def test_list_groups_sizes_of_a_colour(self):
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.sizes['S'], element=self.chest,
+                                      nominal_value=42, created_by=self.admin_a)
+        response = self.client.get(reverse('catalog:nominal_list'))
+        rows = [(row['code'], row['color'], row['size_count'], row['nominal_count'])
+                for row in response.context['object_list']]
+        self.assertEqual(rows, [('CL169T', '0001', 1, 0), ('CL169T', '9278', 3, 1)])
+        # The sizes of each article-colour, in their usual order
+        self.assertEqual([row['sizes'] for row in response.context['object_list']], [['M'], ['S', 'M', 'L']])
+        self.assertContains(response, '<td>S, M, L</td>', html=True)
+
+    def test_list_search_looks_in_the_code_only(self):
+        Article.objects.create(tenant=self.tenant_a, code='UML228K', color='CL16', size='M',
+                               category=self.category_a, barcode='0000000000055', created_by=self.admin_a)
+
+        def found(search):
+            rows = self.client.get(reverse('catalog:nominal_list'), {'q': search}).context['object_list']
+            return [(row['code'], row['color']) for row in rows]
+
+        self.assertEqual(found('cl16'), [('CL169T', '0001'), ('CL169T', '9278')])
+        self.assertEqual(found('228'), [('UML228K', 'CL16')])
+        # Not by colour
+        self.assertEqual(found('9278'), [])
+
+    def test_regular_user_is_denied(self):
+        self.client.force_login(self.user_a)
+        self.assertEqual(self.client.get(reverse('catalog:nominal_list')).status_code, 403)
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_other_tenant_does_not_see_the_article_colour(self):
+        self.client.force_login(self.admin_b)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.assertEqual(list(self.client.get(reverse('catalog:nominal_list')).context['object_list']), [])
+
+    def test_unknown_article_colour_is_not_found(self):
+        url = f"{reverse('catalog:nominal_edit')}?code=NONE&color=9278&category={self.category_a.pk}"
+        self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_page_shows_sizes_in_order(self):
+        response = self.client.get(self.url)
+        self.assertEqual([article.size for article in response.context['grid'].articles], ['S', 'M', 'L'])
+
+    def test_save_creates_values_with_the_tolerance_for_every_size(self):
+        response = self.post(A01_minus='1', A01_plus='1,5', A01_S='42', A01_M='44,0', A01_L='')
+        self.assertRedirects(response, reverse('catalog:nominal_list'))
+        record = self.nominal(self.chest, 'M')
+        self.assertEqual((record.nominal_value, record.tolerance_minus, record.tolerance_plus),
+                         (Decimal('44.0'), Decimal('1.0'), Decimal('1.5')))
+        self.assertEqual(record.created_by, self.admin_a)
+        self.assertEqual(self.nominal(self.chest, 'S').tolerance_plus, Decimal('1.5'))
+        self.assertIsNone(self.nominal(self.chest, 'L'))
+        self.assertFalse(ArticleElement.objects.filter(element=self.length).exists())
+
+    def test_empty_tolerance_is_zero(self):
+        self.post(L03_S='59')
+        record = self.nominal(self.length, 'S')
+        self.assertEqual((record.tolerance_minus, record.tolerance_plus), (Decimal(0), Decimal(0)))
+
+    def test_change_and_delete(self):
+        self.post(A01_minus='1', A01_plus='1', A01_S='42', A01_M='44')
+        self.post(A01_minus='1', A01_plus='1', A01_S='42', A01_M='')
+        self.assertIsNone(self.nominal(self.chest, 'M'))
+        self.assertIsNone(self.nominal(self.chest, 'S').updated_at)
+        self.post(A01_minus='0.5', A01_plus='1', A01_S='42')
+        record = self.nominal(self.chest, 'S')
+        self.assertEqual(record.tolerance_minus, Decimal('0.5'))
+        self.assertEqual(record.updated_by, self.admin_a)
+
+    def test_invalid_value_saves_nothing(self):
+        response = self.post(A01_minus='1', A01_plus='1', A01_S='42', A01_M='44.25', L03_S='-3')
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['grid'].has_errors)
+        self.assertContains(response, 'value="44.25"')
+        self.assertFalse(ArticleElement.objects.exists())
+
+    def test_values_of_another_colour_are_not_touched(self):
+        other = Article.objects.get(color='0001')
+        ArticleElement.objects.create(tenant=self.tenant_a, article=other, element=self.chest, nominal_value=40,
+                                      created_by=self.admin_a)
+        self.post(A01_S='42')
+        self.assertEqual(ArticleElement.objects.get(article=other).nominal_value, Decimal(40))
+
+    def test_deleting_the_article_deletes_its_nominal_values(self):
+        self.post(A01_S='42')
+        self.client.post(reverse('catalog:article_delete', args=[self.sizes['S'].pk]))
+        self.assertFalse(Article.objects.filter(pk=self.sizes['S'].pk).exists())
+        self.assertFalse(ArticleElement.objects.exists())
+
+
+class NominalImportTests(NominalTestCase):
+    """The file has the sizes S, M, L twice: without tension (columns K-M) and in tension (N-P)."""
+
+    HEADER = ['Ord', 'Fl.', 'Parte', 'PM', 'Descrizione', 'Note', 'Tol-', 'Tol+', 'Kg', 'Ced.',
+              'S', 'M', 'L', 'S', 'M', 'L']
+
+    @staticmethod
+    def line(code, minus=None, plus=None, plain=(), tension=()):
+        """A row of the file: nominal values without tension and/or in tension, for S, M, L."""
+        plain = list(plain) + [None] * (3 - len(plain))
+        tension = list(tension) + [None] * (3 - len(tension))
+        return [10, None, None, code, 'description', None, minus, plus, None, None, *plain, *tension]
+
+    def xlsx(self, *lines, header=None):
+        workbook = Workbook()
+        for row in [header or self.HEADER, *lines]:
+            workbook.active.append(row)
+        # Only the first sheet is imported
+        workbook.create_sheet('other').append(self.line('L03', 1, 1, plain=[1, 2, 3]))
+        content = BytesIO()
+        workbook.save(content)
+        return content.getvalue()
+
+    def run_import(self, content, name='nominal.xlsx', colours=None, follow=False, **extra):
+        keys = [self.sizes['S'].pk] if colours is None else colours
+        data = {'file': SimpleUploadedFile(name, content), 'selected': keys, **extra}
+        return self.client.post(reverse('catalog:nominal_import'), data, follow=follow)
+
+    def values(self, element):
+        """Saved nominal values of the element by size: (nominal, minus, plus)."""
+        return {
+            record.article.size: (record.nominal_value, record.tolerance_minus, record.tolerance_plus)
+            for record in ArticleElement.objects.filter(element=element, article__color='9278')
+        }
+
+    def test_import_from_both_sets_of_sizes(self):
+        response = self.run_import(self.xlsx(
+            self.line('a01', 1, 1.5, plain=[42, 44, 46]),
+            self.line('L03', 0.5, 0.5, tension=[59, 61.5, 63]),
+        ))
+        result = response.context['result']
+        self.assertEqual((result.created, result.updated, result.unchanged, result.rejected), (6, 0, 0, []))
+        self.assertEqual(self.values(self.chest), {
+            'S': (Decimal(42), Decimal(1), Decimal('1.5')),
+            'M': (Decimal(44), Decimal(1), Decimal('1.5')),
+            'L': (Decimal(46), Decimal(1), Decimal('1.5')),
+        })
+        self.assertEqual(self.values(self.length)['M'], (Decimal('61.5'), Decimal('0.5'), Decimal('0.5')))
+        self.assertEqual(self.nominal(self.chest, 'S').created_by, self.admin_a)
+        # The other colour was not selected
+        self.assertFalse(ArticleElement.objects.filter(article__color='0001').exists())
+
+    def test_empty_tolerance_is_zero_and_empty_nominal_value_is_skipped(self):
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.sizes['M'], element=self.chest,
+                                      nominal_value=40, tolerance_minus=2, tolerance_plus=2, created_by=self.admin_a)
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, None, 46])))
+        self.assertEqual(response.context['result'].created, 2)
+        self.assertEqual(self.values(self.chest), {
+            'S': (Decimal(42), Decimal(0), Decimal(0)),
+            'M': (Decimal(40), Decimal(2), Decimal(2)),
+            'L': (Decimal(46), Decimal(0), Decimal(0)),
+        })
+
+    def test_import_again_updates_changed_values_and_keeps_other_elements(self):
+        self.run_import(self.xlsx(self.line('A01', 1, 1, plain=[42, 44, 46]), self.line('L03', 1, 1, plain=[59, 61, 63])))
+        response = self.run_import(self.xlsx(self.line('A01', 1, 1, plain=[42, 45, 46])))
+        result = response.context['result']
+        self.assertEqual((result.created, result.updated, result.unchanged), (0, 1, 2))
+        record = self.nominal(self.chest, 'M')
+        self.assertEqual(record.nominal_value, Decimal(45))
+        self.assertEqual(record.updated_by, self.admin_a)
+        self.assertIsNone(self.nominal(self.chest, 'S').updated_at)
+        self.assertEqual(len(self.values(self.length)), 3)
+
+    def test_rejected_rows(self):
+        response = self.run_import(self.xlsx(
+            self.line('A01', 1, 1, plain=[42, 44, 46], tension=[50, 52, 54]),
+            self.line('L03', 1, 1, plain=[59, 61.25, 63]),
+        ))
+        result = response.context['result']
+        self.assertEqual(result.created, 0)
+        self.assertEqual([row.line for row in result.rejected], [2, 3])
+        self.assertContains(response, 'both without tension and in tension')
+        self.assertContains(response, '61.25')
+        # A rejected element is not reported again as missing
+        self.assertEqual(result.colours[0].missing_elements, [])
+        self.assertFalse(ArticleElement.objects.exists())
+
+    def test_rows_of_elements_outside_the_categories_are_ignored(self):
+        Element.objects.create(tenant=self.tenant_a, code='ZZ', name='Other', unit='cm', created_by=self.admin_a)
+        response = self.run_import(self.xlsx(
+            self.line('NOPE', 1, 1, plain=[1, 2, 3]),
+            self.line(None, 1, 1, plain=[1, 2, 3]),
+            # Errors in an ignored row are not reported either
+            self.line('ZZ', 1, 1, plain=[1, 2.25, 3], tension=[4, 5, 6]),
+            self.line('ZZ', plain=[1]),
+            self.line('A01', plain=[42, 44, 46]),
+            self.line('L03', plain=[59, 61, 63]),
+        ))
+        result = response.context['result']
+        self.assertEqual((result.created, result.rejected), (6, []))
+        self.assertEqual(result.colours[0].missing_elements, [])
+        self.assertNotContains(response, 'NOPE')
+        self.assertFalse(ArticleElement.objects.filter(element__code='ZZ').exists())
+
+    def test_elements_of_the_category_missing_in_the_file_are_reported(self):
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, 44, 46])))
+        result = response.context['result']
+        self.assertEqual(result.colours[0].missing_elements, ['L03'])
+        self.assertEqual(result.created, 3)
+        self.assertContains(response, 'Elements of the category that are not in the file')
+
+    def test_element_without_a_value_for_the_colours_sizes_is_missing(self):
+        header = self.HEADER[:10] + ['S', 'M', 'XXL', 'S', 'M', 'XXL']
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, 44]), self.line('L03', plain=[None, None, 70]),
+                                             header=header))
+        self.assertEqual(response.context['result'].colours[0].missing_elements, ['L03'])
+
+    def test_element_twice_in_the_file_is_rejected(self):
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42]), self.line('A01', tension=[43])))
+        self.assertEqual(len(response.context['result'].rejected), 2)
+        self.assertFalse(ArticleElement.objects.exists())
+
+    def test_element_of_another_selected_category_is_skipped_silently(self):
+        other = Element.objects.create(tenant=self.tenant_a, code='ZZ', name='Other', unit='cm', created_by=self.admin_a)
+        category = Category.objects.create(tenant=self.tenant_a, code='PANTS', name='Pants', created_by=self.admin_a)
+        CategoryElement.objects.create(tenant=self.tenant_a, category=category, element=other, sort_order=10,
+                                       created_by=self.admin_a)
+        pants = Article.objects.create(tenant=self.tenant_a, code='PT1', color='0002', size='S', category=category,
+                                       barcode='0000000000055', created_by=self.admin_a)
+        response = self.run_import(self.xlsx(self.line('ZZ', plain=[1, 2, 3]), self.line('A01', plain=[42, 44, 46])),
+                                   colours=[self.sizes['S'].pk, pants.pk])
+        reports = {report.code: report for report in response.context['result'].colours}
+        self.assertEqual((reports['CL169T'].created, reports['CL169T'].missing_elements), (3, ['L03']))
+        self.assertEqual((reports['PT1'].created, reports['PT1'].missing_elements), (1, []))
+        self.assertEqual(ArticleElement.objects.get(element=other).article, pants)
+
+    def test_sizes_that_do_not_match_are_reported(self):
+        Article.objects.create(tenant=self.tenant_a, code='CL169T', color='9278', size='XL',
+                               category=self.category_a, barcode='0000000000077', created_by=self.admin_a)
+        header = self.HEADER[:10] + ['S', 'M', 46, 'S', 'M', 46]
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, 44, 99]), header=header))
+        report = response.context['result'].colours[0]
+        self.assertEqual(report.unknown_sizes, ['46'])
+        self.assertEqual(report.sizes_not_in_file, ['L', 'XL'])
+        self.assertEqual(report.created, 2)
+
+    def test_several_colours(self):
+        other = Article.objects.get(color='0001')
+        content = self.xlsx(self.line('A01', plain=[42, 44, 46]))
+        response = self.run_import(content, colours=[self.sizes['L'].pk, self.sizes['M'].pk, other.pk])
+        self.assertEqual([(colour.color, colour.created) for colour in response.context['result'].colours],
+                         [('0001', 1), ('9278', 3)])
+
+    def test_csv_file(self):
+        rows = [self.HEADER, self.line('A01', '1', '0,5', plain=['42', '44,5', '46'])]
+        content = '\r\n'.join(';'.join('' if value is None else str(value) for value in row) for row in rows)
+        response = self.run_import(content.encode('utf-8-sig'), name='nominal.csv')
+        self.assertEqual(response.context['result'].created, 3)
+        self.assertEqual(self.values(self.chest)['M'], (Decimal('44.5'), Decimal(1), Decimal('0.5')))
+
+    def test_nothing_selected_no_file_or_unreadable_file(self):
+        list_url = reverse('catalog:nominal_list')
+        content = self.xlsx(self.line('A01', plain=[42, 44, 46]))
+        response = self.run_import(content, colours=[], follow=True)
+        self.assertContains(response, 'Select at least one article-colour.')
+        response = self.client.post(reverse('catalog:nominal_import'), {'selected': [self.sizes['S'].pk]}, follow=True)
+        self.assertContains(response, 'Choose the file to import.')
+        response = self.run_import(b'PK\x03\x04 not a workbook')
+        self.assertRedirects(response, list_url)
+        response = self.run_import(self.xlsx(header=self.HEADER[:10]), follow=True)
+        self.assertContains(response, 'no sizes in the header')
+        self.assertFalse(ArticleElement.objects.exists())
+
+    def test_other_tenants_articles_cannot_be_selected(self):
+        self.client.force_login(self.admin_b)
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, 44, 46])), follow=True)
+        self.assertContains(response, 'Select at least one article-colour.')
+        self.assertFalse(ArticleElement.objects.exists())
+
+    def test_regular_user_is_denied(self):
+        self.client.force_login(self.user_a)
+        response = self.run_import(self.xlsx(self.line('A01', plain=[42, 44, 46])))
+        self.assertEqual(response.status_code, 403)
+
+
+class NominalCopyTests(NominalTestCase):
+    """
+    Source CL169T 9278 (S, M, L) with values of A01 and L03. Targets: CL169T 0001 (M), CL170 0002 (S, M, XL)
+    in the same category, and UML228 0003 (M, L) in category JACK, which measures A01 and B05 only.
+    """
+
+    def setUp(self):
+        super().setUp()
+        for size, chest in [('S', 42), ('M', 44), ('L', 46)]:
+            ArticleElement.objects.create(tenant=self.tenant_a, article=self.sizes[size], element=self.chest,
+                                          nominal_value=chest, tolerance_minus=1, tolerance_plus=Decimal('1.5'),
+                                          created_by=self.admin_a)
+        # L03 only for M, with its own tolerance
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.sizes['M'], element=self.length,
+                                      nominal_value=70, tolerance_minus=2, tolerance_plus=2, created_by=self.admin_a)
+        self.other_colour = Article.objects.get(code='CL169T', color='0001')
+        self.cl170 = {size: Article.objects.create(tenant=self.tenant_a, code='CL170', color='0002', size=size,
+                                                   category=self.category_a, barcode=f'{index:013d}',
+                                                   created_by=self.admin_a)
+                      for index, size in enumerate(['S', 'M', 'XL'], start=20)}
+        self.jackets = Category.objects.create(tenant=self.tenant_a, code='JACK', name='Jackets', created_by=self.admin_a)
+        self.sleeve = Element.objects.create(tenant=self.tenant_a, code='B05', name='Sleeve', unit='cm',
+                                             created_by=self.admin_a)
+        for order, element in enumerate([self.chest, self.sleeve], start=1):
+            CategoryElement.objects.create(tenant=self.tenant_a, category=self.jackets, element=element,
+                                           sort_order=order * 10, created_by=self.admin_a)
+        self.uml = {size: Article.objects.create(tenant=self.tenant_a, code='UML228', color='0003', size=size,
+                                                 category=self.jackets, barcode=f'{index:013d}', created_by=self.admin_a)
+                    for index, size in enumerate(['M', 'L'], start=30)}
+        self.source = {'code': 'CL169T', 'color': '9278', 'category': self.category_a.pk}
+
+    def data(self, targets, elements=None, **extra):
+        return {**self.source, 's': 1, 'selected': [article.pk for article in targets],
+                'elements': [element.pk for element in (elements or [self.chest, self.length])], **extra}
+
+    def preview(self, targets, **kwargs):
+        return self.client.get(reverse('catalog:nominal_copy_preview'), self.data(targets, **kwargs))
+
+    def run_copy(self, targets, mode='overwrite', fingerprint=None, **kwargs):
+        elements = kwargs.pop('elements', None)
+        if fingerprint is None:
+            fingerprint = self.preview(targets, elements=elements).context['plan'].fingerprint
+        data = self.data(targets, elements=elements, mode=mode, fingerprint=fingerprint, **kwargs)
+        return self.client.post(reverse('catalog:nominal_copy_run'), data)
+
+    @staticmethod
+    def saved(article, element):
+        record = ArticleElement.objects.filter(article=article, element=element).first()
+        return record and (record.nominal_value, record.tolerance_minus, record.tolerance_plus)
+
+    def test_selection_page(self):
+        response = self.client.get(reverse('catalog:nominal_copy'), self.source)
+        self.assertEqual([element.code for element in response.context['view'].elements], ['A01', 'L03'])
+        self.assertEqual(response.context['source_sizes'], ['S', 'M', 'L'])
+        # The first time only the source's category; the source itself is not offered
+        rows = {(row['code'], row['color']): row['common'] for row in response.context['rows']}
+        self.assertEqual(rows, {('CL169T', '0001'): 1, ('CL170', '0002'): 2})
+        response = self.client.get(reverse('catalog:nominal_copy'), {**self.source, 's': 1, 'filter_category': ''})
+        self.assertEqual(len(response.context['rows']), 3)
+
+    def test_selection_is_kept_and_same_code_is_added(self):
+        response = self.client.get(reverse('catalog:nominal_copy'), {
+            **self.source, 's': 1, 'q': 'CL170', 'selected': [self.uml['L'].pk, self.sizes['S'].pk]})
+        # The source cannot be a target; a target not shown on the page stays as a hidden input
+        self.assertEqual([colour[1] for _key, colour in response.context['hidden_targets']], ['UML228'])
+        uml_key = min(article.pk for article in self.uml.values())
+        self.assertContains(response, f'name="selected" value="{uml_key}"')
+        response = self.client.get(reverse('catalog:nominal_copy'), {**self.source, 's': 1, 'same_code': 1})
+        self.assertEqual([(row['code'], row['color'], row['checked']) for row in response.context['rows']],
+                         [('CL169T', '0001', True)])
+
+    def test_preview_saves_nothing_and_counts(self):
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.cl170['S'], element=self.chest,
+                                      nominal_value=42, tolerance_minus=1, tolerance_plus=Decimal('1.5'),
+                                      created_by=self.admin_a)
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.cl170['M'], element=self.chest,
+                                      nominal_value=50, created_by=self.admin_a)
+        before = ArticleElement.objects.count()
+        plan = self.preview([self.cl170['XL'], self.uml['M']]).context['plan']
+        self.assertEqual(ArticleElement.objects.count(), before)
+        cl170, uml = plan.targets
+        self.assertEqual((cl170.code, len(cl170.new), len(cl170.conflicts), cl170.unchanged), ('CL170', 1, 1, 1))
+        self.assertEqual(cl170.conflicts[0].old, (Decimal(50), Decimal(0), Decimal(0)))
+        self.assertEqual((cl170.missing_sizes, cl170.sizes_without_source), (['L'], ['XL']))
+        self.assertEqual((len(uml.new), uml.skipped_elements, uml.missing_sizes), (2, ['L03'], ['S']))
+        self.assertEqual((plan.new_count, plan.conflict_count, plan.unchanged_count), (3, 1, 1))
+
+    def test_copy_overwrites_only_after_confirmation(self):
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.cl170['M'], element=self.chest,
+                                      nominal_value=50, created_by=self.admin_a)
+        # A value of the target that the source does not have stays
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.uml['M'], element=self.sleeve,
+                                      nominal_value=60, created_by=self.admin_a)
+        before = ArticleElement.objects.count()
+        response = self.run_copy([self.cl170['S'], self.uml['L']])
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(ArticleElement.objects.count(), before)
+
+        response = self.run_copy([self.cl170['S'], self.uml['L']], confirmed=1)
+        self.assertEqual((response.context['created'], response.context['updated']), (4, 1))
+        tolerance = (Decimal(1), Decimal('1.5'))
+        self.assertEqual(self.saved(self.cl170['S'], self.chest), (Decimal(42), *tolerance))
+        self.assertEqual(self.saved(self.cl170['M'], self.chest), (Decimal(44), *tolerance))
+        self.assertEqual(self.saved(self.cl170['M'], self.length), (Decimal(70), Decimal(2), Decimal(2)))
+        self.assertIsNone(self.saved(self.cl170['XL'], self.chest))
+        self.assertEqual(self.saved(self.uml['L'], self.chest), (Decimal(46), *tolerance))
+        self.assertIsNone(self.saved(self.uml['M'], self.length))
+        self.assertEqual(self.saved(self.uml['M'], self.sleeve)[0], Decimal(60))
+        self.assertEqual(ArticleElement.objects.get(article=self.cl170['M'], element=self.chest).updated_by,
+                         self.admin_a)
+
+    def test_fill_keeps_existing_values(self):
+        ArticleElement.objects.create(tenant=self.tenant_a, article=self.cl170['M'], element=self.chest,
+                                      nominal_value=50, created_by=self.admin_a)
+        response = self.run_copy([self.cl170['S']], mode='fill')
+        self.assertEqual((response.context['created'], response.context['updated'], response.context['kept']),
+                         (2, 0, 1))
+        self.assertEqual(self.saved(self.cl170['M'], self.chest)[0], Decimal(50))
+        self.assertEqual(self.saved(self.cl170['S'], self.chest)[0], Decimal(42))
+
+    def test_only_chosen_elements_are_copied(self):
+        response = self.run_copy([self.other_colour], elements=[self.length])
+        self.assertEqual(response.context['created'], 1)
+        self.assertEqual(self.saved(self.other_colour, self.length)[0], Decimal(70))
+        self.assertIsNone(self.saved(self.other_colour, self.chest))
+
+    def test_changed_data_after_preview_copies_nothing(self):
+        fingerprint = self.preview([self.other_colour]).context['plan'].fingerprint
+        ArticleElement.objects.filter(article=self.sizes['M'], element=self.chest).update(nominal_value=45)
+        response = self.run_copy([self.other_colour], fingerprint=fingerprint)
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(ArticleElement.objects.filter(article=self.other_colour).exists())
+
+    def test_nothing_selected_other_tenant_and_regular_user(self):
+        self.assertEqual(self.preview([]).status_code, 302)
+        self.client.force_login(self.admin_b)
+        self.assertEqual(self.client.get(reverse('catalog:nominal_copy'), self.source).status_code, 404)
+        self.client.force_login(self.user_a)
+        self.assertEqual(self.client.get(reverse('catalog:nominal_copy'), self.source).status_code, 403)

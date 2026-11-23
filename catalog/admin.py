@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Article, Category, CategoryElement, Element
+from .models import Article, ArticleElement, Category, CategoryElement, Element
 
 
 class ReadOnlyAdmin(admin.ModelAdmin):
@@ -41,3 +41,11 @@ class ElementAdmin(ReadOnlyAdmin):
 class CategoryElementAdmin(ReadOnlyAdmin):
     list_display = ('category', 'sort_order', 'element', 'tenant')
     list_filter = ('tenant', 'category')
+
+
+@admin.register(ArticleElement)
+class ArticleElementAdmin(ReadOnlyAdmin):
+    list_display = ('article', 'element', 'nominal_value', 'tolerance_minus', 'tolerance_plus', 'tenant')
+    list_filter = ('tenant',)
+    search_fields = ('article__code', 'article__barcode', 'element__code')
+    list_select_related = ('article', 'element', 'tenant')

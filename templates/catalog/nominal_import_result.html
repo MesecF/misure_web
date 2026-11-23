@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'Import of nominal values' %} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Import of nominal values' %} {% include 'partials/help_link.html' with section='nominal' %}</h1>
+    <a href="{{ back_url }}" class="btn btn-primary">{% translate 'Back to the list' %}</a>
+  </div>
+  <p class="text-body-secondary">{% translate 'File' %}: <span class="font-monospace">{{ file_name }}</span></p>
+
+  {% include 'partials/import_result.html' with updates=True %}
+
+  <h2 class="h5">{% translate 'Article-colours' %}</h2>
+  <div class="table-responsive">
+    <table class="table table-sm bg-white border align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>{% translate 'Code' %}</th>
+          <th>{% translate 'Color' %}</th>
+          <th>{% translate 'Category' %}</th>
+          <th class="text-end">{% translate 'New' %}</th>
+          <th class="text-end">{% translate 'Updated' %}</th>
+          <th class="text-end">{% translate 'Unchanged' %}</th>
+          <th>{% translate 'Notes' %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for colour in result.colours %}
+          <tr>
+            <td>{{ colour.code }}</td>
+            <td>{{ colour.color }}</td>
+            <td>{{ colour.category_code }}</td>
+            <td class="text-end">{{ colour.created }}</td>
+            <td class="text-end">{{ colour.updated }}</td>
+            <td class="text-end">{{ colour.unchanged }}</td>
+            <td class="small">
+              {% if colour.unknown_sizes %}
+                <div>{% translate 'Sizes in the file that the article does not have' %}: {{ colour.unknown_sizes|join:', ' }}</div>
+              {% endif %}
+              {% if colour.sizes_not_in_file %}
+                <div>{% translate 'Sizes of the article that are not in the file' %}: {{ colour.sizes_not_in_file|join:', ' }}</div>
+              {% endif %}
+              {% if colour.missing_elements %}
+                <div class="text-danger">{% translate 'Elements of the category that are not in the file' %}: {{ colour.missing_elements|join:', ' }}</div>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

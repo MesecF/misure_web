@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'Copy nominal values' %} · {{ view.code }} {{ view.color }} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Copy nominal values: report' %} {% include 'partials/help_link.html' with section='nominal-copy' %}</h1>
+    <a href="{{ view.back_url }}" class="btn btn-primary">{% translate 'Back' %}</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body py-2 d-flex flex-wrap gap-3">
+      <span class="text-body-secondary">{% translate 'Copy from' %}:</span>
+      <strong>{{ view.code }}</strong>
+      <span>{% translate 'Color' %}: <strong>{{ view.color }}</strong></span>
+      <span>{% translate 'Category' %}: <strong>{{ view.category.code }}</strong></span>
+      <span>{% translate 'Elements' %}: <strong>{% for element in view.chosen %}{{ element.code }}{% if not forloop.last %}, {% endif %}{% endfor %}</strong></span>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    {% blocktranslate with targets=plan.targets|length %}Copied to {{ targets }} article-colours: {{ created }} new, {{ updated }} overwritten, {{ kept }} existing kept.{% endblocktranslate %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm bg-white border align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>{% translate 'Code' %}</th>
+          <th>{% translate 'Color' %}</th>
+          <th>{% translate 'Category' %}</th>
+          <th class="text-end">{% translate 'New' %}</th>
+          <th class="text-end">{% translate 'Overwritten' %}</th>
+          <th class="text-end">{% translate 'Existing kept' %}</th>
+          <th class="text-end">{% translate 'Unchanged' %}</th>
+          <th>{% translate 'Notes' %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for target in plan.targets %}
+          <tr>
+            <td>{{ target.code }}</td>
+            <td>{{ target.color }}</td>
+            <td>{{ target.category.code }}</td>
+            <td class="text-end">{{ target.created }}</td>
+            <td class="text-end">{% if target.updated %}<span class="badge text-bg-warning">{{ target.updated }}</span>{% else %}0{% endif %}</td>
+            <td class="text-end">{{ target.kept }}</td>
+            <td class="text-end">{{ target.unchanged }}</td>
+            <td class="small">
+              {% include 'catalog/partials/nominal_copy_notes.html' %}
+              {% if target.conflicts %}
+                <details>
+                  <summary>{% if mode == 'overwrite' %}{% translate 'Overwritten values' %}{% else %}{% translate 'Existing values kept' %}{% endif %}</summary>
+                  <table class="table table-sm table-borderless mb-0 w-auto">
+                    <thead>
+                      <tr>
+                        <th>{% translate 'Element' %}</th>
+                        <th>{% translate 'Size' %}</th>
+                        <th>{% translate 'Before' %}</th>
+                        <th>{% translate 'From the source' %}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for conflict in target.conflicts %}
+                        <tr>
+                          <td>{{ conflict.element.code }}</td>
+                          <td>{{ conflict.size }}</td>
+                          <td class="text-nowrap">{{ conflict.old.0 }} <span class="text-body-secondary">−{{ conflict.old.1 }} / +{{ conflict.old.2 }}</span></td>
+                          <td class="text-nowrap">{{ conflict.new.0 }} <span class="text-body-secondary">−{{ conflict.new.1 }} / +{{ conflict.new.2 }}</span></td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </details>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

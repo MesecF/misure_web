@@ -21,20 +21,41 @@
       {% if form.error %}<div class="alert alert-danger py-2">{{ form.error }}</div>{% endif %}
 
       {% if form.elements %}
-        <div class="element-row d-flex gap-3 overflow-x-auto pb-2">
-          {% for element, text, element_error in form.rows %}
+        <div class="element-row d-flex gap-3 overflow-x-auto">
+          {# Names of the two rows above the fields, once at the start of the row; same line heights as in the cells #}
+          {% if form.tolerances %}
+            <div class="element-row-labels text-body-secondary">
+              <div class="form-label mb-1">&nbsp;</div>
+              <div class="text-nowrap"><span class="small">{% translate 'Nominal value' %}</span></div>
+              <div class="small mb-1 text-nowrap">{% translate 'Tolerance' %}</div>
+            </div>
+          {% endif %}
+          {% for element, text, element_error, tolerance in form.rows %}
             <div class="element-cell">
               <label for="element_{{ element.pk }}" class="form-label mb-1 d-block text-truncate" title="{{ element.code }} – {{ element.name }}">
                 {% include 'measurements/partials/element_label.html' %}
                 <span class="text-body-secondary">({{ element.unit }})</span>
               </label>
+              {# Nominal value and tolerance in two rows above the field; shown only when the article has any, #}
+              {# elements without a nominal value keep the rows empty so the fields stay aligned #}
+              {% if form.tolerances %}
+                <div class="element-nominal fw-semibold" title="{% translate 'Nominal value' %}">{% if tolerance %}{{ tolerance.nominal }}{% else %}&nbsp;{% endif %}</div>
+                <div class="element-tolerance small text-body-secondary mb-1" title="{% translate 'Tolerance' %}">{% if tolerance %}<span dir="ltr">−{{ tolerance.minus }} / +{{ tolerance.plus }}</span>{% else %}&nbsp;{% endif %}</div>
+              {% endif %}
               <input type="text" id="element_{{ element.pk }}" name="element_{{ element.pk }}" value="{{ text }}"
                      class="form-control form-control-lg element-input{% if element_error %} is-invalid{% endif %}"
-                     inputmode="decimal" data-code="{{ element.code }}" data-name="{{ element.name }}"
-                     data-unit="{{ element.unit }}">
+                     inputmode="decimal" data-one-decimal data-code="{{ element.code }}" data-name="{{ element.name }}"
+                     data-unit="{{ element.unit }}"{% if tolerance %} data-low="{{ tolerance.low|stringformat:'s' }}" data-high="{{ tolerance.high|stringformat:'s' }}"{% endif %}>
               {% if element_error %}<div class="invalid-feedback">{{ element_error }}</div>{% endif %}
             </div>
           {% endfor %}
+        </div>
+        {# tabindex -1: the scanner's and meter's Tab never lands here; the employee comes with F4 or a click #}
+        <div class="mt-2">
+          <label for="note" class="form-label mb-1">{% translate 'Note' %} <kbd>F4</kbd></label>
+          <input type="text" id="note" name="note" value="{{ form.note }}" maxlength="200" tabindex="-1"
+                 class="form-control{% if form.note_error %} is-invalid{% endif %}" data-label="{% translate 'Note' %}">
+          {% if form.note_error %}<div class="invalid-feedback">{{ form.note_error }}</div>{% endif %}
         </div>
       {% else %}
         <div class="alert alert-warning mb-0">
@@ -55,6 +76,7 @@
             {% for element in form.elements %}
               <th class="text-end" title="{{ element.code }} – {{ element.name }}">{% include 'measurements/partials/element_label.html' %}</th>
             {% endfor %}
+            {% if todays_notes %}<th>{% translate 'Note' %}</th>{% endif %}
           </tr>
         </thead>
         <tbody>
@@ -62,9 +84,10 @@
             <tr>
               <td>{{ measurement.measured_at|time:'H:i:s' }}</td>
               <td>{{ measurement.employee_number }}</td>
-              {% for value in measurement.element_values %}
-                <td class="text-end">{{ value|default_if_none:'' }}</td>
+              {% for record in measurement.element_cells %}
+                <td class="text-end{% if record.tolerance_status %} tolerance-{{ record.tolerance_status }}{% endif %}">{% if record %}{{ record.value }}{% endif %}</td>
               {% endfor %}
+              {% if todays_notes %}<td>{{ measurement.note }}</td>{% endif %}
             </tr>
           {% endfor %}
         </tbody>

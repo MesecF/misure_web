@@ -21,6 +21,14 @@
              placeholder="{% translate 'Search by code or barcode' %}" aria-label="{% translate 'Search' %}">
     </div>
     <div class="col-sm-auto">
+      <input type="search" name="color" value="{{ color_filter }}" class="form-control filter-short"
+             placeholder="{% translate 'Color' %}" aria-label="{% translate 'Color' %}">
+    </div>
+    <div class="col-sm-auto">
+      <input type="search" name="size" value="{{ size_filter }}" class="form-control filter-short"
+             placeholder="{% translate 'Size' %}" aria-label="{% translate 'Size' %}">
+    </div>
+    <div class="col-sm-auto">
       <select name="category" class="form-select" aria-label="{% translate 'Category' %}" onchange="this.form.submit()">
         <option value="">{% translate 'All categories' %}</option>
         {% for category in categories %}

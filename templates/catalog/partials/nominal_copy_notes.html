@@ -1,0 +1,11 @@
+{% load i18n %}
+{# Sizes and elements of a copy target (catalog.nominal_copy.TargetPlan) that get nothing #}
+{% if target.missing_sizes %}
+  <div>{% translate 'Sizes of the source that the article does not have' %}: {{ target.missing_sizes|join:', ' }}</div>
+{% endif %}
+{% if target.sizes_without_source %}
+  <div>{% translate 'Sizes of the article without values in the source' %}: {{ target.sizes_without_source|join:', ' }}</div>
+{% endif %}
+{% if target.skipped_elements %}
+  <div class="text-danger">{% translate 'Elements not in the category of the article (skipped)' %}: {{ target.skipped_elements|join:', ' }}</div>
+{% endif %}

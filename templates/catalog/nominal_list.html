@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% translate 'Nominal values' %} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Nominal values' %} {% include 'partials/help_link.html' with section='nominal' %}</h1>
+  </div>
+
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-sm">
+      <input type="search" name="q" value="{{ search }}" class="form-control"
+             placeholder="{% translate 'Search by code' %}" aria-label="{% translate 'Search' %}">
+    </div>
+    <div class="col-sm-auto">
+      <select name="category" class="form-select" aria-label="{% translate 'Category' %}" onchange="this.form.submit()">
+        <option value="">{% translate 'All categories' %}</option>
+        {% for category in categories %}
+          <option value="{{ category.pk }}"{% if category_filter == category.pk|stringformat:'d' %} selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-auto">
+      <button type="submit" class="btn btn-outline-secondary">{% translate 'Search' %}</button>
+    </div>
+  </form>
+
+  <form id="nominal-import-form" action="{% url 'catalog:nominal_import' %}" method="post" enctype="multipart/form-data"
+        data-confirm="{% translate 'Import the file into the selected article-colours? Existing nominal values of the elements in the file are overwritten.' %}"
+        data-none="{% translate 'Select at least one article-colour.' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h6">{% translate 'Import nominal values into the selected article-colours' %}</h2>
+      <div class="row g-2 align-items-center">
+        <div class="col-md">
+          <input type="file" name="file" class="form-control" required
+                 accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                 aria-label="{% translate 'File' %}">
+        </div>
+        <div class="col-md-auto">
+          <button type="submit" class="btn btn-primary">{% translate 'Import' %}</button>
+        </div>
+      </div>
+      <p class="small text-body-secondary mt-2 mb-0">
+        {% translate 'Excel (.xlsx, first sheet only) or CSV (semicolons). Row 1 is the header; column D = element code, G = tolerance minus, H = tolerance plus, from column K on the nominal values per size, the size written in the header. The sizes are listed twice (without tension, in tension); an element may have values in one set only.' %}
+      </p>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover bg-white border align-middle selectable-rows">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 2.5rem">
+            <input type="checkbox" class="form-check-input" id="select-page"
+                   aria-label="{% translate 'Select all on this page' %}" title="{% translate 'Select all on this page' %}">
+          </th>
+          <th>{% translate 'Code' %}</th>
+          <th>{% translate 'Color' %}</th>
+          <th>{% translate 'Category' %}</th>
+          <th>{% translate 'Sizes' %}</th>
+          <th>{% translate 'Nominal values' %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in object_list %}
+          <tr>
+            <td>
+              <input type="checkbox" class="form-check-input select-colour" name="selected" value="{{ row.key }}"
+                     aria-label="{{ row.code }} {{ row.color }}">
+            </td>
+            <td>{{ row.code }}</td>
+            <td>{{ row.color }}</td>
+            <td>{{ row.category__code }}</td>
+            <td>{{ row.sizes|join:', ' }}</td>
+            <td>
+              {% if row.nominal_count == 0 %}
+                <span class="badge text-bg-secondary">{% translate 'None' %}</span>
+              {% elif row.nominal_count == row.size_count %}
+                <span class="badge text-bg-success">{% translate 'All sizes' %}</span>
+              {% else %}
+                <span class="badge text-bg-warning">
+                  {% blocktranslate with count=row.nominal_count total=row.size_count %}{{ count }} of {{ total }} sizes{% endblocktranslate %}
+                </span>
+              {% endif %}
+            </td>
+            <td class="text-end text-nowrap">
+              <a href="{% url 'catalog:nominal_edit' %}?code={{ row.code|urlencode:'' }}&color={{ row.color|urlencode:'' }}&category={{ row.category_id }}&next={{ request.get_full_path|urlencode:'' }}"
+                 class="btn btn-sm btn-outline-primary">{% translate 'Edit' %}</a>
+              {% if row.nominal_count %}
+                <a href="{% url 'catalog:nominal_copy' %}?code={{ row.code|urlencode:'' }}&color={{ row.color|urlencode:'' }}&category={{ row.category_id }}&next={{ request.get_full_path|urlencode:'' }}"
+                   class="btn btn-sm btn-outline-secondary" title="{% translate 'Copy the nominal values to other article-colours' %}">{% translate 'Copy…' %}</a>
+              {% else %}
+                <button type="button" class="btn btn-sm btn-outline-secondary" disabled
+                        title="{% translate 'The article-colour has no nominal values to copy.' %}">{% translate 'Copy…' %}</button>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-body-secondary py-4">{% translate 'No articles found.' %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  </form>
+
+  {% if is_paginated %}
+    <nav class="d-flex justify-content-between align-items-center" aria-label="{% translate 'Pages' %}">
+      <span class="text-body-secondary small">
+        {% blocktranslate with start=page_obj.start_index end=page_obj.end_index total=paginator.count %}{{ start }}–{{ end }} of {{ total }}{% endblocktranslate %}
+      </span>
+      <ul class="pagination mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?{{ filter_query }}&page={{ page_obj.previous_page_number }}">{% translate 'Previous' %}</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?{{ filter_query }}&page={{ page_obj.next_page_number }}">{% translate 'Next' %}</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/row_selection.js' %}"></script>
+  <script src="{% static 'js/nominal_import.js' %}"></script>
+{% endblock %}

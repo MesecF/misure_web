@@ -7,7 +7,8 @@ from .models import Measurement, MeasurementValue
 
 class MeasurementValueInline(admin.TabularInline):
     model = MeasurementValue
-    fields = ('element_code', 'element_name', 'value', 'element_unit')
+    fields = ('element_code', 'element_name', 'value', 'element_unit',
+              'nominal_value', 'tolerance_minus', 'tolerance_plus')
     readonly_fields = fields
     extra = 0
     can_delete = False

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% translate 'Nominal values' %} · {{ grid.code }} {{ grid.color }} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Nominal values' %} {% include 'partials/help_link.html' with section='nominal' %}</h1>
+    <a href="{{ back_url }}" class="btn btn-link">{% translate 'Back to the list' %}</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body d-flex flex-wrap gap-3 py-2">
+      <strong>{{ grid.code }}</strong>
+      <span>{% translate 'Color' %}: <strong>{{ grid.color }}</strong></span>
+      <span>{% translate 'Category' %}: <strong>{{ grid.category.code }}</strong></span>
+      {% if grid.existing %}
+        <a href="{% url 'catalog:nominal_copy' %}?code={{ grid.code|urlencode:'' }}&color={{ grid.color|urlencode:'' }}&category={{ grid.category.pk }}&next={{ request.get_full_path|urlencode:'' }}"
+           class="btn btn-sm btn-outline-secondary ms-auto">{% translate 'Copy to other article-colours…' %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if grid.rows %}
+    {% if grid.has_errors %}
+      <div class="alert alert-danger">{% translate 'Nothing was saved. Correct the marked fields: a number of 0 or more with at most one decimal place.' %}</div>
+    {% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="table-responsive">
+        <table class="table table-sm bg-white border align-middle nominal-table">
+          <thead class="table-light">
+            <tr>
+              <th>{% translate 'Element' %}</th>
+              <th>{% translate 'Unit' %}</th>
+              <th>{% translate 'Tol. −' %}</th>
+              <th class="border-end">{% translate 'Tol. +' %}</th>
+              {% for article in grid.articles %}
+                <th{% if not article.is_active %} class="text-body-secondary" title="{% translate 'Inactive' %}"{% endif %}>{{ article.size }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in grid.rows %}
+              <tr>
+                <td{% if not row.element.is_active %} class="text-body-secondary"{% endif %}>
+                  <strong>{{ row.element.code }}</strong> {{ row.element.name }}
+                  {% if not row.element.is_active %}<span class="badge text-bg-secondary">{% translate 'Inactive' %}</span>{% endif %}
+                  {% if row.mixed %}
+                    <span class="badge text-bg-warning" title="{% translate 'The sizes have different tolerances. Saving sets the tolerance shown here for all sizes.' %}">{% translate 'Different tolerances' %}</span>
+                  {% endif %}
+                </td>
+                <td>{{ row.element.unit }}</td>
+                <td>
+                  <input type="text" name="{{ row.minus_name }}" value="{{ row.minus_text }}" inputmode="decimal" data-one-decimal
+                         class="form-control form-control-sm nominal-input{% if row.minus_error %} is-invalid{% endif %}"
+                         aria-label="{{ row.element.code }} {% translate 'Tol. −' %}"{% if row.minus_error %} title="{{ row.minus_error }}"{% endif %}>
+                </td>
+                <td class="border-end">
+                  <input type="text" name="{{ row.plus_name }}" value="{{ row.plus_text }}" inputmode="decimal" data-one-decimal
+                         class="form-control form-control-sm nominal-input{% if row.plus_error %} is-invalid{% endif %}"
+                         aria-label="{{ row.element.code }} {% translate 'Tol. +' %}"{% if row.plus_error %} title="{{ row.plus_error }}"{% endif %}>
+                </td>
+                {% for cell in row.cells %}
+                  <td>
+                    <input type="text" name="{{ cell.name }}" value="{{ cell.text }}" inputmode="decimal" data-one-decimal
+                           class="form-control form-control-sm nominal-input{% if cell.error %} is-invalid{% endif %}"
+                           aria-label="{{ row.element.code }} {{ cell.article.size }}"{% if cell.error %} title="{{ cell.error }}"{% endif %}>
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-body-secondary">
+        {% translate 'The tolerance applies to all sizes of the element; an empty tolerance is 0. An empty nominal value means the size has none: emptying a field deletes the saved value.' %}
+      </p>
+      <button type="submit" class="btn btn-primary">{% translate 'Save' %}</button>
+      <a href="{{ back_url }}" class="btn btn-outline-secondary">{% translate 'Cancel' %}</a>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">
+      {% blocktranslate with category=grid.category.code %}No elements are defined for category {{ category }}.{% endblocktranslate %}
+      <a href="{% url 'catalog:category_elements' grid.category.pk %}">{% translate 'Elements of the category' %}</a>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/decimal_input.js' %}"></script>
+{% endblock %}

@@ -49,7 +49,7 @@
          data-load-error="{% translate 'Server error: the article could not be loaded. Please try again.' %}"
          data-load-offline="{% translate 'No connection to the server: the article could not be loaded. Check the connection and try again.' %}"></div>
 
-    <div id="article-panel"></div>
+    <div id="article-panel" data-tolerance-fields></div>
   </form>
 
   <div class="modal" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
@@ -76,5 +76,7 @@
 {% endblock %}
 
 {% block scripts %}
+  <script src="{% static 'js/tolerance.js' %}"></script>
+  <script src="{% static 'js/decimal_input.js' %}"></script>
   <script src="{% static 'js/measurement_entry.js' %}"></script>
 {% endblock %}

@@ -60,6 +60,12 @@
         <label for="size" class="form-label small mb-1">{% translate 'Size' %}</label>
         <input type="text" id="size" name="size" value="{{ filter.size }}" class="form-control">
       </div>
+      <div class="col-auto">
+        <div class="form-check mb-2">
+          <input type="checkbox" id="out_of_tolerance" name="out_of_tolerance" value="1" class="form-check-input"{% if filter.out_of_tolerance %} checked{% endif %}>
+          <label for="out_of_tolerance" class="form-check-label">{% translate 'Out of tolerance' %}</label>
+        </div>
+      </div>
       {% if request.user.is_tenant_admin %}
         <div class="col-auto">
           <div class="form-check mb-2">
@@ -78,10 +84,11 @@
   {% if not filter.selected %}
     <div class="alert alert-info">{% translate 'There are no categories yet.' %}</div>
   {% else %}
-    <div id="measurement-table" class="table-responsive show-element-codes">
+    <div id="measurement-table" class="table-responsive show-element-codes measurement-table">
       <table class="table table-sm table-hover bg-white border align-middle">
         <thead class="table-light">
           <tr>
+            <th></th>
             <th>{% translate 'Measured at' %}</th>
             <th>{% translate 'Employee' %}</th>
             <th>{% translate 'Code' %}</th>
@@ -89,34 +96,44 @@
             <th>{% translate 'Size' %}</th>
             <th>{% translate 'Barcode' %}</th>
             <th>{% translate 'Category' %}</th>
+            <th class="text-end" title="{% translate 'Number of elements out of tolerance' %}">{% translate 'Out of tol.' %}</th>
             {% for element in columns %}
-              <th class="text-end" title="{{ element.code }} – {{ element.name }}">{% include 'measurements/partials/element_label.html' %}<br><span class="fw-normal text-body-secondary small">{{ element.unit }}</span></th>
+              <th class="text-end" title="{{ element.code }} – {{ element.name }}">{% include 'measurements/partials/element_label.html' %}<br><span class="fw-normal text-body-secondary">{{ element.unit }}</span></th>
             {% endfor %}
+            <th>{% translate 'Note' %}</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           {% for measurement in page_obj %}
             <tr{% if measurement.deleted_at %} class="text-body-secondary text-decoration-line-through"{% endif %}>
+              <td class="text-nowrap">
+                <a href="{% url 'measurements:detail' measurement.pk %}?next={{ request.get_full_path|urlencode }}"
+                   class="btn btn-sm btn-outline-primary">{% if request.user.is_tenant_admin and not measurement.deleted_at %}{% translate 'Edit' %}{% else %}{% translate 'Details' %}{% endif %}</a>
+              </td>
               <td class="text-nowrap">{{ measurement.measured_at|date:'SHORT_DATETIME_FORMAT' }}</td>
               <td>{{ measurement.employee_number }}</td>
               <td>{{ measurement.article_code }}</td>
               <td>{{ measurement.article_color }}</td>
               <td>{{ measurement.article_size }}</td>
-              <td class="font-monospace small">{{ measurement.article_barcode }}</td>
+              <td class="font-monospace">{{ measurement.article_barcode }}</td>
               <td>{{ measurement.category_code }}</td>
-              {% for value in measurement.element_values %}
-                <td class="text-end">{{ value|default_if_none:'' }}</td>
+              {# Empty when no value was measured against a nominal value #}
+              <td class="text-end">
+                {% if measurement.out_of_tolerance %}<span class="badge text-bg-danger">{{ measurement.out_of_tolerance }}</span>
+                {% elif measurement.out_of_tolerance == 0 %}<span class="badge text-bg-success">0</span>{% endif %}
+              </td>
+              {% for record in measurement.element_cells %}
+                <td class="text-end{% if record.tolerance_status %} tolerance-{{ record.tolerance_status }}{% endif %}">{% if record %}{{ record.value }}{% endif %}</td>
               {% endfor %}
+              <td>{{ measurement.note }}</td>
               <td class="text-end text-nowrap">
                 {% if measurement.deleted_at %}<span class="badge text-bg-danger">{% translate 'deleted' %}</span>
                 {% elif measurement.updated_at %}<span class="badge text-bg-warning">{% translate 'corrected' %}</span>{% endif %}
-                <a href="{% url 'measurements:detail' measurement.pk %}?next={{ request.get_full_path|urlencode }}"
-                   class="btn btn-sm btn-outline-primary">{% if request.user.is_tenant_admin and not measurement.deleted_at %}{% translate 'Edit' %}{% else %}{% translate 'Details' %}{% endif %}</a>
               </td>
             </tr>
           {% empty %}
-            <tr><td colspan="{{ columns|length|add:8 }}" class="text-center text-body-secondary py-4">{% translate 'No measurements found.' %}</td></tr>
+            <tr><td colspan="{{ columns|length|add:11 }}" class="text-center text-body-secondary py-4">{% translate 'No measurements found.' %}</td></tr>
           {% endfor %}
         </tbody>
       </table>

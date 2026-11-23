@@ -8,9 +8,9 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from catalog.models import Article, CategoryElement
+from catalog.models import Article, ArticleElement, CategoryElement
 
-from .models import Measurement, MeasurementValue
+from .models import Measurement, MeasurementValue, Tolerance
 
 MAX_EMPLOYEE_NUMBER = 2147483647
 
@@ -60,6 +60,24 @@ def parse_value(text):
     return Decimal(f'{match.group(1)}.{match.group(2) or 0}'), None
 
 
+def parse_note(text):
+    """Returns (note, error); the note is an empty string when nothing was typed."""
+    note = ' '.join((text or '').split())
+    max_length = Measurement._meta.get_field('note').max_length
+    if len(note) > max_length:
+        return note, _('The note can have at most %(max)d characters.') % {'max': max_length}
+    return note, None
+
+
+def tolerances_for(article, elements):
+    """Tolerance by element id for the article's elements that have a nominal value."""
+    records = ArticleElement.objects.filter(article=article, element__in=elements)
+    return {
+        record.element_id: Tolerance(record.nominal_value, record.tolerance_minus, record.tolerance_plus)
+        for record in records
+    }
+
+
 @dataclass
 class EntryForm:
     """Values entered for the elements of one article, keyed by element id."""
@@ -69,10 +87,17 @@ class EntryForm:
     values: dict = field(default_factory=dict)
     errors: dict = field(default_factory=dict)
     error: str = ''
+    # Tolerance by element id, only for elements with a nominal value (see tolerances_for)
+    tolerances: dict = field(default_factory=dict)
+    # Note of the measurement
+    note: str = ''
+    note_error: str = ''
 
     @classmethod
-    def from_post(cls, elements, data):
-        form = cls(elements, raw={e.pk: data.get(f'element_{e.pk}', '') for e in elements})
+    def from_post(cls, elements, data, tolerances=None):
+        form = cls(elements, raw={e.pk: data.get(f'element_{e.pk}', '') for e in elements},
+                   tolerances=tolerances or {})
+        form.note, form.note_error = parse_note(data.get('note'))
         for element in elements:
             value, error = parse_value(form.raw[element.pk])
             if error:
@@ -85,14 +110,15 @@ class EntryForm:
 
     @property
     def is_valid(self):
-        return not self.errors and not self.error
+        return not self.errors and not self.error and not self.note_error
 
     def rows(self):
-        """(element, entered text, error) for the template."""
-        return [(e, self.raw.get(e.pk, ''), self.errors.get(e.pk)) for e in self.elements]
+        """(element, entered text, error, tolerance or None) for the template."""
+        return [(e, self.raw.get(e.pk, ''), self.errors.get(e.pk), self.tolerances.get(e.pk)) for e in self.elements]
 
 
 def save_measurement(article, employee_number, form, user):
+    """Saves the measurement; each value keeps the nominal value and tolerance it was entered against."""
     with transaction.atomic():
         measurement = Measurement(
             tenant=article.tenant,
@@ -100,6 +126,7 @@ def save_measurement(article, employee_number, form, user):
             employee_number=employee_number,
             measured_at=timezone.now(),
             created_by=user,
+            note=form.note,
         )
         measurement.copy_article_data()
         measurement.save()
@@ -108,6 +135,7 @@ def save_measurement(article, employee_number, form, user):
             if element.pk in form.values:
                 value = MeasurementValue(measurement=measurement, element=element, value=form.values[element.pk])
                 value.copy_element_data()
+                value.copy_tolerance(form.tolerances.get(element.pk))
                 values.append(value)
         MeasurementValue.objects.bulk_create(values)
     return measurement
@@ -116,7 +144,8 @@ def save_measurement(article, employee_number, form, user):
 def todays_measurements(article, elements):
     """
     Today's (local time) measurements of the article, newest first.
-    Each gets element_values: its values in the order of elements (None where empty).
+    Each gets element_values: its values in the order of elements (None where empty), and
+    element_cells: the MeasurementValue records in the same order (for the tolerance colour).
     """
     start = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
     measurements = list(
@@ -125,15 +154,33 @@ def todays_measurements(article, elements):
         .order_by('-measured_at')
     )
     for measurement in measurements:
-        value_by_element = {v.element_id: v.value for v in measurement.values.all()}
-        measurement.element_values = [value_by_element.get(element.pk) for element in elements]
+        record_by_element = {record.element_id: record for record in measurement.values.all()}
+        measurement.element_cells = [record_by_element.get(element.pk) for element in elements]
+        measurement.element_values = [record.value if record else None for record in measurement.element_cells]
     return measurements
 
 
+def correction_tolerances(measurement, elements):
+    """
+    Tolerance by element id for correcting a measurement: a saved value keeps the nominal value and
+    tolerance it was measured against (none if it had none); an element without a value gets the
+    article's current ones, which are saved if a value is added.
+    """
+    tolerances = tolerances_for(measurement.article, elements)
+    for value in measurement.values.all():
+        tolerances.pop(value.element_id, None)
+        if value.tolerance:
+            tolerances[value.element_id] = value.tolerance
+    return tolerances
+
+
 def update_measurement(measurement, employee_number, form, user):
-    """Saves an admin's correction; returns whether anything changed (then updated_* is set)."""
+    """
+    Saves an admin's correction; returns whether anything changed (then updated_* is set).
+    A changed value keeps its nominal value and tolerance; an added value gets form.tolerances.
+    """
     existing = {value.element_id: value for value in measurement.values.all()}
-    changed = measurement.employee_number != employee_number
+    changed = measurement.employee_number != employee_number or measurement.note != form.note
     with transaction.atomic():
         for element in form.elements:
             new_value = form.values.get(element.pk)
@@ -144,6 +191,7 @@ def update_measurement(measurement, employee_number, form, user):
             elif current is None and new_value is not None:
                 value = MeasurementValue(measurement=measurement, element=element, value=new_value)
                 value.copy_element_data()
+                value.copy_tolerance(form.tolerances.get(element.pk))
                 value.save()
                 changed = True
             elif current is not None and current.value != new_value:
@@ -152,7 +200,8 @@ def update_measurement(measurement, employee_number, form, user):
                 changed = True
         if changed:
             measurement.employee_number = employee_number
+            measurement.note = form.note
             measurement.updated_at = timezone.now()
             measurement.updated_by = user
-            measurement.save(update_fields=['employee_number', 'updated_at', 'updated_by'])
+            measurement.save(update_fields=['employee_number', 'note', 'updated_at', 'updated_by'])
     return changed

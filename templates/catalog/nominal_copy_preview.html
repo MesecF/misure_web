@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% translate 'Copy nominal values' %} · {{ view.code }} {{ view.color }} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Copy nominal values: preview' %} {% include 'partials/help_link.html' with section='nominal-copy' %}</h1>
+    <a href="{{ selection_url }}" class="btn btn-link">{% translate 'Back to the selection' %}</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body py-2 d-flex flex-wrap gap-3">
+      <span class="text-body-secondary">{% translate 'Copy from' %}:</span>
+      <strong>{{ view.code }}</strong>
+      <span>{% translate 'Color' %}: <strong>{{ view.color }}</strong></span>
+      <span>{% translate 'Category' %}: <strong>{{ view.category.code }}</strong></span>
+      <span>{% translate 'Elements' %}: <strong>{% for element in view.chosen %}{{ element.code }}{% if not forloop.last %}, {% endif %}{% endfor %}</strong></span>
+    </div>
+  </div>
+
+  <p class="text-body-secondary">{% translate 'Nothing has been saved yet.' %}</p>
+
+  <div class="row g-2 mb-3">
+    <div class="col-sm-auto"><div class="border rounded bg-white px-3 py-2">{% translate 'New' %}: <strong>{{ plan.new_count }}</strong></div></div>
+    <div class="col-sm-auto"><div class="border rounded bg-white px-3 py-2{% if plan.conflict_count %} border-warning{% endif %}">{% translate 'Existing, different' %}: <strong>{{ plan.conflict_count }}</strong></div></div>
+    <div class="col-sm-auto"><div class="border rounded bg-white px-3 py-2">{% translate 'Existing, equal (unchanged)' %}: <strong>{{ plan.unchanged_count }}</strong></div></div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm bg-white border align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>{% translate 'Code' %}</th>
+          <th>{% translate 'Color' %}</th>
+          <th>{% translate 'Category' %}</th>
+          <th class="text-end">{% translate 'New' %}</th>
+          <th class="text-end">{% translate 'Existing, different' %}</th>
+          <th class="text-end">{% translate 'Unchanged' %}</th>
+          <th>{% translate 'Notes' %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for target in plan.targets %}
+          <tr{% if target.conflicts %} class="table-warning"{% endif %}>
+            <td>{{ target.code }}</td>
+            <td>{{ target.color }}</td>
+            <td>{{ target.category.code }}</td>
+            <td class="text-end">{{ target.new|length }}</td>
+            <td class="text-end">{{ target.conflicts|length }}</td>
+            <td class="text-end">{{ target.unchanged }}</td>
+            <td class="small">
+              {% include 'catalog/partials/nominal_copy_notes.html' %}
+              {% if target.conflicts %}
+                <details>
+                  <summary>{% translate 'Existing values that differ' %}</summary>
+                  <table class="table table-sm table-borderless mb-0 w-auto">
+                    <thead>
+                      <tr>
+                        <th>{% translate 'Element' %}</th>
+                        <th>{% translate 'Size' %}</th>
+                        <th>{% translate 'Existing' %}</th>
+                        <th>{% translate 'From the source' %}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for conflict in target.conflicts %}
+                        <tr>
+                          <td>{{ conflict.element.code }}</td>
+                          <td>{{ conflict.size }}</td>
+                          <td class="text-nowrap">{{ conflict.old.0 }} <span class="text-body-secondary">−{{ conflict.old.1 }} / +{{ conflict.old.2 }}</span></td>
+                          <td class="text-nowrap fw-semibold">{{ conflict.new.0 }} <span class="text-body-secondary">−{{ conflict.new.1 }} / +{{ conflict.new.2 }}</span></td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </details>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <form id="nominal-copy-run" method="post" action="{% url 'catalog:nominal_copy_run' %}" class="card mb-3">
+    {% csrf_token %}
+    <input type="hidden" name="code" value="{{ view.code }}">
+    <input type="hidden" name="color" value="{{ view.color }}">
+    <input type="hidden" name="category" value="{{ view.category.pk }}">
+    <input type="hidden" name="next" value="{{ view.back_url }}">
+    <input type="hidden" name="s" value="1">
+    <input type="hidden" name="fingerprint" value="{{ plan.fingerprint }}">
+    {% for element in view.chosen %}<input type="hidden" name="elements" value="{{ element.pk }}">{% endfor %}
+    {% for target in plan.targets %}<input type="hidden" name="selected" value="{{ target.key }}">{% endfor %}
+    <div class="card-body">
+      {% if plan.conflict_count %}
+        <div class="alert alert-warning">
+          {% blocktranslate count counter=plan.conflict_count %}{{ counter }} existing nominal value differs from the source.{% plural %}{{ counter }} existing nominal values differ from the source.{% endblocktranslate %}
+          {% translate 'Choose what to do with them.' %}
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="mode" value="overwrite" id="mode-overwrite" checked>
+          <label class="form-check-label" for="mode-overwrite">{% translate 'Overwrite existing values with the values of the source' %}</label>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="radio" name="mode" value="fill" id="mode-fill">
+          <label class="form-check-label" for="mode-fill">{% translate 'Keep existing values, copy only where there is no value' %}</label>
+        </div>
+        <div class="form-check mb-3" id="confirm-block">
+          <input class="form-check-input" type="checkbox" name="confirmed" value="1" id="confirmed">
+          <label class="form-check-label fw-semibold" for="confirmed">
+            {% blocktranslate count counter=plan.conflict_count %}I confirm that {{ counter }} existing nominal value will be overwritten.{% plural %}I confirm that {{ counter }} existing nominal values will be overwritten.{% endblocktranslate %}
+          </label>
+        </div>
+      {% else %}
+        <input type="hidden" name="mode" value="overwrite">
+      {% endif %}
+      {% if plan.new_count or plan.conflict_count %}
+        <button type="submit" id="copy-run" class="btn btn-primary">{% translate 'Copy' %}</button>
+      {% else %}
+        <div class="alert alert-info mb-2">{% translate 'There is nothing to copy: the selected article-colours already have these values, or they have no common sizes and elements.' %}</div>
+      {% endif %}
+      <a href="{{ selection_url }}" class="btn btn-outline-secondary">{% translate 'Back to the selection' %}</a>
+    </div>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/nominal_copy_preview.js' %}"></script>
+{% endblock %}

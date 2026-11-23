@@ -15,6 +15,8 @@
             <li><a class="nav-link px-0 py-1" href="#categories">Categories</a></li>
             <li><a class="nav-link px-0 py-1" href="#elements">Elements</a></li>
             <li><a class="nav-link px-0 py-1" href="#articles">Articles</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal">Nominal values</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal-copy">Copying nominal values</a></li>
             <li><a class="nav-link px-0 py-1" href="#csv">CSV files and Excel</a></li>
           {% endif %}
           <li class="mt-2"><a class="nav-link px-0 py-1" href="#faq">Common problems</a></li>
@@ -35,7 +37,7 @@
         <li>There are two roles:
           <ul>
             <li><strong>User</strong> enters and views measurements.</li>
-            <li><strong>Administrator</strong> also maintains categories, elements and articles, and corrects and deletes measurements (menu <strong>Administration</strong>).</li>
+            <li><strong>Administrator</strong> also maintains categories, elements, articles and nominal values, and corrects and deletes measurements (menu <strong>Administration</strong>).</li>
           </ul>
         </li>
         <li>After <strong>5 failed login attempts</strong> within 15 minutes the username is locked for 15 minutes, even with the right password. Wait and try again.</li>
@@ -54,7 +56,7 @@
         <li>Enter the values. <kbd>Tab</kbd> or <kbd>Enter</kbd> moves to the next element.
           <ul>
             <li>A field can stay empty, but at least one value is required.</li>
-            <li>A value is a number of 0 or more with at most one decimal. The decimal sign can be a comma or a dot, e.g. <code>12,5</code> or <code>12.5</code>.</li>
+            <li>A value is a number of 0 or more with <strong>one decimal</strong>. The decimal sign can be a comma or a dot, e.g. <code>12,5</code> or <code>12.5</code>. The field does not accept a second decimal, and when you leave it the value gets one decimal (<code>35</code> becomes <code>35.0</code>).</li>
           </ul>
         </li>
         <li>After the last element the window <strong>Save measurement?</strong> shows what was entered:
@@ -65,11 +67,25 @@
         </li>
         <li>After saving, a green message shows the time of saving and the fields are empty for the <strong>next measurement of the same article</strong>. Below them you see <strong>Today's measurements of this article</strong>.</li>
       </ol>
+      <h3 class="h6 mt-3">Nominal value and tolerance</h3>
+      <ul>
+        <li>If the administrator has entered nominal values for the article, two rows are shown above each field: the <strong>nominal value</strong> (the expected dimension) and the <strong>tolerance</strong>, e.g. <code>−1.0 / +2.0</code> (how much the value may be smaller or larger).</li>
+        <li>When you leave a field it turns <span class="badge text-bg-success">green</span> if the value is within the tolerance (the limits included) and <span class="badge text-bg-danger">red</span> if it is outside. An empty field and an element without a nominal value get no colour.</li>
+        <li>A value outside the tolerance <strong>can be saved</strong>; the colour is a warning only. The same colours are shown in the window <strong>Save measurement?</strong> and in today's measurements.</li>
+        <li>Each saved value keeps the nominal value and tolerance valid at the time of saving; later changes of the nominal values do not change earlier measurements.</li>
+      </ul>
+      <h3 class="h6 mt-3">Note</h3>
+      <ul>
+        <li>The <strong>Note</strong> field under the elements is optional (up to 200 characters), e.g. for a remark about the piece.</li>
+        <li><kbd>Tab</kbd> never moves into it, so the scanner and the measuring device are not disturbed. Press <kbd>F4</kbd> or click into it; <kbd>Enter</kbd>, <kbd>Tab</kbd> or <kbd>Esc</kbd> returns to the element where you were.</li>
+        <li>The note is saved with the measurement and the field is empty for the next one.</li>
+      </ul>
       <h3 class="h6 mt-3">Keys and buttons</h3>
       <table class="table table-sm w-auto">
         <tbody>
           <tr><td><kbd>F2</kbd> / <strong>New article</strong></td><td>clears the barcode; scan the next article</td></tr>
           <tr><td><kbd>F3</kbd> / <strong>Change employee</strong></td><td>clears the employee number; enter the new one</td></tr>
+          <tr><td><kbd>F4</kbd></td><td>moves to the <strong>Note</strong> field</td></tr>
           <tr><td><strong>Show element names</strong></td><td>shows element names instead of codes next to the fields; remembered in the browser</td></tr>
         </tbody>
       </table>
@@ -88,12 +104,16 @@
       <p>Menu <strong>Measurements</strong>. It opens with today's measurements of all categories, 50 per page, newest first.</p>
       <ul>
         <li><strong>Filters:</strong> period (<strong>From</strong> – <strong>To</strong>), <strong>Category</strong> (or <strong>All categories</strong>), article code or barcode (part of it is enough), color, size and employee number. Click <strong>Filter</strong>; <strong>Reset</strong> restores the defaults.</li>
+        <li><strong>Out of tolerance</strong> (checkbox) shows only measurements with at least one value outside its tolerance.</li>
         <li>Pick a date in the calendar or type it as <code>dd/mm/yyyy</code>. If <strong>From</strong> is after <strong>To</strong>, the dates are swapped automatically.</li>
         <li><strong>Element columns:</strong> for one category all its elements are shown, in the category's order. For all categories only elements with a value in the shown measurements are shown.</li>
+        <li>Values measured against a nominal value are <span class="badge text-bg-success">green</span> (within tolerance) or <span class="badge text-bg-danger">red</span> (outside); values without a nominal value have no colour.</li>
+        <li>The column <strong>Out of tol.</strong> (after the category) shows the number of elements outside the tolerance: a red number, a green <span class="badge text-bg-success">0</span> when all are within, and nothing when the measurement has no nominal values.</li>
+        <li>The column <strong>Note</strong> shows the note entered with the measurement.</li>
         <li><strong>Show element names</strong> switches the column headers between codes and names. The export follows it.</li>
         <li>Measurements show the code, color, size and category as they were <strong>when measured</strong>. Later changes of an article do not change earlier measurements.</li>
         <li>The label <span class="badge text-bg-warning">corrected</span> means an administrator corrected the measurement afterwards.</li>
-        <li><strong>Details</strong> opens a single measurement: who entered it and when, and who corrected it and when.</li>
+        <li>The button in the first column (<strong>Details</strong>, for an administrator <strong>Edit</strong>) opens a single measurement: the nominal value and tolerance of each value, the note, the MES reference, who entered it and when, and who corrected it and when.</li>
       </ul>
     </section>
 
@@ -102,8 +122,9 @@
       <ul>
         <li><strong>Export to Excel</strong> and <strong>Export to CSV</strong> export <strong>all</strong> records matching the filters, not only the page shown. While the file is prepared, the button shows <em>Preparing file…</em>.</li>
         <li>A measurement export can cover <strong>at most 366 days</strong>. For a longer period make several exports.</li>
-        <li><strong>Excel (.xlsx)</strong> is recommended for opening in Excel: numbers, dates and barcodes are written correctly.</li>
-        <li><strong>CSV</strong> is meant for other programs: columns are separated by <code>;</code>, the decimal sign is a comma. Opened in Excel, barcodes show as <code>8,05952E+12</code>. That is how Excel behaves; use the Excel export.</li>
+        <li>The measurement export has the column <strong>Out of tolerance</strong> (after the category, as in the list) and the columns <strong>Note</strong> and <strong>MES reference</strong> after the elements.</li>
+        <li><strong>Excel (.xlsx)</strong> is recommended for opening in Excel: numbers, dates and barcodes are written correctly. Values are coloured: green = within tolerance, red = outside, no colour = measured without a nominal value.</li>
+        <li><strong>CSV</strong> is meant for other programs: columns are separated by <code>;</code>, the decimal sign is a comma, and there are no colours. Opened in Excel, barcodes show as <code>8,05952E+12</code>. That is how Excel behaves; use the Excel export.</li>
       </ul>
     </section>
 
@@ -111,7 +132,9 @@
     <section id="correct" class="mb-5">
       <h2 class="h4">Correcting and deleting measurements <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
       <ul>
-        <li>In the measurement list click <strong>Edit</strong>. The employee number and the values can be corrected, not the article or the time of measuring. Click <strong>Save correction</strong>. Who corrected the measurement last and when is recorded; earlier values are not kept.</li>
+        <li>In the measurement list click <strong>Edit</strong> (first column). The employee number, the values and the note can be corrected, not the article or the time of measuring. Click <strong>Save correction</strong>. Who corrected the measurement last and when is recorded; earlier values are not kept.</li>
+        <li>Values have one decimal and are coloured against the tolerance, as when entering. A corrected value keeps the nominal value it was measured against; a value added to an empty element gets the article's current nominal value.</li>
+        <li><strong>Show element names</strong> switches between element codes and names here too.</li>
         <li><strong>Delete measurement</strong> removes it from the list and the export. It is not deleted for good: switch on <strong>Show deleted</strong>, open it and click <strong>Restore measurement</strong>.</li>
         <li>Users with the role User do not see deleted measurements.</li>
       </ul>
@@ -130,7 +153,7 @@
           </ul>
         </li>
         <li>Categories, elements and articles that are in use are not deleted but <strong>deactivated</strong> (<strong>Deactivate</strong> / <strong>Activate</strong>). Inactive records are not offered when measuring, and the measurement history stays complete.</li>
-        <li><strong>Delete</strong> removes a record for good. It is shown only for records that were never used in measurements (deleted measurements do not count; they are removed with the record). A category can be deleted only when it has no articles; its list of elements is deleted with it. A deleted element is also removed from its categories. Deleting cannot be undone.</li>
+        <li><strong>Delete</strong> removes a record for good. It is shown only for records that were never used in measurements (deleted measurements do not count; they are removed with the record). A category can be deleted only when it has no articles; its list of elements is deleted with it. A deleted element is also removed from its categories. Deleting an article or an element also deletes its nominal values. Deleting cannot be undone.</li>
         <li>Once a category has measurements, its <strong>code cannot be changed</strong> (finding measurements depends on it). The name can be changed.</li>
       </ul>
     </section>
@@ -153,7 +176,7 @@
 
     <section id="articles" class="mb-5">
       <h2 class="h4">Articles <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
-      <p>Menu <strong>Administration → Articles</strong>. Search by code or barcode, filter by category and status.</p>
+      <p>Menu <strong>Administration → Articles</strong>. Search by code or barcode, filter by color, size (the whole color or size, e.g. size <code>S</code> does not find <code>XS</code>), category and status. The export follows the filters.</p>
       <ul>
         <li>An article has a code (up to 15 characters), color (up to 10), size (up to 10), category and barcode. Code, color and size are saved in upper case.</li>
         <li>The barcode must be a valid <strong>EAN-13</strong> (13 digits with a correct check digit).</li>
@@ -169,13 +192,67 @@
       </ul>
     </section>
 
+    <section id="nominal" class="mb-5">
+      <h2 class="h4">Nominal values <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
+      <p>The nominal value is the expected dimension of an element on an article, with the allowed tolerance below (<strong>Tol. −</strong>) and above (<strong>Tol. +</strong>). Menu <strong>Administration → Nominal values</strong>.</p>
+      <ul>
+        <li>The list shows <strong>article-colours</strong>: all sizes of one article code and color together, with the category and the sizes. The label shows whether the sizes have nominal values: <span class="badge text-bg-secondary">None</span>, <span class="badge text-bg-warning">2 of 3 sizes</span> or <span class="badge text-bg-success">All sizes</span>.</li>
+        <li>Search by article code (part of it is enough) and filter by category.</li>
+        <li>Nominal values and tolerances have at most one decimal.</li>
+        <li>A changed nominal value applies to new measurements only; saved measurements keep the nominal value they were measured against.</li>
+      </ul>
+      <h3 class="h6 mt-3">Entering by hand</h3>
+      <ul>
+        <li><strong>Edit</strong> next to an article-colour opens a table: a row for each element of the category, then the columns <strong>Tol. −</strong>, <strong>Tol. +</strong> and one column per size.</li>
+        <li>The tolerance is entered once per element and applies to all its sizes. An empty tolerance is 0.</li>
+        <li>An empty nominal value means the size has none; emptying a field deletes the saved value. Click <strong>Save</strong>.</li>
+        <li>The label <span class="badge text-bg-warning">Different tolerances</span> means the sizes of the element have different tolerances (e.g. after imports of different files). Saving sets the tolerance shown for all sizes.</li>
+        <li>Inactive elements and sizes are shown in grey; their values can be maintained.</li>
+      </ul>
+      <h3 class="h6 mt-3">Import from a file</h3>
+      <ol>
+        <li>Select the article-colours: click anywhere on a row (not on <strong>Edit</strong>); <kbd>Shift</kbd> + click selects all rows from the previous click to this one. The checkbox in the header selects the whole page. Only rows on the page shown are imported (at most 50 at once).</li>
+        <li>Choose the file and click <strong>Import</strong>, then confirm. The file is applied to <strong>all selected article-colours</strong>.</li>
+        <li>The report shows the number of new, updated, unchanged and rejected values, the rejected rows with the reason, and for each article-colour the sizes that do not match and, in red, the elements of its category that are not in the file.</li>
+      </ol>
+      <p class="mb-1"><strong>File format</strong> (Excel <code>.xlsx</code>, only the first sheet, or CSV separated by <code>;</code>):</p>
+      <ul>
+        <li>Row 1 is the header. Column <strong>D</strong> = element code, <strong>G</strong> = tolerance minus, <strong>H</strong> = tolerance plus, from column <strong>K</strong> on one column per size with the size written in the header. Other columns are ignored.</li>
+        <li>The sizes are listed <strong>twice</strong>: the first set holds the values without tension, the second set the values in tension. An element has values in one set only.</li>
+        <li>An empty tolerance is 0. An empty nominal value skips that size (a saved value stays).</li>
+        <li>Elements that are not in the file keep their nominal values. Existing values of the elements in the file are overwritten.</li>
+        <li>Rows of elements that are not in the category of any selected article-colour (also unknown or empty element codes) are <strong>ignored without an error</strong>. If the selected article-colours have different categories, an element is imported only where the category has it.</li>
+        <li>Elements of the category that get no value from the file (no row, or values only for sizes the article does not have) are reported in red for each article-colour; the rest is imported anyway. Sizes of the file that the article does not have, and sizes of the article that are not in the file, are only reported.</li>
+        <li>A row is rejected when it has values in both sets, no values, a repeated element code, or a number that is negative or has more than one decimal. The valid rows are imported anyway.</li>
+      </ul>
+    </section>
+
+    <section id="nominal-copy" class="mb-5">
+      <h2 class="h4">Copying nominal values <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
+      <p>The nominal values of one article-colour (the source) can be copied to other article-colours: every value goes to the size with the same name and the same element.</p>
+      <ol>
+        <li><strong>Copy…</strong> next to an article-colour in the list of nominal values, or <strong>Copy to other article-colours…</strong> on its edit page (save your changes first).</li>
+        <li>Untick the elements that should not be copied (all are ticked at first).</li>
+        <li>Find the target article-colours by code and category (at first the category of the source is shown) and select them: click on the row, <kbd>Shift</kbd> + click selects a range. The selection stays when you search again or move to another page; all selected article-colours are shown above the table and can be removed there. <strong>Select all other colours of …</strong> selects every other colour of the same code. The column <strong>Common sizes</strong> shows how many sizes of the source the article-colour has; without common sizes it cannot be selected.</li>
+        <li><strong>Preview the copy</strong> shows for each article-colour how many values are new, how many already exist with a <strong>different</strong> value or tolerance (the list of them with the existing and the new value), and how many are equal. Nothing has been saved yet.</li>
+        <li>If some existing values differ, choose <strong>Overwrite existing values</strong> (then tick the confirmation) or <strong>Keep existing values</strong> (only empty places are filled). Click <strong>Copy</strong>. The report shows what was done.</li>
+      </ol>
+      <ul>
+        <li>The tolerance is copied exactly as it is saved for each size of the source.</li>
+        <li>Nothing is deleted: values of the target that the source does not have stay as they are.</li>
+        <li>Sizes the target does not have and elements that are not in the target's category are skipped and listed in the preview and in the report. Copying between different categories is allowed.</li>
+        <li>Inactive sizes of the target also get the values.</li>
+        <li>If the nominal values change between the preview and <strong>Copy</strong> (e.g. another administrator), nothing is copied and the preview is shown again.</li>
+      </ul>
+    </section>
+
     <section id="csv" class="mb-5">
       <h2 class="h4">CSV files and Excel <span class="badge text-bg-secondary align-middle fs-6">administrator</span></h2>
       <ul>
         <li>In Excel: <strong>File → Save As</strong> and choose the type <strong>CSV UTF-8</strong> or <strong>CSV</strong>. With Croatian, Italian or French Windows settings Excel separates the columns with <code>;</code>, as needed.</li>
         <li><strong>Format the barcode column as text</strong> before typing or pasting barcodes (right click → Format Cells → Text). Otherwise Excel turns the barcode into a number (<code>8,05952E+12</code>) and loses digits, and the import rejects the row.</li>
         <li>If the import reports <em>Expected 5 columns, found 1</em>, the file is not separated with <code>;</code>, usually because it was saved with commas.</li>
-        <li>If it reports that the file cannot be read as CSV, an Excel workbook (<code>.xlsx</code>) or another format was chosen. Save it as CSV.</li>
+        <li>If it reports that the file cannot be read as CSV, an Excel workbook (<code>.xlsx</code>) or another format was chosen. Save it as CSV. (The import of nominal values also reads <code>.xlsx</code> directly.)</li>
       </ul>
     </section>
     {% endif %}
@@ -186,9 +263,11 @@
         <dt>Nothing happens after scanning</dt>
         <dd>The cursor must be in the <strong>Barcode</strong> field. The scanner should send <kbd>Tab</kbd> or <kbd>Enter</kbd> after the barcode; otherwise press <kbd>Tab</kbd> after scanning. The same barcode is not loaded twice in a row: to load it again press <kbd>F2</kbd> and scan again.</dd>
         <dt>I cannot save, it says "Enter at least one value."</dt>
-        <dd>All element fields are empty. Enter at least one value.</dd>
+        <dd>All element fields are empty. Enter at least one value; a note alone is not a measurement.</dd>
+        <dt>A field does not turn green or red</dt>
+        <dd>The article has no nominal value for that element, or the field is empty. Nominal values are entered by an administrator.</dd>
         <dt>A measurement is missing from the list</dt>
-        <dd>Check the period (by default only today) and the other filters, or click <strong>Reset</strong>.</dd>
+        <dd>Check the period (by default only today) and the other filters, also <strong>Out of tolerance</strong>, or click <strong>Reset</strong>.</dd>
         <dt>I cannot log in</dt>
         <dd>Check that the right company is selected. After 5 wrong passwords the login is locked for 15 minutes. For a new password contact your administrator.</dd>
         {% if is_admin %}
@@ -196,6 +275,8 @@
         <dd>The element or category already has measurements. See <a href="#elements">Elements</a> and <a href="#categories">Categories</a>.</dd>
         <dt>I cannot delete an article, element or category</dt>
         <dd>The record is used in measurements (a category also when it still has articles), so that the measurement history stays complete. Use <strong>Deactivate</strong>. See <a href="#categories">Categories</a>.</dd>
+        <dt>The import of nominal values did not import an element</dt>
+        <dd>The element is not in the category of the article; such rows are ignored without a message. Add it to the category (<a href="#categories">Categories</a> → <strong>Elements</strong>) and import the file again.</dd>
         {% endif %}
       </dl>
     </section>

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% translate 'Measurement' %} · Misure{% endblock %}
 
@@ -10,7 +10,14 @@
       {% if measurement.deleted_at %}<span class="badge text-bg-danger align-middle">{% translate 'deleted' %}</span>{% endif %}
       {% include 'partials/help_link.html' with section=request.user.is_tenant_admin|yesno:'correct,list' %}
     </h1>
-    <a href="{{ next }}" class="btn btn-link">{% translate 'Back to measurements' %}</a>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {# The same remembered choice as on the entry page and in the list (static/js/element_names.js) #}
+      <div class="form-check form-switch mb-0">
+        <input type="checkbox" id="show-element-names" class="form-check-input" role="switch">
+        <label for="show-element-names" class="form-check-label">{% translate 'Show element names' %}</label>
+      </div>
+      <a href="{{ next }}" class="btn btn-link">{% translate 'Back to measurements' %}</a>
+    </div>
   </div>
 
   <div class="row g-4">
@@ -23,7 +30,7 @@
           <span>{% translate 'Category' %}: <strong>{{ measurement.category_code }}</strong></span>
           <span class="font-monospace text-body-secondary ms-auto">{{ measurement.article_barcode }}</span>
         </div>
-        <div class="card-body">
+        <div id="measurement-values" class="card-body show-element-codes">
           {% if can_edit %}
             <form method="post" novalidate>
               {% csrf_token %}
@@ -35,28 +42,60 @@
                 {% if employee_error %}<div class="invalid-feedback">{{ employee_error }}</div>{% endif %}
               </div>
               {% if form.error %}<div class="alert alert-danger py-2">{{ form.error }}</div>{% endif %}
-              <div class="row g-3 mb-3">
-                {% for element, text, element_error in form.rows %}
+              {# Fields are coloured against the tolerance by static/js/tolerance.js #}
+              <div class="row g-3 mb-3" data-tolerance-fields>
+                {% for element, text, element_error, tolerance in form.rows %}
                   <div class="col-sm-6 col-md-4">
-                    <label for="element_{{ element.pk }}" class="form-label mb-1">
-                      {{ element.name }} <span class="text-body-secondary">({{ element.unit }})</span>
+                    <label for="element_{{ element.pk }}" class="form-label mb-1" title="{{ element.code }} – {{ element.name }}">
+                      {% include 'measurements/partials/element_label.html' %}
+                      <span class="text-body-secondary">({{ element.unit }})</span>
                     </label>
+                    {% if form.tolerances %}
+                      <div class="small text-body-secondary mb-1">{% if tolerance %}{% translate 'Nominal value' %}: <strong>{{ tolerance.nominal }}</strong> <span dir="ltr">−{{ tolerance.minus }} / +{{ tolerance.plus }}</span>{% else %}&nbsp;{% endif %}</div>
+                    {% endif %}
                     <input type="text" id="element_{{ element.pk }}" name="element_{{ element.pk }}" value="{{ text }}"
-                           inputmode="decimal" class="form-control{% if element_error %} is-invalid{% endif %}">
+                           inputmode="decimal" data-one-decimal class="form-control{% if element_error %} is-invalid{% endif %}"{% if tolerance %} data-low="{{ tolerance.low|stringformat:'s' }}" data-high="{{ tolerance.high|stringformat:'s' }}"{% endif %}>
                     {% if element_error %}<div class="invalid-feedback">{{ element_error }}</div>{% endif %}
                   </div>
                 {% endfor %}
               </div>
+              <div class="mb-3">
+                <label for="note" class="form-label mb-1">{% translate 'Note' %}</label>
+                <input type="text" id="note" name="note" value="{{ form.note }}" maxlength="200"
+                       class="form-control{% if form.note_error %} is-invalid{% endif %}">
+                {% if form.note_error %}<div class="invalid-feedback">{{ form.note_error }}</div>{% endif %}
+              </div>
+              {% if measurement.mes_reference %}
+                <p>{% translate 'MES reference' %}: <strong>{{ measurement.mes_reference }}</strong></p>
+              {% endif %}
               <button type="submit" class="btn btn-primary">{% translate 'Save correction' %}</button>
             </form>
           {% else %}
             <p>{% translate 'Employee number' %}: <strong>{{ measurement.employee_number }}</strong></p>
+            {% if measurement.note %}<p>{% translate 'Note' %}: <strong>{{ measurement.note }}</strong></p>{% endif %}
+            {% if measurement.mes_reference %}
+              <p>{% translate 'MES reference' %}: <strong>{{ measurement.mes_reference }}</strong></p>
+            {% endif %}
             <table class="table table-sm mb-0">
+              {% if has_tolerances %}
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th class="text-end">{% translate 'Value' %}</th>
+                    <th class="text-end">{% translate 'Nominal value' %}</th>
+                    <th class="text-end">{% translate 'Tolerance' %}</th>
+                  </tr>
+                </thead>
+              {% endif %}
               <tbody>
                 {% for value in values %}
                   <tr>
-                    <th>{{ value.element_name }}</th>
-                    <td class="text-end">{{ value.value }} {{ value.element_unit }}</td>
+                    <th title="{{ value.element_code }} – {{ value.element_name }}"><span class="element-code">{{ value.element_code }}</span><span class="element-name">{{ value.element_name }}</span></th>
+                    <td class="text-end{% if value.tolerance_status %} tolerance-{{ value.tolerance_status }}{% endif %}">{{ value.value }} {{ value.element_unit }}</td>
+                    {% if has_tolerances %}
+                      <td class="text-end">{% if value.tolerance %}{{ value.nominal_value }}{% endif %}</td>
+                      <td class="text-end">{% if value.tolerance %}<span dir="ltr">−{{ value.tolerance_minus }} / +{{ value.tolerance_plus }}</span>{% endif %}</td>
+                    {% endif %}
                   </tr>
                 {% endfor %}
               </tbody>
@@ -97,4 +136,10 @@
       {% endif %}
     </div>
   </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/tolerance.js' %}"></script>
+  <script src="{% static 'js/decimal_input.js' %}"></script>
+  <script src="{% static 'js/element_names.js' %}" data-target="measurement-values"></script>
 {% endblock %}

@@ -2,6 +2,7 @@
 
 from datetime import date, datetime, time
 
+from django.db.models import Exists, F, OuterRef, Q
 from django.utils import timezone
 
 from catalog.models import Category, CategoryElement, Element
@@ -42,6 +43,8 @@ class MeasurementFilter:
         self.employee_text = employee
         # Deleted measurements are only shown to the admin, on request
         self.include_deleted = request.user.is_tenant_admin and params.get('deleted') == '1'
+        # Only measurements with at least one value outside the tolerance it was measured against
+        self.out_of_tolerance = params.get('out_of_tolerance') == '1'
 
         self.categories = list(Category.objects.filter(tenant=self.tenant).order_by('-is_active', 'code'))
         category_id = params.get('category', ALL_CATEGORIES)
@@ -75,6 +78,8 @@ class MeasurementFilter:
             measurements = measurements.filter(employee_number=self.employee) if self.employee else measurements.none()
         if not self.include_deleted:
             measurements = measurements.filter(deleted_at__isnull=True)
+        if self.out_of_tolerance:
+            measurements = measurements.filter(Exists(out_of_tolerance_values().filter(measurement=OuterRef('pk'))))
         return measurements.select_related('created_by', 'updated_by', 'deleted_by').order_by('-measured_at')
 
     def columns(self, measurements):
@@ -99,9 +104,24 @@ class MeasurementFilter:
         return columns
 
 
+def out_of_tolerance_values():
+    """Values outside the tolerance saved with them (MeasurementValue.tolerance_status 'out'), as a query."""
+    return MeasurementValue.objects.filter(nominal_value__isnull=False).filter(
+        Q(value__lt=F('nominal_value') - F('tolerance_minus')) | Q(value__gt=F('nominal_value') + F('tolerance_plus'))
+    )
+
+
 def attach_values(measurements, columns):
-    """Sets element_values on each measurement: its values in the order of the columns."""
+    """
+    Sets on each measurement: element_cells, its MeasurementValue records in the order of the columns
+    (None where empty); element_values, their values; out_of_tolerance, the number of values outside
+    their tolerance, or None when no value was measured against a nominal value.
+    """
     for measurement in measurements:
-        value_by_element = {v.element_id: v.value for v in measurement.values.all()}
-        measurement.element_values = [value_by_element.get(element.pk) for element in columns]
+        records = list(measurement.values.all())
+        record_by_element = {record.element_id: record for record in records}
+        measurement.element_cells = [record_by_element.get(element.pk) for element in columns]
+        measurement.element_values = [record.value if record else None for record in measurement.element_cells]
+        statuses = [record.tolerance_status for record in records if record.tolerance_status]
+        measurement.out_of_tolerance = statuses.count('out') if statuses else None
     return measurements

@@ -14,8 +14,8 @@ from django.views import View
 from accounts.mixins import TenantAdminRequiredMixin, TenantRequiredMixin
 from catalog.models import Category, CategoryElement
 
-from .entry import (EntryForm, elements_for, find_article, parse_employee_number, save_measurement,
-                    todays_measurements, update_measurement)
+from .entry import (EntryForm, correction_tolerances, elements_for, find_article, parse_employee_number, save_measurement,
+                    todays_measurements, tolerances_for, update_measurement)
 from .export import to_csv, to_xlsx
 from .listing import MeasurementFilter, attach_values
 from .models import Measurement
@@ -40,12 +40,15 @@ class MeasurementEntryView(TenantRequiredMixin, View):
         if error:
             return self.render_panel(request, error=error, error_field=error_field)
         elements = elements_for(article)
-        form = EntryForm.from_post(elements, request.POST)
+        # Read now: the nominal values saved with the measurement are those valid when it is saved
+        tolerances = tolerances_for(article, elements)
+        form = EntryForm.from_post(elements, request.POST, tolerances)
         if not form.is_valid:
             return self.render_panel(request, article=article, form=form)
         measurement = save_measurement(article, employee_number, form, request.user)
         # A new measurement starts right away for the same article and employee
-        return self.render_panel(request, article=article, form=EntryForm(elements), saved=measurement)
+        return self.render_panel(request, article=article, form=EntryForm(elements, tolerances=tolerances),
+                                 saved=measurement)
 
     @staticmethod
     def check_employee_and_article(request, data):
@@ -64,7 +67,10 @@ class MeasurementEntryView(TenantRequiredMixin, View):
     def render_panel(request, article=None, form=None, error='', error_field='', saved=None):
         context = {'article': article, 'form': form, 'error': error, 'error_field': error_field, 'saved': saved}
         if article is not None:
-            context['todays_measurements'] = todays_measurements(article, form.elements)
+            measurements = todays_measurements(article, form.elements)
+            context['todays_measurements'] = measurements
+            # The note column only when a measurement has one
+            context['todays_notes'] = any(measurement.note for measurement in measurements)
         return render(request, 'measurements/partials/article_panel.html', context)
 
 
@@ -77,7 +83,9 @@ class ArticlePanelView(MeasurementEntryView):
         employee_number, article, error, error_field = self.check_employee_and_article(request, request.GET)
         if error:
             return self.render_panel(request, error=error, error_field=error_field)
-        return self.render_panel(request, article=article, form=EntryForm(elements_for(article)))
+        elements = elements_for(article)
+        form = EntryForm(elements, tolerances=tolerances_for(article, elements))
+        return self.render_panel(request, article=article, form=form)
 
 
 def safe_next(request, default):
@@ -144,7 +152,9 @@ class MeasurementDetailView(TenantRequiredMixin, View):
         measurement = self.get_measurement(request, pk)
         elements = self.elements_for(measurement)
         raw = {value.element_id: str(value.value) for value in measurement.values.all()}
-        return self.render(request, measurement, EntryForm(elements, raw=raw), str(measurement.employee_number))
+        form = EntryForm(elements, raw=raw, tolerances=correction_tolerances(measurement, elements),
+                         note=measurement.note)
+        return self.render(request, measurement, form, str(measurement.employee_number))
 
     def post(self, request, pk):
         if not request.user.is_tenant_admin:
@@ -152,7 +162,8 @@ class MeasurementDetailView(TenantRequiredMixin, View):
         measurement = self.get_measurement(request, pk)
         if measurement.deleted_at:
             raise PermissionDenied
-        form = EntryForm.from_post(self.elements_for(measurement), request.POST)
+        elements = self.elements_for(measurement)
+        form = EntryForm.from_post(elements, request.POST, correction_tolerances(measurement, elements))
         employee_number, employee_error = parse_employee_number(request.POST.get('employee_number'))
         if employee_error or not form.is_valid:
             return self.render(request, measurement, form, request.POST.get('employee_number', ''), employee_error)
@@ -187,6 +198,8 @@ class MeasurementDetailView(TenantRequiredMixin, View):
         return render(request, 'measurements/measurement_detail.html', {
             'measurement': measurement,
             'values': values,
+            # Columns for the nominal value and tolerance only when a value was measured against one
+            'has_tolerances': any(value.tolerance for value in values),
             'form': form,
             'employee_number': employee_number,
             'employee_error': employee_error,

@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% translate 'Copy nominal values' %} · {{ view.code }} {{ view.color }} · Misure{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate 'Copy nominal values' %} {% include 'partials/help_link.html' with section='nominal-copy' %}</h1>
+    <a href="{{ view.back_url }}" class="btn btn-link">{% translate 'Back' %}</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body py-2">
+      <div class="d-flex flex-wrap gap-3">
+        <span class="text-body-secondary">{% translate 'Copy from' %}:</span>
+        <strong>{{ view.code }}</strong>
+        <span>{% translate 'Color' %}: <strong>{{ view.color }}</strong></span>
+        <span>{% translate 'Category' %}: <strong>{{ view.category.code }}</strong></span>
+        <span>{% translate 'Sizes with nominal values' %}: <strong>{{ source_sizes|join:', '|default:'—' }}</strong></span>
+      </div>
+    </div>
+  </div>
+
+  {% if not view.elements %}
+    <div class="alert alert-warning">{% translate 'The article-colour has no nominal values to copy.' %}</div>
+  {% else %}
+  <form id="nominal-copy-form" method="get" action="{% url 'catalog:nominal_copy' %}"
+        data-none="{% translate 'Select at least one article-colour to copy to.' %}"
+        data-no-elements="{% translate 'Select at least one element.' %}">
+    <input type="hidden" name="code" value="{{ view.code }}">
+    <input type="hidden" name="color" value="{{ view.color }}">
+    <input type="hidden" name="category" value="{{ view.category.pk }}">
+    <input type="hidden" name="next" value="{{ view.back_url }}">
+    <input type="hidden" name="s" value="1">
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">1. {% translate 'Elements to copy' %}</h2>
+        <div class="d-flex flex-wrap gap-3">
+          {% for element in view.elements %}
+            <div class="form-check">
+              <input class="form-check-input copy-element" type="checkbox" name="elements" value="{{ element.pk }}"
+                     id="element-{{ element.pk }}"{% if element.pk in chosen_ids %} checked{% endif %}>
+              <label class="form-check-label" for="element-{{ element.pk }}"><strong>{{ element.code }}</strong> {{ element.name }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">2. {% translate 'Article-colours to copy to' %}</h2>
+        <div class="row g-2 mb-2">
+          <div class="col-sm">
+            <input type="search" name="q" value="{{ search }}" class="form-control"
+                   placeholder="{% translate 'Search by code' %}" aria-label="{% translate 'Search' %}">
+          </div>
+          <div class="col-sm-auto">
+            <select name="filter_category" class="form-select" aria-label="{% translate 'Category' %}" onchange="this.form.submit()">
+              <option value="">{% translate 'All categories' %}</option>
+              {% for category in categories %}
+                <option value="{{ category.pk }}"{% if category_filter == category.pk|stringformat:'d' %} selected{% endif %}>{{ category }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-auto">
+            {# The first submit button: Enter in the search field searches #}
+            <button type="submit" class="btn btn-outline-secondary">{% translate 'Search' %}</button>
+          </div>
+          <div class="col-sm-auto">
+            <button type="submit" name="same_code" value="1" class="btn btn-outline-secondary">
+              {% blocktranslate with code=view.code %}Select all other colours of {{ code }}{% endblocktranslate %}
+            </button>
+          </div>
+        </div>
+
+        <div class="border rounded bg-body-tertiary p-2 mb-2">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-semibold">{% translate 'Selected' %}: <span id="copy-count">0</span></span>
+            <button type="button" id="copy-clear" class="btn btn-sm btn-link">{% translate 'Clear selection' %}</button>
+            <div class="ms-auto d-flex gap-2">
+              <button type="submit" id="copy-preview" formaction="{% url 'catalog:nominal_copy_preview' %}" class="btn btn-primary"
+                      title="{% translate 'Nothing is saved yet: the preview shows what will be copied and which existing values would change.' %}">
+                {% translate 'Preview the copy' %}
+              </button>
+              <a href="{{ view.back_url }}" class="btn btn-outline-secondary">{% translate 'Cancel' %}</a>
+            </div>
+          </div>
+          <div id="copy-chips" class="d-flex flex-wrap gap-1 mt-1" data-remove="{% translate 'Remove' %}"></div>
+        </div>
+        {% for key, colour in hidden_targets %}
+          <input type="hidden" name="selected" value="{{ key }}" class="hidden-target"
+                 data-label="{{ colour.1 }} {{ colour.2 }} ({{ colour.0.code }})">
+        {% endfor %}
+
+        <div class="table-responsive">
+          <table class="table table-hover bg-white border align-middle selectable-rows mb-2">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 2.5rem">
+                  <input type="checkbox" class="form-check-input" id="select-page"
+                         aria-label="{% translate 'Select all on this page' %}" title="{% translate 'Select all on this page' %}">
+                </th>
+                <th>{% translate 'Code' %}</th>
+                <th>{% translate 'Color' %}</th>
+                <th>{% translate 'Category' %}</th>
+                <th>{% translate 'Sizes' %}</th>
+                <th title="{% translate 'Sizes that have nominal values in the source article-colour' %}">{% translate 'Common sizes' %}</th>
+                <th>{% translate 'Nominal values' %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr{% if not row.common %} class="text-body-secondary"{% endif %}>
+                  <td>
+                    <input type="checkbox" class="form-check-input select-colour" name="selected" value="{{ row.key }}"
+                           data-label="{{ row.code }} {{ row.color }} ({{ row.category__code }})"
+                           aria-label="{{ row.code }} {{ row.color }}"{% if row.checked %} checked{% endif %}
+                           {% if not row.common %} disabled title="{% translate 'No common sizes' %}"{% endif %}>
+                  </td>
+                  <td>{{ row.code }}</td>
+                  <td>{{ row.color }}</td>
+                  <td>{{ row.category__code }}</td>
+                  <td>{{ row.sizes|join:', ' }}</td>
+                  <td>
+                    <span class="badge {% if row.common == 0 %}text-bg-secondary{% elif row.common == row.size_count %}text-bg-success{% else %}text-bg-warning{% endif %}">
+                      {{ row.common }} / {{ row.size_count }}
+                    </span>
+                  </td>
+                  <td>
+                    {% if row.nominal_count == 0 %}
+                      <span class="badge text-bg-secondary">{% translate 'None' %}</span>
+                    {% elif row.nominal_count == row.size_count %}
+                      <span class="badge text-bg-success">{% translate 'All sizes' %}</span>
+                    {% else %}
+                      <span class="badge text-bg-warning">
+                        {% blocktranslate with count=row.nominal_count total=row.size_count %}{{ count }} of {{ total }} sizes{% endblocktranslate %}
+                      </span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="7" class="text-center text-body-secondary py-4">{% translate 'No articles found.' %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+          {# Buttons, not links: the selection made on this page goes with them #}
+          <nav class="d-flex justify-content-between align-items-center" aria-label="{% translate 'Pages' %}">
+            <span class="text-body-secondary small">
+              {% blocktranslate with start=page_obj.start_index end=page_obj.end_index total=page_obj.paginator.count %}{{ start }}–{{ end }} of {{ total }}{% endblocktranslate %}
+            </span>
+            <div class="btn-group">
+              {% if page_obj.has_previous %}
+                <button type="submit" name="page" value="{{ page_obj.previous_page_number }}" class="btn btn-sm btn-outline-secondary">{% translate 'Previous' %}</button>
+              {% endif %}
+              <span class="btn btn-sm btn-outline-secondary disabled">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+              {% if page_obj.has_next %}
+                <button type="submit" name="page" value="{{ page_obj.next_page_number }}" class="btn btn-sm btn-outline-secondary">{% translate 'Next' %}</button>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/row_selection.js' %}"></script>
+  <script src="{% static 'js/nominal_copy.js' %}"></script>
+{% endblock %}

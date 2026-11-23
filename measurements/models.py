@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -5,6 +8,27 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import AuditModel, Tenant
 from catalog.models import Article, Element
+
+
+@dataclass(frozen=True)
+class Tolerance:
+    """Nominal value of an element and the allowed deviation below and above it."""
+
+    nominal: Decimal
+    minus: Decimal
+    plus: Decimal
+
+    @property
+    def low(self):
+        return self.nominal - self.minus
+
+    @property
+    def high(self):
+        return self.nominal + self.plus
+
+    def contains(self, value):
+        """Both limits are within tolerance."""
+        return self.low <= value <= self.high
 
 
 class Measurement(AuditModel):
@@ -29,6 +53,11 @@ class Measurement(AuditModel):
     article_barcode = models.CharField(_('barcode'), max_length=13)
     category_code = models.CharField(_('category code'), max_length=20)
     category_name = models.CharField(_('category name'), max_length=100)
+
+    # Typed by the employee when measuring; empty when there is none
+    note = models.CharField(_('note'), max_length=200, blank=True, default='')
+    # For measurements entered automatically from the MES; not filled yet (docs/TODO-mes-launch.md)
+    mes_reference = models.CharField(_('MES reference'), max_length=100, blank=True, default='')
 
     deleted_at = models.DateTimeField(_('deleted at'), null=True, blank=True)
     deleted_by = models.ForeignKey(
@@ -77,6 +106,13 @@ class MeasurementValue(models.Model):
     element_name = models.CharField(_('element name'), max_length=100)
     element_unit = models.CharField(_('unit of measure'), max_length=20)
     value = models.DecimalField(_('value'), max_digits=9, decimal_places=1)
+    # Nominal value and tolerance of the article's element as they were when measured (see
+    # catalog.ArticleElement); all three empty when the element had no nominal value
+    nominal_value = models.DecimalField(_('nominal value'), max_digits=9, decimal_places=1, null=True, blank=True)
+    tolerance_minus = models.DecimalField(
+        _('tolerance minus'), max_digits=9, decimal_places=1, null=True, blank=True
+    )
+    tolerance_plus = models.DecimalField(_('tolerance plus'), max_digits=9, decimal_places=1, null=True, blank=True)
 
     class Meta:
         db_table = 'measurement_value'
@@ -94,3 +130,25 @@ class MeasurementValue(models.Model):
         self.element_code = self.element.code
         self.element_name = self.element.name
         self.element_unit = self.element.unit
+
+    @property
+    def tolerance(self):
+        """The nominal value and tolerance the value was measured against, or None."""
+        if self.nominal_value is None:
+            return None
+        return Tolerance(self.nominal_value, self.tolerance_minus, self.tolerance_plus)
+
+    @property
+    def tolerance_status(self):
+        """'in' or 'out' of tolerance; '' when the value was measured without a nominal value."""
+        tolerance = self.tolerance
+        if tolerance is None:
+            return ''
+        return 'in' if tolerance.contains(self.value) else 'out'
+
+    def copy_tolerance(self, tolerance):
+        """Fill the nominal value and tolerance from a Tolerance; None when the element has none."""
+        if tolerance is not None:
+            self.nominal_value = tolerance.nominal
+            self.tolerance_minus = tolerance.minus
+            self.tolerance_plus = tolerance.plus

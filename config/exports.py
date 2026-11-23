@@ -2,16 +2,35 @@
 
 import csv
 import io
+from dataclasses import dataclass
 
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import get_language_bidi
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
-from openpyxl.styles import Font
+from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 DATETIME_FORMAT = '%d.%m.%Y %H:%M:%S'
+
+# Excel's own light green and red ("Good" and "Bad" cell styles)
+FILLS = {
+    'green': PatternFill('solid', start_color='C6EFCE', end_color='C6EFCE'),
+    'red': PatternFill('solid', start_color='FFC7CE', end_color='FFC7CE'),
+}
+
+
+@dataclass(frozen=True)
+class Coloured:
+    """A value with a background colour ('green' or 'red') in Excel; CSV has no colours and writes the value."""
+
+    value: object
+    colour: str
+
+
+def plain(value):
+    return value.value if isinstance(value, Coloured) else value
 
 
 def local(moment):
@@ -38,7 +57,7 @@ def xlsx_response(title, names, rows, filename):
     sheet.sheet_view.rightToLeft = get_language_bidi()
 
     for index, name in enumerate(names):
-        values = [row[index] for row in rows if row[index] is not None]
+        values = [plain(row[index]) for row in rows if plain(row[index]) is not None]
         if any(hasattr(value, 'hour') for value in values):
             width = 20
         else:
@@ -55,16 +74,23 @@ def xlsx_response(title, names, rows, filename):
             setattr(result, name, setting)
         return result
 
+    def typed_cell(value):
+        style = {}
+        if isinstance(value, Coloured):
+            style['fill'] = FILLS[value.colour]
+            value = value.value
+        if hasattr(value, 'hour'):
+            style['number_format'] = 'dd.mm.yyyy hh:mm:ss'
+        elif hasattr(value, 'as_tuple'):
+            style['number_format'] = '0.0'
+        if style or is_formula_like(value):
+            return cell(value, **style)
+        return value
+
     bold = Font(bold=True)
     sheet.append([cell(name, font=bold) for name in names])
     for row in rows:
-        sheet.append([
-            cell(value, number_format='dd.mm.yyyy hh:mm:ss') if hasattr(value, 'hour')
-            else cell(value, number_format='0.0') if hasattr(value, 'as_tuple')
-            else cell(value) if is_formula_like(value)
-            else value
-            for value in row
-        ])
+        sheet.append([typed_cell(value) for value in row])
 
     output = io.BytesIO()
     workbook.save(output)
@@ -80,6 +106,7 @@ def csv_response(names, rows, filename):
     """';' delimiter, decimal comma and UTF-8 with BOM, so it opens correctly in Croatian Excel."""
 
     def text(value):
+        value = plain(value)
         if value is None:
             return ''
         if hasattr(value, 'hour'):

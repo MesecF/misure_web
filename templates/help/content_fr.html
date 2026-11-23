@@ -15,6 +15,8 @@
             <li><a class="nav-link px-0 py-1" href="#categories">Catégories</a></li>
             <li><a class="nav-link px-0 py-1" href="#elements">Éléments</a></li>
             <li><a class="nav-link px-0 py-1" href="#articles">Articles</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal">Valeurs nominales</a></li>
+            <li><a class="nav-link px-0 py-1" href="#nominal-copy">Copie des valeurs nominales</a></li>
             <li><a class="nav-link px-0 py-1" href="#csv">Fichiers CSV et Excel</a></li>
           {% endif %}
           <li class="mt-2"><a class="nav-link px-0 py-1" href="#faq">Problèmes fréquents</a></li>
@@ -35,7 +37,7 @@
         <li>Il existe deux rôles :
           <ul>
             <li><strong>Utilisateur</strong> saisit et consulte les mesures.</li>
-            <li><strong>Administrateur</strong> gère aussi les catégories, les éléments et les articles, et corrige et supprime les mesures (menu <strong>Administration</strong>).</li>
+            <li><strong>Administrateur</strong> gère aussi les catégories, les éléments, les articles et les valeurs nominales, et corrige et supprime les mesures (menu <strong>Administration</strong>).</li>
           </ul>
         </li>
         <li>Après <strong>5 tentatives de connexion échouées</strong> en 15 minutes, le nom d'utilisateur est bloqué pendant 15 minutes, même avec le bon mot de passe. Attendez et réessayez.</li>
@@ -54,7 +56,7 @@
         <li>Saisissez les valeurs. <kbd>Tab</kbd> ou <kbd>Entrée</kbd> passe à l'élément suivant.
           <ul>
             <li>Un champ peut rester vide, mais au moins une valeur est obligatoire.</li>
-            <li>Une valeur est un nombre supérieur ou égal à 0 avec au plus une décimale. Le séparateur décimal peut être une virgule ou un point, par ex. <code>12,5</code> ou <code>12.5</code>.</li>
+            <li>Une valeur est un nombre supérieur ou égal à 0 avec <strong>une décimale</strong>. Le séparateur décimal peut être une virgule ou un point, par ex. <code>12,5</code> ou <code>12.5</code>. Le champ n'accepte pas de deuxième décimale et, quand vous le quittez, la valeur reçoit une décimale (<code>35</code> devient <code>35,0</code>).</li>
           </ul>
         </li>
         <li>Après le dernier élément, la fenêtre <strong>Enregistrer la mesure ?</strong> affiche ce qui a été saisi :
@@ -65,11 +67,25 @@
         </li>
         <li>Après l'enregistrement, un message vert affiche l'heure de l'enregistrement et les champs sont vides pour la <strong>mesure suivante du même article</strong>. En dessous, vous voyez les <strong>Mesures d'aujourd'hui de cet article</strong>.</li>
       </ol>
+      <h3 class="h6 mt-3">Valeur nominale et tolérance</h3>
+      <ul>
+        <li>Si l'administrateur a saisi des valeurs nominales pour l'article, deux lignes s'affichent au-dessus de chaque champ : la <strong>valeur nominale</strong> (la dimension attendue) et la <strong>tolérance</strong>, par ex. <code>−1,0 / +2,0</code> (de combien la valeur peut être plus petite ou plus grande).</li>
+        <li>Quand vous quittez un champ, il devient <span class="badge text-bg-success">vert</span> si la valeur est dans la tolérance (limites comprises) et <span class="badge text-bg-danger">rouge</span> si elle est en dehors. Un champ vide et un élément sans valeur nominale restent sans couleur.</li>
+        <li>Une valeur hors tolérance <strong>peut être enregistrée</strong> ; la couleur n'est qu'un avertissement. Les mêmes couleurs s'affichent dans la fenêtre <strong>Enregistrer la mesure ?</strong> et dans les mesures d'aujourd'hui.</li>
+        <li>Chaque valeur enregistrée conserve la valeur nominale et la tolérance valables au moment de l'enregistrement ; les modifications ultérieures des valeurs nominales ne changent pas les mesures précédentes.</li>
+      </ul>
+      <h3 class="h6 mt-3">Note</h3>
+      <ul>
+        <li>Le champ <strong>Note</strong> sous les éléments est facultatif (200 caractères maximum), par ex. pour une remarque sur la pièce.</li>
+        <li><kbd>Tab</kbd> n'y entre jamais, le lecteur et l'appareil de mesure ne sont donc pas gênés. Appuyez sur <kbd>F4</kbd> ou cliquez dans le champ ; <kbd>Entrée</kbd>, <kbd>Tab</kbd> ou <kbd>Échap</kbd> revient à l'élément où vous étiez.</li>
+        <li>La note est enregistrée avec la mesure et le champ est vide pour la suivante.</li>
+      </ul>
       <h3 class="h6 mt-3">Touches et boutons</h3>
       <table class="table table-sm w-auto">
         <tbody>
           <tr><td><kbd>F2</kbd> / <strong>Nouvel article</strong></td><td>efface le code-barres ; scannez l'article suivant</td></tr>
           <tr><td><kbd>F3</kbd> / <strong>Changer d'opérateur</strong></td><td>efface le matricule ; saisissez le nouveau</td></tr>
+          <tr><td><kbd>F4</kbd></td><td>passe au champ <strong>Note</strong></td></tr>
           <tr><td><strong>Afficher les noms des éléments</strong></td><td>affiche les noms des éléments au lieu des codes à côté des champs ; mémorisé dans le navigateur</td></tr>
         </tbody>
       </table>
@@ -88,12 +104,16 @@
       <p>Menu <strong>Mesures</strong>. Il s'ouvre avec les mesures d'aujourd'hui de toutes les catégories, 50 par page, les plus récentes en premier.</p>
       <ul>
         <li><strong>Filtres :</strong> période (<strong>Du</strong> – <strong>Au</strong>), <strong>Catégorie</strong> (ou <strong>Toutes les catégories</strong>), code article ou code-barres (une partie suffit), couleur, taille et matricule. Cliquez sur <strong>Filtrer</strong> ; <strong>Réinitialiser</strong> rétablit les valeurs par défaut.</li>
+        <li><strong>Hors tolérance</strong> (case à cocher) n'affiche que les mesures ayant au moins une valeur hors tolérance.</li>
         <li>Choisissez une date dans le calendrier ou saisissez-la au format <code>jj/mm/aaaa</code>. Si <strong>Du</strong> est postérieur à <strong>Au</strong>, les dates sont inversées automatiquement.</li>
         <li><strong>Colonnes des éléments :</strong> pour une catégorie, tous ses éléments sont affichés, dans l'ordre de la catégorie. Pour toutes les catégories, seuls les éléments ayant une valeur dans les mesures affichées apparaissent.</li>
+        <li>Les valeurs mesurées par rapport à une valeur nominale sont <span class="badge text-bg-success">vertes</span> (dans la tolérance) ou <span class="badge text-bg-danger">rouges</span> (hors tolérance) ; les valeurs sans valeur nominale ne sont pas colorées.</li>
+        <li>La colonne <strong>Hors tol.</strong> (après la catégorie) indique le nombre d'éléments hors tolérance : un nombre rouge, un <span class="badge text-bg-success">0</span> vert quand tous sont dans la tolérance, et rien quand la mesure n'a pas de valeurs nominales.</li>
+        <li>La colonne <strong>Note</strong> affiche la note saisie avec la mesure.</li>
         <li><strong>Afficher les noms des éléments</strong> bascule les en-têtes des colonnes entre codes et noms. L'export suit ce choix.</li>
         <li>Les mesures affichent le code, la couleur, la taille et la catégorie tels qu'ils étaient <strong>au moment de la mesure</strong>. Les modifications ultérieures d'un article ne changent pas les mesures précédentes.</li>
         <li>L'étiquette <span class="badge text-bg-warning">corrigée</span> signifie qu'un administrateur a corrigé la mesure par la suite.</li>
-        <li><strong>Détails</strong> ouvre une mesure : qui l'a saisie et quand, et qui l'a corrigée et quand.</li>
+        <li>Le bouton de la première colonne (<strong>Détails</strong>, pour un administrateur <strong>Modifier</strong>) ouvre une mesure : la valeur nominale et la tolérance de chaque valeur, la note, la référence MES, qui l'a saisie et quand, et qui l'a corrigée et quand.</li>
       </ul>
     </section>
 
@@ -102,8 +122,9 @@
       <ul>
         <li><strong>Exporter vers Excel</strong> et <strong>Exporter en CSV</strong> exportent <strong>tous</strong> les enregistrements correspondant aux filtres, pas seulement la page affichée. Pendant la préparation du fichier, le bouton affiche <em>Préparation du fichier…</em>.</li>
         <li>Un export de mesures peut couvrir <strong>366 jours au maximum</strong>. Pour une période plus longue, faites plusieurs exports.</li>
-        <li><strong>Excel (.xlsx)</strong> est recommandé pour l'ouverture dans Excel : les nombres, les dates et les codes-barres sont écrits correctement.</li>
-        <li><strong>CSV</strong> est destiné à d'autres programmes : les colonnes sont séparées par <code>;</code>, le séparateur décimal est la virgule. Ouverts dans Excel, les codes-barres s'affichent comme <code>8,05952E+12</code>. C'est le comportement d'Excel ; utilisez l'export Excel.</li>
+        <li>L'export des mesures contient la colonne <strong>Hors tolérance</strong> (après la catégorie, comme dans la liste) et les colonnes <strong>Note</strong> et <strong>Référence MES</strong> après les éléments.</li>
+        <li><strong>Excel (.xlsx)</strong> est recommandé pour l'ouverture dans Excel : les nombres, les dates et les codes-barres sont écrits correctement. Les valeurs sont colorées : vert = dans la tolérance, rouge = hors tolérance, sans couleur = mesurée sans valeur nominale.</li>
+        <li><strong>CSV</strong> est destiné à d'autres programmes : les colonnes sont séparées par <code>;</code>, le séparateur décimal est la virgule et il n'y a pas de couleurs. Ouverts dans Excel, les codes-barres s'affichent comme <code>8,05952E+12</code>. C'est le comportement d'Excel ; utilisez l'export Excel.</li>
       </ul>
     </section>
 
@@ -111,7 +132,9 @@
     <section id="correct" class="mb-5">
       <h2 class="h4">Correction et suppression des mesures <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
       <ul>
-        <li>Dans la liste des mesures, cliquez sur <strong>Modifier</strong>. Le matricule et les valeurs peuvent être corrigés, pas l'article ni l'heure de la mesure. Cliquez sur <strong>Enregistrer la correction</strong>. Qui a corrigé la mesure en dernier et quand est enregistré ; les valeurs précédentes ne sont pas conservées.</li>
+        <li>Dans la liste des mesures, cliquez sur <strong>Modifier</strong> (première colonne). Le matricule, les valeurs et la note peuvent être corrigés, pas l'article ni l'heure de la mesure. Cliquez sur <strong>Enregistrer la correction</strong>. Qui a corrigé la mesure en dernier et quand est enregistré ; les valeurs précédentes ne sont pas conservées.</li>
+        <li>Les valeurs ont une décimale et sont colorées par rapport à la tolérance, comme lors de la saisie. Une valeur corrigée conserve la valeur nominale par rapport à laquelle elle a été mesurée ; une valeur ajoutée à un élément vide reçoit la valeur nominale actuelle de l'article.</li>
+        <li><strong>Afficher les noms des éléments</strong> bascule ici aussi entre codes et noms des éléments.</li>
         <li><strong>Supprimer la mesure</strong> la retire de la liste et de l'export. Elle n'est pas supprimée définitivement : activez <strong>Afficher les supprimées</strong>, ouvrez-la et cliquez sur <strong>Restaurer la mesure</strong>.</li>
         <li>Les utilisateurs ayant le rôle Utilisateur ne voient pas les mesures supprimées.</li>
       </ul>
@@ -130,7 +153,7 @@
           </ul>
         </li>
         <li>Les catégories, éléments et articles utilisés ne sont pas supprimés mais <strong>désactivés</strong> (<strong>Désactiver</strong> / <strong>Activer</strong>). Les enregistrements inactifs ne sont pas proposés lors de la mesure, et l'historique des mesures reste complet.</li>
-        <li><strong>Supprimer</strong> efface un enregistrement définitivement. Le bouton n'apparaît que pour les enregistrements jamais utilisés dans des mesures (les mesures supprimées ne comptent pas ; elles sont effacées avec l'enregistrement). Une catégorie ne peut être supprimée que si elle n'a pas d'articles ; sa liste d'éléments est supprimée avec elle. Un élément supprimé est aussi retiré de ses catégories. La suppression est irréversible.</li>
+        <li><strong>Supprimer</strong> efface un enregistrement définitivement. Le bouton n'apparaît que pour les enregistrements jamais utilisés dans des mesures (les mesures supprimées ne comptent pas ; elles sont effacées avec l'enregistrement). Une catégorie ne peut être supprimée que si elle n'a pas d'articles ; sa liste d'éléments est supprimée avec elle. Un élément supprimé est aussi retiré de ses catégories. La suppression d'un article ou d'un élément supprime aussi ses valeurs nominales. La suppression est irréversible.</li>
         <li>Dès qu'une catégorie a des mesures, son <strong>code ne peut plus être modifié</strong> (la recherche des mesures en dépend). Le nom peut être modifié.</li>
       </ul>
     </section>
@@ -153,7 +176,7 @@
 
     <section id="articles" class="mb-5">
       <h2 class="h4">Articles <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
-      <p>Menu <strong>Administration → Articles</strong>. Recherche par code ou code-barres, filtre par catégorie et statut.</p>
+      <p>Menu <strong>Administration → Articles</strong>. Recherche par code ou code-barres, filtre par couleur, taille (la couleur ou la taille entière, par ex. la taille <code>S</code> ne trouve pas <code>XS</code>), catégorie et statut. L'export suit les filtres.</p>
       <ul>
         <li>Un article a un code (15 caractères maximum), une couleur (10 maximum), une taille (10 maximum), une catégorie et un code-barres. Le code, la couleur et la taille sont enregistrés en majuscules.</li>
         <li>Le code-barres doit être un <strong>EAN-13</strong> valide (13 chiffres avec une clé de contrôle correcte).</li>
@@ -169,13 +192,67 @@
       </ul>
     </section>
 
+    <section id="nominal" class="mb-5">
+      <h2 class="h4">Valeurs nominales <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <p>La valeur nominale est la dimension attendue d'un élément sur un article, avec la tolérance admise en dessous (<strong>Tol. −</strong>) et au-dessus (<strong>Tol. +</strong>). Menu <strong>Administration → Valeurs nominales</strong>.</p>
+      <ul>
+        <li>La liste affiche les <strong>articles-couleurs</strong> : toutes les tailles d'un code article et d'une couleur ensemble, avec la catégorie et les tailles. L'étiquette indique si les tailles ont des valeurs nominales : <span class="badge text-bg-secondary">Aucune</span>, <span class="badge text-bg-warning">2 sur 3 tailles</span> ou <span class="badge text-bg-success">Toutes les tailles</span>.</li>
+        <li>Recherche par code article (une partie suffit) et filtre par catégorie.</li>
+        <li>Les valeurs nominales et les tolérances ont au plus une décimale.</li>
+        <li>Une valeur nominale modifiée ne vaut que pour les nouvelles mesures ; les mesures enregistrées conservent la valeur nominale par rapport à laquelle elles ont été mesurées.</li>
+      </ul>
+      <h3 class="h6 mt-3">Saisie manuelle</h3>
+      <ul>
+        <li><strong>Modifier</strong> à côté d'un article-couleur ouvre un tableau : une ligne par élément de la catégorie, puis les colonnes <strong>Tol. −</strong>, <strong>Tol. +</strong> et une colonne par taille.</li>
+        <li>La tolérance se saisit une seule fois par élément et vaut pour toutes ses tailles. Une tolérance vide vaut 0.</li>
+        <li>Une valeur nominale vide signifie que la taille n'en a pas ; vider un champ supprime la valeur enregistrée. Cliquez sur <strong>Enregistrer</strong>.</li>
+        <li>L'étiquette <span class="badge text-bg-warning">Tolérances différentes</span> signifie que les tailles de l'élément ont des tolérances différentes (par ex. après l'importation de fichiers différents). En enregistrant, la tolérance affichée est appliquée à toutes les tailles.</li>
+        <li>Les éléments et tailles inactifs sont affichés en gris ; leurs valeurs peuvent être gérées.</li>
+      </ul>
+      <h3 class="h6 mt-3">Importation depuis un fichier</h3>
+      <ol>
+        <li>Sélectionnez les articles-couleurs : cliquez n'importe où sur une ligne (pas sur <strong>Modifier</strong>) ; <kbd>Maj</kbd> + clic sélectionne toutes les lignes depuis le clic précédent jusqu'à celle-ci. La case de l'en-tête sélectionne toute la page. Seules les lignes de la page affichée sont importées (50 au maximum à la fois).</li>
+        <li>Choisissez le fichier, cliquez sur <strong>Importer</strong> et confirmez. Le fichier est appliqué à <strong>tous les articles-couleurs sélectionnés</strong>.</li>
+        <li>Le rapport indique le nombre de valeurs nouvelles, mises à jour, inchangées et refusées, les lignes refusées avec le motif et, pour chaque article-couleur, les tailles qui ne correspondent pas et, en rouge, les éléments de sa catégorie absents du fichier.</li>
+      </ol>
+      <p class="mb-1"><strong>Format du fichier</strong> (Excel <code>.xlsx</code>, première feuille uniquement, ou CSV séparé par <code>;</code>) :</p>
+      <ul>
+        <li>La ligne 1 est l'en-tête. Colonne <strong>D</strong> = code de l'élément, <strong>G</strong> = tolérance moins, <strong>H</strong> = tolérance plus, à partir de la colonne <strong>K</strong> une colonne par taille, la taille étant écrite dans l'en-tête. Les autres colonnes sont ignorées.</li>
+        <li>Les tailles figurent <strong>deux fois</strong> : le premier groupe contient les valeurs sans tension, le second les valeurs en tension. Un élément n'a de valeurs que dans un seul groupe.</li>
+        <li>Une tolérance vide vaut 0. Une valeur nominale vide ignore cette taille (la valeur enregistrée reste).</li>
+        <li>Les éléments absents du fichier conservent leurs valeurs nominales. Les valeurs existantes des éléments du fichier sont remplacées.</li>
+        <li>Les lignes d'éléments qui ne sont dans la catégorie d'aucun article-couleur sélectionné (y compris les codes d'élément inexistants ou vides) sont <strong>ignorées sans erreur</strong>. Si les articles-couleurs sélectionnés ont des catégories différentes, un élément n'est importé que là où la catégorie le contient.</li>
+        <li>Les éléments de la catégorie qui ne reçoivent aucune valeur du fichier (pas de ligne, ou des valeurs seulement pour des tailles que l'article n'a pas) sont signalés en rouge pour chaque article-couleur ; le reste est tout de même importé. Les tailles du fichier que l'article n'a pas, et les tailles de l'article absentes du fichier, sont seulement signalées.</li>
+        <li>Une ligne est refusée si elle a des valeurs dans les deux groupes, aucune valeur, un code d'élément répété, ou un nombre négatif ou avec plus d'une décimale. Les lignes valides sont tout de même importées.</li>
+      </ul>
+    </section>
+
+    <section id="nominal-copy" class="mb-5">
+      <h2 class="h4">Copie des valeurs nominales <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
+      <p>Les valeurs nominales d'un article-couleur (la source) peuvent être copiées vers d'autres articles-couleurs : chaque valeur va à la taille du même nom et au même élément.</p>
+      <ol>
+        <li><strong>Copier…</strong> à côté d'un article-couleur dans la liste des valeurs nominales, ou <strong>Copier vers d'autres articles-couleurs…</strong> sur sa page de modification (enregistrez d'abord vos changements).</li>
+        <li>Décochez les éléments à ne pas copier (au départ, tous sont cochés).</li>
+        <li>Recherchez les articles-couleurs de destination par code et catégorie (au départ, la catégorie de la source est affichée) et sélectionnez-les : clic sur la ligne, <kbd>Shift</kbd> + clic sélectionne une plage. La sélection est conservée quand vous cherchez de nouveau ou changez de page ; tous les articles-couleurs sélectionnés sont affichés au-dessus du tableau et peuvent y être retirés. <strong>Sélectionner toutes les autres couleurs de …</strong> sélectionne toutes les autres couleurs du même code. La colonne <strong>Tailles communes</strong> indique combien de tailles de la source l'article-couleur possède ; sans taille commune, il ne peut pas être sélectionné.</li>
+        <li><strong>Aperçu de la copie</strong> indique pour chaque article-couleur combien de valeurs sont nouvelles, combien existent déjà avec une valeur ou une tolérance <strong>différente</strong> (avec la liste de la valeur existante et de la nouvelle) et combien sont identiques. Rien n'a encore été enregistré.</li>
+        <li>Si certaines valeurs existantes diffèrent, choisissez <strong>Écraser les valeurs existantes</strong> (puis cochez la confirmation) ou <strong>Conserver les valeurs existantes</strong> (seules les places vides sont remplies). Cliquez sur <strong>Copier</strong>. Le rapport indique ce qui a été fait.</li>
+      </ol>
+      <ul>
+        <li>La tolérance est copiée exactement telle qu'elle est enregistrée pour chaque taille de la source.</li>
+        <li>Rien n'est supprimé : les valeurs de la destination que la source n'a pas restent telles quelles.</li>
+        <li>Les tailles que la destination n'a pas et les éléments absents de sa catégorie sont ignorés et listés dans l'aperçu et le rapport. La copie entre catégories différentes est autorisée.</li>
+        <li>Les tailles inactives de la destination reçoivent aussi les valeurs.</li>
+        <li>Si les valeurs nominales changent entre l'aperçu et <strong>Copier</strong> (p. ex. un autre administrateur), rien n'est copié et l'aperçu est affiché de nouveau.</li>
+      </ul>
+    </section>
+
     <section id="csv" class="mb-5">
       <h2 class="h4">Fichiers CSV et Excel <span class="badge text-bg-secondary align-middle fs-6">administrateur</span></h2>
       <ul>
         <li>Dans Excel : <strong>Fichier → Enregistrer sous</strong> et choisissez le type <strong>CSV UTF-8</strong> ou <strong>CSV</strong>. Avec des paramètres Windows français, croates ou italiens, Excel sépare les colonnes par <code>;</code>, comme il faut.</li>
         <li><strong>Formatez la colonne du code-barres en texte</strong> avant de saisir ou de coller des codes-barres (clic droit → Format de cellule → Texte). Sinon Excel transforme le code-barres en nombre (<code>8,05952E+12</code>) et perd des chiffres, et l'importation refuse la ligne.</li>
         <li>Si l'importation indique <em>Colonnes attendues : 5, trouvées : 1</em>, le fichier n'est pas séparé par <code>;</code>, généralement parce qu'il a été enregistré avec des virgules.</li>
-        <li>Si elle indique que le fichier ne peut pas être lu en CSV, un classeur Excel (<code>.xlsx</code>) ou un autre format a été choisi. Enregistrez-le en CSV.</li>
+        <li>Si elle indique que le fichier ne peut pas être lu en CSV, un classeur Excel (<code>.xlsx</code>) ou un autre format a été choisi. Enregistrez-le en CSV. (L'importation des valeurs nominales lit aussi directement les fichiers <code>.xlsx</code>.)</li>
       </ul>
     </section>
     {% endif %}
@@ -186,9 +263,11 @@
         <dt>Rien ne se passe après le scan</dt>
         <dd>Le curseur doit être dans le champ <strong>Code-barres</strong>. Le lecteur doit envoyer <kbd>Tab</kbd> ou <kbd>Entrée</kbd> après le code-barres ; sinon appuyez sur <kbd>Tab</kbd> après le scan. Le même code-barres n'est pas chargé deux fois de suite : pour le recharger, appuyez sur <kbd>F2</kbd> et scannez à nouveau.</dd>
         <dt>Je ne peux pas enregistrer, le message indique « Saisissez au moins une valeur. »</dt>
-        <dd>Tous les champs des éléments sont vides. Saisissez au moins une valeur.</dd>
+        <dd>Tous les champs des éléments sont vides. Saisissez au moins une valeur ; une note seule n'est pas une mesure.</dd>
+        <dt>Un champ ne devient ni vert ni rouge</dt>
+        <dd>L'article n'a pas de valeur nominale pour cet élément, ou le champ est vide. Les valeurs nominales sont saisies par un administrateur.</dd>
         <dt>Une mesure manque dans la liste</dt>
-        <dd>Vérifiez la période (par défaut seulement aujourd'hui) et les autres filtres, ou cliquez sur <strong>Réinitialiser</strong>.</dd>
+        <dd>Vérifiez la période (par défaut seulement aujourd'hui) et les autres filtres, y compris <strong>Hors tolérance</strong>, ou cliquez sur <strong>Réinitialiser</strong>.</dd>
         <dt>Je n'arrive pas à me connecter</dt>
         <dd>Vérifiez que la bonne société est sélectionnée. Après 5 mots de passe erronés, la connexion est bloquée pendant 15 minutes. Pour un nouveau mot de passe, contactez votre administrateur.</dd>
         {% if is_admin %}
@@ -196,6 +275,8 @@
         <dd>L'élément ou la catégorie a déjà des mesures. Voir <a href="#elements">Éléments</a> et <a href="#categories">Catégories</a>.</dd>
         <dt>Je ne peux pas supprimer un article, un élément ou une catégorie</dt>
         <dd>L'enregistrement est utilisé dans des mesures (une catégorie aussi quand elle a encore des articles), il n'est donc pas supprimé pour que l'historique des mesures reste complet. Utilisez <strong>Désactiver</strong>. Voir <a href="#categories">Catégories</a>.</dd>
+        <dt>L'importation des valeurs nominales n'a pas importé un élément</dt>
+        <dd>L'élément n'est pas dans la catégorie de l'article ; ces lignes sont ignorées sans message. Ajoutez-le à la catégorie (<a href="#categories">Catégories</a> → <strong>Éléments</strong>) et importez à nouveau le fichier.</dd>
         {% endif %}
       </dl>
     </section>

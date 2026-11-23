@@ -6,10 +6,10 @@ from openpyxl import load_workbook
 from django.urls import reverse
 
 from accounts.models import Tenant, User
-from catalog.models import Article, Category, CategoryElement, Element
+from catalog.models import Article, ArticleElement, Category, CategoryElement, Element
 
-from .entry import parse_employee_number, parse_value
-from .models import Measurement
+from .entry import Tolerance, parse_employee_number, parse_value
+from .models import Measurement, MeasurementValue
 
 
 class ParseValueTests(SimpleTestCase):
@@ -61,6 +61,11 @@ class MeasurementTestCase(TestCase):
         data = {'employee_number': employee_number, 'barcode': barcode}
         data.update({f'element_{element.pk}': value for element, value in values.items()})
         return self.client.post(reverse('measurements:entry'), data)
+
+    def set_nominal(self, element, nominal, minus, plus):
+        return ArticleElement.objects.create(
+            tenant=self.tenant, article=self.article, element=element, created_by=self.admin,
+            nominal_value=Decimal(nominal), tolerance_minus=Decimal(minus), tolerance_plus=Decimal(plus))
 
 
 class MeasurementEntryTests(MeasurementTestCase):
@@ -116,6 +121,58 @@ class MeasurementEntryTests(MeasurementTestCase):
         value = measurement.values.get()
         self.assertEqual((value.element, value.value, value.element_name, value.element_unit),
                          (self.length, Decimal('12.5'), 'Length', 'cm'))
+
+    def test_tolerance_limits_are_included(self):
+        tolerance = Tolerance(Decimal('52.0'), Decimal('1.0'), Decimal('2.5'))
+        self.assertEqual((tolerance.low, tolerance.high), (Decimal('51.0'), Decimal('54.5')))
+        for value, inside in [('50.9', False), ('51.0', True), ('52.0', True), ('54.5', True), ('54.6', False)]:
+            self.assertEqual(tolerance.contains(Decimal(value)), inside, value)
+
+    def test_panel_shows_nominal_value_and_tolerance(self):
+        self.set_nominal(self.length, '52.0', '1.0', '2.5')
+        response = self.panel('4006381333931')
+        self.assertContains(response, '<div class="element-nominal fw-semibold" title="Nominal value">52.0</div>',
+                            html=True)
+        self.assertContains(response, '−1.0 / +2.5')
+        self.assertContains(response, 'data-low="51.0" data-high="54.5"')
+        # Width has no nominal value: its rows are empty and the field has no range
+        self.assertContains(response, 'data-low=', count=1)
+        self.assertContains(response, 'class="element-nominal', count=2)
+
+    def test_panel_without_nominal_values_has_no_extra_rows(self):
+        response = self.panel('4006381333931')
+        self.assertNotContains(response, 'element-nominal')
+        self.assertNotContains(response, 'data-low')
+
+    def test_range_is_written_with_a_decimal_point_in_every_language(self):
+        self.set_nominal(self.length, '52.0', '1.5', '2.5')
+        self.client.cookies['django_language'] = 'hr'
+        response = self.panel('4006381333931')
+        self.assertContains(response, 'data-low="50.5" data-high="54.5"')
+        self.assertContains(response, '−1,5 / +2,5')
+
+    def test_save_copies_nominal_value_and_tolerance(self):
+        self.set_nominal(self.length, '52.0', '1.0', '2.5')
+        # Out of tolerance: saved all the same
+        response = self.save({self.length: '60', self.width: '30'})
+        self.assertContains(response, 'Measurement saved at')
+        values = {value.element: value for value in Measurement.objects.get().values.all()}
+        length = values[self.length]
+        self.assertEqual((length.value, length.nominal_value, length.tolerance_minus, length.tolerance_plus),
+                         (Decimal('60.0'), Decimal('52.0'), Decimal('1.0'), Decimal('2.5')))
+        width = values[self.width]
+        self.assertEqual((width.nominal_value, width.tolerance_minus, width.tolerance_plus), (None, None, None))
+        # The next measurement of the article shows the nominal value again
+        self.assertContains(response, 'data-low="51.0"')
+
+    def test_changed_nominal_value_does_not_change_saved_measurements(self):
+        record = self.set_nominal(self.length, '52.0', '1.0', '1.0')
+        self.save({self.length: '52'})
+        record.nominal_value = Decimal('55.0')
+        record.save()
+        self.save({self.length: '52'})
+        saved = [value.nominal_value for value in MeasurementValue.objects.order_by('measurement__measured_at')]
+        self.assertEqual(saved, [Decimal('52.0'), Decimal('55.0')])
 
     def test_after_saving_a_new_empty_form_for_same_article_is_shown(self):
         response = self.save({self.length: '12.5'})
@@ -226,7 +283,7 @@ class MeasurementListTests(MeasurementTestCase):
         response = self.client.get(reverse('measurements:export', args=['xlsx']), {'labels': 'names'})
         sheet = load_workbook(BytesIO(response.content)).active
         rows = list(sheet.values)
-        self.assertEqual(rows[0][7], '=SUM(A1) (cm)')
+        self.assertEqual(rows[0][8], '=SUM(A1) (cm)')
         self.assertEqual(rows[2][3], '=1+1')
         self.assertEqual({sheet['H1'].data_type, sheet['D3'].data_type}, {'s'})
 
@@ -287,11 +344,13 @@ class MeasurementListTests(MeasurementTestCase):
         self.assertEqual(response.status_code, 200)
         sheet = load_workbook(BytesIO(response.content)).active
         rows = list(sheet.values)
-        self.assertEqual(rows[0][7:9], ('L (cm)', 'W (cm)'))
+        self.assertEqual(rows[0][8:10], ('L (cm)', 'W (cm)'))
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[2][1], 111)
-        self.assertEqual(rows[2][7:9], (12.5, 7))
-        self.assertEqual(rows[2][9], 'operator')
+        self.assertEqual(rows[2][8:10], (12.5, 7))
+        # After the elements: note, MES reference, entered by
+        self.assertEqual(rows[0][10:13], ('Note', 'MES reference', 'Entered by'))
+        self.assertEqual(rows[2][10:13], (None, None, 'operator'))
         self.assertFalse(sheet.sheet_view.rightToLeft)
 
     def test_export_xlsx_in_arabic_is_right_to_left(self):
@@ -326,7 +385,202 @@ class MeasurementListTests(MeasurementTestCase):
         self.assertIn(';Length (cm);Width (cm);', text.splitlines()[0])
         response = self.client.get(reverse('measurements:export', args=['xlsx']), params)
         header = next(load_workbook(BytesIO(response.content)).active.values)
-        self.assertEqual(header[7:9], ('Length (cm)', 'Width (cm)'))
+        self.assertEqual(header[8:10], ('Length (cm)', 'Width (cm)'))
 
     def test_unknown_export_format(self):
         self.assertEqual(self.client.get(reverse('measurements:export', args=['pdf'])).status_code, 404)
+
+
+class NoteTests(MeasurementTestCase):
+    def save_with_note(self, note, **values):
+        data = {'employee_number': '123', 'barcode': '4006381333931', 'note': note,
+                f'element_{self.length.pk}': values.get('length', '12.5')}
+        return self.client.post(reverse('measurements:entry'), data)
+
+    def test_note_is_saved_and_the_next_measurement_starts_without_it(self):
+        response = self.save_with_note('  seam   is twisted ')
+        measurement = Measurement.objects.get()
+        self.assertEqual((measurement.note, measurement.mes_reference), ('seam is twisted', ''))
+        self.assertContains(response, 'id="note" name="note" value=""')
+        # Shown with today's measurements
+        self.assertContains(response, '<td>seam is twisted</td>', html=True)
+
+    def test_measurement_without_note(self):
+        response = self.save({self.length: '12.5'})
+        self.assertEqual(Measurement.objects.get().note, '')
+        self.assertNotContains(response, '<th>Note</th>', html=True)
+
+    def test_note_alone_is_not_a_measurement(self):
+        response = self.save_with_note('only a note', length='')
+        self.assertContains(response, 'Enter at least one value.')
+        self.assertContains(response, 'value="only a note"')
+        self.assertFalse(Measurement.objects.exists())
+
+    def test_too_long_note_is_refused_and_values_are_kept(self):
+        response = self.save_with_note('x' * 201)
+        self.assertContains(response, 'The note can have at most 200 characters.')
+        self.assertContains(response, 'value="12.5"')
+        self.assertFalse(Measurement.objects.exists())
+
+    def test_note_in_list_detail_and_export(self):
+        self.save_with_note('seam is twisted')
+        measurement = Measurement.objects.get()
+        Measurement.objects.filter(pk=measurement.pk).update(mes_reference='WO-77')
+        self.assertContains(self.client.get(reverse('measurements:list')), '<td>seam is twisted</td>',
+                            html=True)
+        response = self.client.get(reverse('measurements:detail', args=[measurement.pk]))
+        self.assertContains(response, 'seam is twisted')
+        self.assertContains(response, 'WO-77')
+        response = self.client.get(reverse('measurements:export', args=['xlsx']))
+        header, row = list(load_workbook(BytesIO(response.content)).active.values)
+        self.assertEqual(dict(zip(header, row))['Note'], 'seam is twisted')
+        self.assertEqual(dict(zip(header, row))['MES reference'], 'WO-77')
+
+    def test_admin_corrects_the_note(self):
+        self.save_with_note('seam is twisted')
+        measurement = Measurement.objects.get()
+        self.client.force_login(self.admin)
+        detail = reverse('measurements:detail', args=[measurement.pk])
+        self.assertContains(self.client.get(detail), 'value="seam is twisted"')
+        self.client.post(detail, {'employee_number': '123', f'element_{self.length.pk}': '12.5', 'note': 'checked'})
+        measurement.refresh_from_db()
+        self.assertEqual((measurement.note, measurement.updated_by), ('checked', self.admin))
+        # The same note again is not a correction
+        Measurement.objects.filter(pk=measurement.pk).update(updated_at=None, updated_by=None)
+        self.client.post(detail, {'employee_number': '123', f'element_{self.length.pk}': '12.5', 'note': 'checked'})
+        measurement.refresh_from_db()
+        self.assertIsNone(measurement.updated_at)
+
+
+class SavedToleranceTests(MeasurementTestCase):
+    """Length has the nominal value 52.0 -1.0 +2.5; width has none."""
+
+    def setUp(self):
+        super().setUp()
+        self.nominal = self.set_nominal(self.length, '52.0', '1.0', '2.5')
+
+    def detail(self, measurement):
+        return reverse('measurements:detail', args=[measurement.pk])
+
+    def test_todays_measurements_are_coloured(self):
+        self.save({self.length: '53', self.width: '30'})
+        response = self.save({self.length: '60'})
+        self.assertContains(response, '<td class="text-end tolerance-in">53.0</td>', html=True)
+        self.assertContains(response, '<td class="text-end tolerance-out">60.0</td>', html=True)
+        # Width was measured without a nominal value
+        self.assertContains(response, '<td class="text-end">30.0</td>', html=True)
+
+    def test_colour_follows_the_saved_nominal_value_not_the_current_one(self):
+        self.save({self.length: '53'})
+        self.nominal.nominal_value = Decimal('80.0')
+        self.nominal.save()
+        response = self.panel('4006381333931')
+        self.assertContains(response, '<td class="text-end tolerance-in">53.0</td>', html=True)
+
+    def test_detail_shows_nominal_value_and_tolerance(self):
+        self.save({self.length: '60', self.width: '30'})
+        response = self.client.get(self.detail(Measurement.objects.get()))
+        self.assertContains(response, '<td class="text-end tolerance-out">60.0 cm</td>', html=True)
+        self.assertContains(response, '<td class="text-end">52.0</td>', html=True)
+        self.assertContains(response, '−1.0 / +2.5')
+        self.assertContains(response, '<td class="text-end">30.0 cm</td>', html=True)
+
+    def test_detail_without_nominal_values_has_no_extra_columns(self):
+        self.nominal.delete()
+        self.save({self.length: '60'})
+        response = self.client.get(self.detail(Measurement.objects.get()))
+        self.assertNotContains(response, 'Nominal value')
+        self.assertNotContains(response, 'tolerance-')
+
+    def test_correction_form_uses_saved_tolerance_and_current_one_for_empty_elements(self):
+        self.save({self.length: '53'})
+        self.nominal.nominal_value = Decimal('80.0')
+        self.nominal.save()
+        self.set_nominal(self.width, '30.0', '0.5', '0.5')
+        self.client.force_login(self.admin)
+        response = self.client.get(self.detail(Measurement.objects.get()))
+        # Length: as measured; width has no value yet: the current nominal value
+        self.assertContains(response, 'data-low="51.0" data-high="54.5"')
+        self.assertContains(response, 'data-low="29.5" data-high="30.5"')
+
+    def test_correction_keeps_the_tolerance_of_a_changed_value_and_adds_the_current_one_to_a_new_value(self):
+        self.save({self.length: '53'})
+        measurement = Measurement.objects.get()
+        self.nominal.nominal_value = Decimal('80.0')
+        self.nominal.save()
+        self.set_nominal(self.width, '30.0', '0.5', '0.5')
+        self.client.force_login(self.admin)
+        self.client.post(self.detail(measurement), {
+            'employee_number': '123', f'element_{self.length.pk}': '60', f'element_{self.width.pk}': '30',
+        })
+        values = {value.element: value for value in measurement.values.all()}
+        length, width = values[self.length], values[self.width]
+        self.assertEqual((length.value, length.nominal_value, length.tolerance_status),
+                         (Decimal('60.0'), Decimal('52.0'), 'out'))
+        self.assertEqual((width.nominal_value, width.tolerance_minus, width.tolerance_plus, width.tolerance_status),
+                         (Decimal('30.0'), Decimal('0.5'), Decimal('0.5'), 'in'))
+
+    def test_value_measured_without_nominal_value_stays_without_it_when_corrected(self):
+        self.save({self.width: '30'})
+        measurement = Measurement.objects.get()
+        self.set_nominal(self.width, '30.0', '0.5', '0.5')
+        self.client.force_login(self.admin)
+        self.client.post(self.detail(measurement), {'employee_number': '123', f'element_{self.width.pk}': '31'})
+        value = measurement.values.get()
+        self.assertEqual((value.value, value.nominal_value, value.tolerance_status), (Decimal('31.0'), None, ''))
+
+
+class OutOfToleranceListTests(MeasurementTestCase):
+    """Length has the nominal value 52.0 -1.0 +2.5; width has none."""
+
+    def setUp(self):
+        super().setUp()
+        self.set_nominal(self.length, '52.0', '1.0', '2.5')
+        self.save({self.length: '53', self.width: '30'}, employee_number='1')
+        self.save({self.length: '60', self.width: '30'}, employee_number='2')
+        self.save({self.width: '30'}, employee_number='3')
+        self.url = reverse('measurements:list')
+
+    def test_column_counts_values_out_of_tolerance(self):
+        response = self.client.get(self.url)
+        counts = {m.employee_number: m.out_of_tolerance for m in response.context['page_obj']}
+        # 3 has no value measured against a nominal value
+        self.assertEqual(counts, {1: 0, 2: 1, 3: None})
+        self.assertContains(response, '<span class="badge text-bg-danger">1</span>', html=True)
+        self.assertContains(response, '<span class="badge text-bg-success">0</span>', html=True)
+        self.assertContains(response, '<td class="text-end tolerance-out">60.0</td>', html=True)
+        self.assertContains(response, '<td class="text-end tolerance-in">53.0</td>', html=True)
+        self.assertContains(response, '<td class="text-end">30.0</td>', html=True)
+
+    def test_filter_shows_only_measurements_out_of_tolerance(self):
+        response = self.client.get(self.url, {'out_of_tolerance': '1'})
+        self.assertEqual([m.employee_number for m in response.context['page_obj']], [2])
+
+    def test_limits_are_within_tolerance(self):
+        Measurement.objects.all().delete()
+        self.save({self.length: '51'}, employee_number='4')
+        self.save({self.length: '54.5'}, employee_number='5')
+        self.save({self.length: '54.6'}, employee_number='6')
+        response = self.client.get(self.url, {'out_of_tolerance': '1'})
+        self.assertEqual([m.employee_number for m in response.context['page_obj']], [6])
+
+    def test_xlsx_colours_and_count(self):
+        response = self.client.get(reverse('measurements:export', args=['xlsx']),
+                                   {'category': self.category.pk})
+        sheet = load_workbook(BytesIO(response.content)).active
+        header = [cell.value for cell in sheet[1]]
+        self.assertEqual(header[7:10], ['Out of tolerance', 'L (cm)', 'W (cm)'])
+        rows = {row[1].value: row for row in sheet.iter_rows(min_row=2)}
+        self.assertEqual([rows[number][7].value for number in (1, 2, 3)], [0, 1, None])
+        self.assertEqual(rows[1][8].fill.fgColor.rgb, '00C6EFCE')
+        self.assertEqual(rows[2][8].fill.fgColor.rgb, '00FFC7CE')
+        self.assertEqual(rows[2][8].value, 60)
+        # Width was measured without a nominal value: no colour
+        self.assertIsNone(rows[2][9].fill.fill_type)
+
+    def test_csv_has_the_count_and_plain_values(self):
+        response = self.client.get(reverse('measurements:export', args=['csv']), {'out_of_tolerance': '1'})
+        lines = response.content.decode('utf-8-sig').strip().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertIn(';Out of tolerance;', lines[0])
+        self.assertIn(';1;60,0;30,0;', lines[1])
