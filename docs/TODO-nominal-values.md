@@ -33,7 +33,7 @@ tolerance and colouring). `Tolerance` now lives in `measurements/models.py`;
 `MeasurementValue.tolerance` / `tolerance_status`; `entry.correction_tolerances`: a corrected value
 keeps its saved tolerance, a value added in a correction gets the article's current one, a value
 measured without a nominal value stays without it. Tests `SavedToleranceTests`.
-Phase 6 below is not started: **wait for the user's go-ahead.**
+Phase 6: translations and help done (see below); only the schema SQL is still open.
 2026-11-13: the user tested phases 2-5 and the later changes in the browser: all OK.
 Translations (user's choice): hr "Nominal value" = **"Zadana vrijednost"**, "Tolerance" = "Tolerancija".
 **2026-11-16: UI translations done** (hr, it, fr, ar; .po filled and .mo compiled, also for the note /
@@ -47,7 +47,7 @@ correction, article filters. "?" links on the nominal value pages lead to `#nomi
 Still open in phase 6: regenerating `deploy/sql/02_schema.sql`.
 **2026-11-19: deployed to production as misure:1.4** (together with the note / MES reference).
 Not done yet: `deploy/sql/02_schema.sql` must be regenerated (pg_dump of a freshly migrated database).
-Last updated: 2026-11-13.
+Last updated: 2026-11-23.
 
 ## Goal
 
@@ -178,7 +178,10 @@ Replaces "unknown element code: rejected" and "ignored elements listed as skippe
 - Code: `catalog/nominal_import.py` (`ColourReport.missing_elements`), report template, tests
   `NominalImportTests`, translations (hr, it, fr, ar) and help `#nominal` (5 languages).
 
-## Copying nominal values (user's request 2026-11-23, built 2026-11-23, awaiting the user's test)
+## Copying nominal values (user's request 2026-11-23, built 2026-11-23, tested by the user 2026-11-23: OK)
+
+Image `misure:1.5` built 2026-11-23 (`misure-1.5.tar`); no new migrations compared to 1.4. **Deployed to
+production 2026-11-23** (misure:1.5 running, checked by the user).
 
 Copy the nominal values of one article-colour (source) to other selected article-colours (targets).
 No database changes.
