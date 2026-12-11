@@ -703,6 +703,21 @@ msgstr "Skenirajte barkod artikla."
 msgid "No article with barcode %(barcode)s."
 msgstr "Ne postoji artikl s barkodom %(barcode)s."
 
+#: measurements/entry.py
+#, python-format
+msgid "%(code)s is not a valid EPC code."
+msgstr "%(code)s nije ispravan EPC kod."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s is not supported (only SGTIN-96)."
+msgstr "EPC kod %(code)s nije podržan (samo SGTIN-96)."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s does not contain an EAN-13 barcode."
+msgstr "EPC kod %(code)s ne sadrži EAN-13 barkod."
+
 #: measurements/entry.py:42
 #, python-format
 msgid "Article %(article)s is inactive."

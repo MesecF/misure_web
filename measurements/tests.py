@@ -8,7 +8,7 @@ from django.urls import reverse
 from accounts.models import Tenant, User
 from catalog.models import Article, ArticleElement, Category, CategoryElement, Element
 
-from .entry import Tolerance, parse_employee_number, parse_value
+from .entry import Tolerance, barcode_from_epc, parse_employee_number, parse_value
 from .models import Measurement, MeasurementValue
 
 
@@ -26,6 +26,35 @@ class ParseValueTests(SimpleTestCase):
             value, error = parse_value(text)
             self.assertIsNone(value, text)
             self.assertIsNotNone(error, text)
+
+
+class BarcodeFromEpcTests(SimpleTestCase):
+    def test_sgtin96_with_and_without_prefix(self):
+        self.assertEqual(barcode_from_epc('CZEPC3035EBEA084299C80004003D'), ('8059522681992', None))
+        self.assertEqual(barcode_from_epc('3035EBEA084299C80004003D'), ('8059522681992', None))
+        self.assertEqual(barcode_from_epc('czepc3035ebea084299c80004003d'), ('8059522681992', None))
+
+    def test_other_partitions(self):
+        # Partition 5 (7-digit company prefix) and partition 0 (12-digit company prefix)
+        self.assertEqual(barcode_from_epc('3034F487B4209C4000003039'), ('4006381333931', None))
+        self.assertEqual(barcode_from_epc('3021751F9312440000003039'), ('4006381333931', None))
+
+    def test_ordinary_barcode_is_not_an_epc(self):
+        for text in ['4006381333931', '123', 'ABC']:
+            self.assertEqual(barcode_from_epc(text), (None, None), text)
+
+    def test_rejected_epc_codes(self):
+        cases = {
+            'CZEPC3035EBEA084299C8000400': 'is not a valid EPC code',  # too short
+            'CZEPC3035EBEA084299C80004003G': 'is not a valid EPC code',  # not hex
+            '303DEBEA084299C80004003D': 'is not a valid EPC code',  # partition 7
+            '3634F487B4209C4000003039': 'only SGTIN-96',  # other header
+            '3034F487B482444000003039': 'does not contain an EAN-13',  # indicator 1 (GTIN-14)
+        }
+        for code, message in cases.items():
+            barcode, error = barcode_from_epc(code)
+            self.assertIsNone(barcode, code)
+            self.assertIn(message, error, code)
 
 
 class MeasurementTestCase(TestCase):
@@ -89,6 +118,14 @@ class MeasurementEntryTests(MeasurementTestCase):
     def test_unknown_barcode_and_other_tenants_article(self):
         self.assertContains(self.panel('9780201379624'), 'No article with barcode 9780201379624.')
         self.assertContains(self.panel('5901234123457'), 'No article with barcode 5901234123457.')
+
+    def test_scanned_epc_loads_the_article(self):
+        response = self.panel('CZEPC3034F487B4209C4000003039')
+        self.assertContains(response, 'data-code="L" data-name="Length"')
+
+    def test_epc_errors(self):
+        self.assertContains(self.panel('CZEPC3035EBEA084299C80004003D'), 'No article with barcode 8059522681992.')
+        self.assertContains(self.panel('CZEPC123'), 'CZEPC123 is not a valid EPC code.')
 
     def test_inactive_article_and_category_are_refused(self):
         Article.objects.filter(pk=self.article.pk).update(is_active=False)

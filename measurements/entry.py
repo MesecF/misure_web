@@ -9,10 +9,21 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from catalog.models import Article, ArticleElement, CategoryElement
+from catalog.validators import ean13_check_digit
 
 from .models import Measurement, MeasurementValue, Tolerance
 
 MAX_EMPLOYEE_NUMBER = 2147483647
+
+# EPC from a DataMatrix code: optional prefix, then 96 bits as 24 hex characters
+EPC_PREFIX = 'CZEPC'
+EPC_PATTERN = re.compile(r'^[0-9A-F]{24}$')
+SGTIN96_HEADER = 0x30
+# SGTIN-96 partition: (bits, digits) of the company prefix; the item reference
+# has the rest of the 44 bits and of the 13 digits
+SGTIN96_PARTITIONS = {
+    0: (40, 12), 1: (37, 11), 2: (34, 10), 3: (30, 9), 4: (27, 8), 5: (24, 7), 6: (20, 6),
+}
 
 # Up to 8 digits before the decimal point and one after; extra trailing zeros
 # (e.g. "12.50" from a measuring device) are accepted
@@ -30,11 +41,56 @@ def parse_employee_number(text):
     return int(text), None
 
 
+def barcode_from_epc(code):
+    """
+    Returns (barcode, error) for an EPC read from a DataMatrix code, e.g.
+    "CZEPC3035EBEA084299C80004003D" or the same without the "CZEPC" prefix.
+    Returns (None, None) when the text is not an EPC (then it is an ordinary barcode).
+
+    Only SGTIN-96 (GS1 EPC Tag Data Standard): 8 bits header (0x30), 3 bits filter,
+    3 bits partition, company prefix and item reference (44 bits together, split by the
+    partition), 38 bits serial number. GTIN-14 = indicator (first digit of the item
+    reference) + company prefix + rest of the item reference + check digit; with
+    indicator 0 it is the EAN-13 without the leading zero. The serial number is not used.
+    """
+    text = code.upper()
+    has_prefix = text.startswith(EPC_PREFIX)
+    if has_prefix:
+        text = text[len(EPC_PREFIX):]
+    if not EPC_PATTERN.match(text):
+        if has_prefix:
+            return None, _('%(code)s is not a valid EPC code.') % {'code': code}
+        return None, None
+    value = int(text, 16)
+    if value >> 88 != SGTIN96_HEADER:
+        return None, _('EPC code %(code)s is not supported (only SGTIN-96).') % {'code': code}
+    partition = (value >> 82) & 0b111
+    if partition not in SGTIN96_PARTITIONS:
+        return None, _('%(code)s is not a valid EPC code.') % {'code': code}
+    company_bits, company_digits = SGTIN96_PARTITIONS[partition]
+    item_bits = 44 - company_bits
+    item_digits = 13 - company_digits
+    gtin_bits = (value >> 38) & ((1 << 44) - 1)
+    company = str(gtin_bits >> item_bits).zfill(company_digits)
+    item = str(gtin_bits & ((1 << item_bits) - 1)).zfill(item_digits)
+    if len(company) != company_digits or len(item) != item_digits:
+        return None, _('%(code)s is not a valid EPC code.') % {'code': code}
+    if item[0] != '0':
+        return None, _('EPC code %(code)s does not contain an EAN-13 barcode.') % {'code': code}
+    first12 = company + item[1:]
+    return first12 + str(ean13_check_digit(first12)), None
+
+
 def find_article(tenant, barcode):
-    """Returns (article, error) for a scanned barcode."""
+    """Returns (article, error) for a scanned barcode or EPC (see barcode_from_epc)."""
     barcode = (barcode or '').strip()
     if not barcode:
         return None, _('Scan the article barcode.')
+    epc_barcode, error = barcode_from_epc(barcode)
+    if error:
+        return None, error
+    if epc_barcode:
+        barcode = epc_barcode
     article = Article.objects.select_related('category').filter(tenant=tenant, barcode=barcode).first()
     if article is None:
         return None, _('No article with barcode %(barcode)s.') % {'barcode': barcode}

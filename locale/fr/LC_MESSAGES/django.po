@@ -716,6 +716,21 @@ msgstr "Scannez le code-barres de l'article."
 msgid "No article with barcode %(barcode)s."
 msgstr "Aucun article avec le code-barres %(barcode)s."
 
+#: measurements/entry.py
+#, python-format
+msgid "%(code)s is not a valid EPC code."
+msgstr "%(code)s n'est pas un code EPC valide."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s is not supported (only SGTIN-96)."
+msgstr "Le code EPC %(code)s n'est pas pris en charge (SGTIN-96 uniquement)."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s does not contain an EAN-13 barcode."
+msgstr "Le code EPC %(code)s ne contient pas de code-barres EAN-13."
+
 #: measurements/entry.py:42
 #, python-format
 msgid "Article %(article)s is inactive."

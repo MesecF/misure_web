@@ -52,7 +52,7 @@
       <p>Menu <strong>Nuova misurazione</strong>. La schermata è pensata per un lettore di codici a barre e uno strumento di misura che inviano il tasto <kbd>Tab</kbd> dopo ogni lettura. Tutto funziona anche con la sola tastiera.</p>
       <ol>
         <li>Inserire la propria <strong>matricola</strong>. Resta impostata per le misurazioni successive finché non viene cambiata.</li>
-        <li>Leggere il codice a barre dell'articolo nel campo <strong>Codice a barre</strong>, oppure digitarlo e premere <kbd>Tab</kbd> o <kbd>Invio</kbd>. Compaiono i dati dell'articolo (codice, colore, taglia, categoria) e un campo per ogni elemento della sua categoria.</li>
+        <li>Leggere il codice a barre dell'articolo nel campo <strong>Codice a barre</strong>, oppure digitarlo e premere <kbd>Tab</kbd> o <kbd>Invio</kbd>. Compaiono i dati dell'articolo (codice, colore, taglia, categoria) e un campo per ogni elemento della sua categoria. Al posto del codice a barre si può leggere il codice DataMatrix dell'articolo (EPC, ad es. <code>CZEPC3035EBEA084299C80004003D</code>).</li>
         <li>Inserire i valori. <kbd>Tab</kbd> o <kbd>Invio</kbd> passa all'elemento successivo.
           <ul>
             <li>Un campo può restare vuoto, ma è necessario almeno un valore.</li>
@@ -92,6 +92,7 @@
       <h3 class="h6 mt-3">Messaggi</h3>
       <ul>
         <li><strong>Nessun articolo con codice a barre …</strong> — l'articolo non è in anagrafica. Avvisare l'amministratore.</li>
+        <li><strong>… non è un codice EPC valido</strong>, <strong>Il codice EPC … non è supportato</strong>, <strong>Il codice EPC … non contiene un codice a barre EAN-13</strong> — il codice DataMatrix letto è danneggiato o non è il codice di un articolo. Leggere il codice a barre.
         <li><strong>L'articolo … non è attivo</strong> / <strong>La categoria … non è attiva</strong> — questo articolo al momento non si misura.</li>
         <li><strong>Messaggio rosso "la misurazione NON è stata salvata"</strong> — la connessione al server si è interrotta o il server ha segnalato un errore. I valori inseriti sono ancora presenti. Controllare la connessione (rete, Wi-Fi) e salvare di nuovo: <kbd>Invio</kbd> sull'ultimo campo, poi <kbd>Invio</kbd>. <strong>Non leggere l'articolo successivo finché la misurazione non è salvata</strong> (messaggio verde).</li>
         <li><strong>Messaggio rosso "la pagina non è aggiornata"</strong> — qualcuno ha effettuato di nuovo l'accesso in un'altra scheda o finestra di questo browser. Salvare di nuovo non serve: annotare i valori, aggiornare la pagina (<kbd>F5</kbd>) e inserire di nuovo la misurazione. Usare l'applicazione in una sola scheda.</li>

@@ -52,7 +52,7 @@
       <p>Menu <strong>Nouvelle mesure</strong>. L'écran est conçu pour un lecteur de codes-barres et un appareil de mesure qui envoient <kbd>Tab</kbd> après chaque lecture. Tout fonctionne aussi avec le clavier seul.</p>
       <ol>
         <li>Saisissez votre <strong>matricule</strong>. Il reste pour les mesures suivantes jusqu'à ce que vous le changiez.</li>
-        <li>Scannez le code-barres de l'article dans le champ <strong>Code-barres</strong>, ou saisissez-le et appuyez sur <kbd>Tab</kbd> ou <kbd>Entrée</kbd>. Les données de l'article (code, couleur, taille, catégorie) s'affichent, avec un champ pour chaque élément de sa catégorie.</li>
+        <li>Scannez le code-barres de l'article dans le champ <strong>Code-barres</strong>, ou saisissez-le et appuyez sur <kbd>Tab</kbd> ou <kbd>Entrée</kbd>. Les données de l'article (code, couleur, taille, catégorie) s'affichent, avec un champ pour chaque élément de sa catégorie. Le code DataMatrix de l'article (EPC, p. ex. <code>CZEPC3035EBEA084299C80004003D</code>) peut être scanné à la place du code-barres.</li>
         <li>Saisissez les valeurs. <kbd>Tab</kbd> ou <kbd>Entrée</kbd> passe à l'élément suivant.
           <ul>
             <li>Un champ peut rester vide, mais au moins une valeur est obligatoire.</li>
@@ -92,6 +92,7 @@
       <h3 class="h6 mt-3">Messages</h3>
       <ul>
         <li><strong>Aucun article avec le code-barres …</strong> — l'article ne figure pas dans la liste des articles. Prévenez un administrateur.</li>
+        <li><strong>… n'est pas un code EPC valide</strong>, <strong>Le code EPC … n'est pas pris en charge</strong>, <strong>Le code EPC … ne contient pas de code-barres EAN-13</strong> — le code DataMatrix scanné est endommagé ou n'est pas un code d'article. Scannez le code-barres.
         <li><strong>L'article … est inactif</strong> / <strong>La catégorie … est inactive</strong> — cet article n'est pas mesuré pour le moment.</li>
         <li><strong>Message rouge « la mesure n'a PAS été enregistrée »</strong> — la connexion au serveur a été perdue ou le serveur a signalé une erreur. Les valeurs saisies sont toujours là. Vérifiez la connexion (réseau, Wi-Fi) et enregistrez à nouveau : <kbd>Entrée</kbd> sur le dernier champ, puis <kbd>Entrée</kbd>. <strong>Ne scannez pas l'article suivant tant que la mesure n'est pas enregistrée</strong> (message vert).</li>
         <li><strong>Message rouge « la page est obsolète »</strong> — quelqu'un s'est reconnecté dans un autre onglet ou une autre fenêtre de ce navigateur. Enregistrer à nouveau ne sert à rien : notez les valeurs, actualisez la page (<kbd>F5</kbd>) et saisissez à nouveau la mesure. Utilisez l'application dans un seul onglet.</li>

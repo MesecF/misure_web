@@ -697,6 +697,21 @@ msgstr "امسح باركود الصنف."
 msgid "No article with barcode %(barcode)s."
 msgstr "لا يوجد صنف بالباركود %(barcode)s."
 
+#: measurements/entry.py
+#, python-format
+msgid "%(code)s is not a valid EPC code."
+msgstr "%(code)s ليس رمز EPC صالحًا."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s is not supported (only SGTIN-96)."
+msgstr "رمز EPC %(code)s غير مدعوم (SGTIN-96 فقط)."
+
+#: measurements/entry.py
+#, python-format
+msgid "EPC code %(code)s does not contain an EAN-13 barcode."
+msgstr "رمز EPC %(code)s لا يحتوي على باركود EAN-13."
+
 #: measurements/entry.py:42
 #, python-format
 msgid "Article %(article)s is inactive."

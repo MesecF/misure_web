@@ -52,7 +52,7 @@
       <p>Menu <strong>New measurement</strong>. The screen is made for a barcode scanner and a measuring device that send <kbd>Tab</kbd> after each reading. Everything also works with the keyboard alone.</p>
       <ol>
         <li>Enter your <strong>employee number</strong>. It stays for the next measurements until you change it.</li>
-        <li>Scan the article barcode into the <strong>Barcode</strong> field, or type it and press <kbd>Tab</kbd> or <kbd>Enter</kbd>. The article data (code, color, size, category) appear, with a field for each element of its category.</li>
+        <li>Scan the article barcode into the <strong>Barcode</strong> field, or type it and press <kbd>Tab</kbd> or <kbd>Enter</kbd>. The article data (code, color, size, category) appear, with a field for each element of its category. The DataMatrix code of the article (EPC, e.g. <code>CZEPC3035EBEA084299C80004003D</code>) can be scanned instead of the barcode.</li>
         <li>Enter the values. <kbd>Tab</kbd> or <kbd>Enter</kbd> moves to the next element.
           <ul>
             <li>A field can stay empty, but at least one value is required.</li>
@@ -92,6 +92,7 @@
       <h3 class="h6 mt-3">Messages</h3>
       <ul>
         <li><strong>No article with barcode …</strong> — the article is not in the list of articles. Tell an administrator.</li>
+        <li><strong>… is not a valid EPC code</strong>, <strong>EPC code … is not supported</strong>, <strong>EPC code … does not contain an EAN-13 barcode</strong> — the scanned DataMatrix code is damaged or is not an article code. Scan the barcode instead.
         <li><strong>Article … is inactive</strong> / <strong>Category … is inactive</strong> — this article is not measured at the moment.</li>
         <li><strong>Red message "the measurement was NOT saved"</strong> — the connection to the server was lost or the server reported an error. The entered values are still there. Check the connection (network, Wi-Fi) and save again: <kbd>Enter</kbd> on the last field, then <kbd>Enter</kbd>. <strong>Do not scan the next article until the measurement is saved</strong> (green message).</li>
         <li><strong>Red message "the page is out of date"</strong> — someone logged in again in another tab or window of this browser. Saving again does not help: note the values, refresh the page (<kbd>F5</kbd>) and enter the measurement again. Use the application in one tab only.</li>

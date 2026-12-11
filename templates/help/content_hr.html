@@ -52,7 +52,7 @@
       <p>Izbornik <strong>Novo mjerenje</strong>. Ekran je prilagođen čitaču barkoda i mjernom uređaju koji nakon svakog očitanja šalju tipku <kbd>Tab</kbd>. Sve se može raditi i samom tipkovnicom.</p>
       <ol>
         <li>Upišite svoj <strong>matični broj</strong>. On ostaje upisan za sljedeća mjerenja dok ga ne promijenite.</li>
-        <li>U polje <strong>Barkod</strong> skenirajte barkod artikla, ili ga upišite pa pritisnite <kbd>Tab</kbd> ili <kbd>Enter</kbd>. Pojavljuju se podaci artikla (šifra, boja, veličina, kategorija) i polja za sve elemente njegove kategorije.</li>
+        <li>U polje <strong>Barkod</strong> skenirajte barkod artikla, ili ga upišite pa pritisnite <kbd>Tab</kbd> ili <kbd>Enter</kbd>. Pojavljuju se podaci artikla (šifra, boja, veličina, kategorija) i polja za sve elemente njegove kategorije. Umjesto barkoda može se skenirati DataMatrix kod artikla (EPC, npr. <code>CZEPC3035EBEA084299C80004003D</code>).</li>
         <li>Upisujte vrijednosti. <kbd>Tab</kbd> ili <kbd>Enter</kbd> prelazi na sljedeći element.
           <ul>
             <li>Polje se može ostaviti prazno, ali barem jedna vrijednost mora biti upisana.</li>
@@ -92,6 +92,7 @@
       <h3 class="h6 mt-3">Poruke</h3>
       <ul>
         <li><strong>Ne postoji artikl s barkodom …</strong> — artikl nije u šifrarniku. Javite administratoru.</li>
+        <li><strong>… nije ispravan EPC kod</strong>, <strong>EPC kod … nije podržan</strong>, <strong>EPC kod … ne sadrži EAN-13 barkod</strong> — skenirani DataMatrix kod je oštećen ili nije kod artikla. Skenirajte barkod.
         <li><strong>Artikl … je neaktivan</strong> / <strong>Kategorija … je neaktivna</strong> — taj artikl se trenutno ne mjeri.</li>
         <li><strong>Crvena poruka "mjerenje NIJE spremljeno"</strong> — veza sa serverom je prekinuta ili je server javio grešku. Upisane vrijednosti su ostale. Provjerite vezu (mrežu, Wi-Fi) i spremite ponovno: <kbd>Enter</kbd> na zadnjem polju, pa <kbd>Enter</kbd>. <strong>Ne skenirajte sljedeći artikl dok mjerenje nije spremljeno</strong> (zelena poruka).</li>
         <li><strong>Crvena poruka "stranica je zastarjela"</strong> — netko se ponovno prijavio u drugom tabu ili prozoru ovog preglednika. Ponovno spremanje ne pomaže: zapišite vrijednosti, osvježite stranicu (<kbd>F5</kbd>) i unesite mjerenje ponovno. Aplikaciju koristite samo u jednom tabu.</li>
