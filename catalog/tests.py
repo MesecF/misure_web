@@ -777,10 +777,40 @@ class NominalValueTests(NominalTestCase):
         # Not by colour
         self.assertEqual(found('9278'), [])
 
+    def test_export_lists_all_active_article_colours(self):
+        for size in ('S', 'M', 'L'):
+            ArticleElement.objects.create(tenant=self.tenant_a, article=self.sizes[size], element=self.chest,
+                                          nominal_value=42, created_by=self.admin_a)
+        # Inactive size L: left out, so all remaining sizes have values
+        Article.objects.filter(pk=self.sizes['L'].pk).update(is_active=False)
+        Article.objects.create(tenant=self.tenant_a, code='UML228K', color='CL16', size='M',
+                               category=self.category_a, barcode='0000000000055', created_by=self.admin_a)
+        Article.objects.create(tenant=self.tenant_a, code='UML228K', color='CL16', size='S',
+                               category=self.category_a, barcode='0000000000056', created_by=self.admin_a)
+        ArticleElement.objects.create(tenant=self.tenant_a, article=Article.objects.get(barcode='0000000000056'),
+                                      element=self.chest, nominal_value=40, created_by=self.admin_a)
+        # An article-colour with only inactive sizes is left out
+        Article.objects.create(tenant=self.tenant_a, code='ZZ1', color='X', size='M', is_active=False,
+                               category=self.category_a, barcode='0000000000057', created_by=self.admin_a)
+        Article.objects.create(tenant=self.tenant_b, code='CL169T', color='OTHER', size='M',
+                               category=self.category_b, barcode='0000000000058', created_by=self.admin_b)
+
+        # The list's filters do not apply
+        response = self.client.get(reverse('catalog:nominal_export'), {'q': 'UML', 'category': '0'})
+        self.assertIn('.xlsx', response['Content-Disposition'])
+        rows = list(load_workbook(BytesIO(response.content)).active.values)
+        self.assertEqual(rows, [
+            ('Code', 'Color', 'Category', 'Sizes', 'Nominal values'),
+            ('CL169T', '0001', 'NIKE', 'M', 'None'),
+            ('CL169T', '9278', 'NIKE', 'S, M', 'All sizes'),
+            ('UML228K', 'CL16', 'NIKE', 'S, M', '1 of 2 sizes'),
+        ])
+
     def test_regular_user_is_denied(self):
         self.client.force_login(self.user_a)
         self.assertEqual(self.client.get(reverse('catalog:nominal_list')).status_code, 403)
         self.assertEqual(self.client.get(self.url).status_code, 403)
+        self.assertEqual(self.client.get(reverse('catalog:nominal_export')).status_code, 403)
 
     def test_other_tenant_does_not_see_the_article_colour(self):
         self.client.force_login(self.admin_b)

@@ -1,8 +1,10 @@
-"""Export of the filtered articles and elements to Excel (.xlsx) and CSV."""
+"""Export of the filtered articles and elements to Excel (.xlsx) and CSV, and of the nominal values list."""
 
 from django.utils.translation import gettext as _
 
 from config.exports import csv_response, local, xlsx_response
+
+from .nominal import size_sort_key
 
 
 def audit(record):
@@ -35,6 +37,26 @@ def element_rows(elements):
     for e in elements:
         categories = ', '.join(sorted(link.category.code for link in e.category_elements.all()))
         yield [e.code, e.name, e.unit, categories, *audit(e)]
+
+
+def nominal_header():
+    return [_('Code'), _('Color'), _('Category'), _('Sizes'), _('Nominal values')]
+
+
+def nominal_status(row):
+    """The nominal values column of the list as text."""
+    if row['nominal_count'] == 0:
+        return _('None')
+    if row['nominal_count'] == row['size_count']:
+        return _('All sizes')
+    return _('%(count)s of %(total)s sizes') % {'count': row['nominal_count'], 'total': row['size_count']}
+
+
+def nominal_rows(colours):
+    """colours: catalog.nominal.article_colours(); the sizes in their usual order, in one cell."""
+    for row in colours:
+        sizes = ', '.join(sorted(row['sizes'], key=size_sort_key))
+        yield [row['code'], row['color'], row['category__code'], sizes, nominal_status(row)]
 
 
 def export(file_format, title, header, rows, filename):

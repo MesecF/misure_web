@@ -29,6 +29,7 @@ urlpatterns = [
     path('articles/<int:pk>/toggle-active/', views.ArticleToggleActiveView.as_view(), name='article_toggle_active'),
     path('articles/<int:pk>/delete/', views.ArticleDeleteView.as_view(), name='article_delete'),
     path('nominal-values/', views.NominalValueListView.as_view(), name='nominal_list'),
+    path('nominal-values/export/', views.NominalValueExportView.as_view(), name='nominal_export'),
     path('nominal-values/import/', views.NominalValueImportView.as_view(), name='nominal_import'),
     path('nominal-values/edit/', views.NominalValueEditView.as_view(), name='nominal_edit'),
     path('nominal-values/copy/', views.NominalCopyView.as_view(), name='nominal_copy'),

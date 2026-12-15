@@ -1647,6 +1647,10 @@ msgid "Import nominal values into the selected article-colours"
 msgstr ""
 "Importer les valeurs nominales dans les articles-couleurs sélectionnés"
 
+#: templates/catalog/nominal_list.html:11
+msgid "All article-colours, regardless of the search and category filter; inactive articles are left out."
+msgstr "Tous les articles-couleurs, quels que soient la recherche et le filtre de catégorie ; les articles inactifs sont exclus."
+
 #: templates/catalog/nominal_list.html:48
 msgid ""
 "Excel (.xlsx, first sheet only) or CSV (semicolons). Row 1 is the header; "

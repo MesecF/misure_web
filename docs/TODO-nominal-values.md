@@ -47,7 +47,8 @@ correction, article filters. "?" links on the nominal value pages lead to `#nomi
 Still open in phase 6: regenerating `deploy/sql/02_schema.sql`.
 **2026-11-19: deployed to production as misure:1.4** (together with the note / MES reference).
 Not done yet: `deploy/sql/02_schema.sql` must be regenerated (pg_dump of a freshly migrated database).
-Last updated: 2026-11-23.
+**2026-12-15: Excel export of the list built, awaiting the user's test** (see below).
+Last updated: 2026-12-15.
 
 ## Goal
 
@@ -218,6 +219,22 @@ templates `nominal_copy*.html` and `partials/nominal_copy_notes.html`, `static/j
 `static/js/nominal_copy_preview.js`; the row selection moved from `nominal_import.js` to the shared
 `static/js/row_selection.js`. Tests `NominalCopyTests`. Translations hr/it/fr/ar, help section
 `#nominal-copy` in 5 languages.
+
+## Excel export of the list (user's request 2026-12-15, built 2026-12-15, awaiting the user's test)
+
+Button "Export to Excel" on the nominal values list (`/catalog/nominal-values/export/`). No database changes.
+Agreed with the user:
+- The list's columns only, one row per article-colour: code, colour, category, sizes (one cell, usual
+  order, comma-separated), nominal values as text ("None" / "All sizes" / "2 of 3 sizes").
+  The nominal values and tolerances themselves are not exported.
+- Always all article-colours: search, category filter and ticked rows are ignored.
+- Excel only (no CSV). File name `zadane_vrijednosti_<date>.xlsx`.
+- Inactive articles (sizes) are left out, also from the size counts; an article-colour with only inactive
+  sizes is not exported (so the export may differ from the screen, which shows them).
+Code: `article_colours(..., active_only=True)` in `catalog/nominal.py`, `nominal_header` / `nominal_rows` in
+`catalog/export.py`, view `NominalValueExportView`, test `test_export_lists_all_active_article_colours`.
+Tooltip translated (hr, it, fr, ar; .mo compiled with polib because Docker was not running), help `#nominal`
+in 5 languages.
 
 ## Working rule for this feature
 

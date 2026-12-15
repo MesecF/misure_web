@@ -42,14 +42,17 @@ def size_sort_key(size):
     return 2, 0, text
 
 
-def article_colours(tenant, search='', category_filter=''):
+def article_colours(tenant, search='', category_filter='', active_only=False):
     """
     The tenant's article-colours as dicts: code, color, category_id, category__code, size_count,
     sizes (unordered, see size_sort_key), nominal_count (sizes that have at least one nominal value)
     and key (id of one of its articles, which identifies the article-colour in forms). The search
-    looks in the article code only.
+    looks in the article code only. active_only: inactive articles (sizes) are left out, and so is an
+    article-colour whose sizes are all inactive.
     """
     articles = Article.objects.filter(tenant=tenant)
+    if active_only:
+        articles = articles.filter(is_active=True)
     if search:
         articles = articles.filter(code__icontains=search)
     if category_filter.isascii() and category_filter.isdigit():

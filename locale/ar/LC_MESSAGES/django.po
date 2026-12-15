@@ -1615,6 +1615,10 @@ msgstr ""
 msgid "Import nominal values into the selected article-colours"
 msgstr "استيراد القيم الاسمية إلى الأصناف والألوان المحددة"
 
+#: templates/catalog/nominal_list.html:11
+msgid "All article-colours, regardless of the search and category filter; inactive articles are left out."
+msgstr "كل الأصناف والألوان، بغض النظر عن البحث وفلتر الفئة؛ يتم استبعاد الأصناف غير النشطة."
+
 #: templates/catalog/nominal_list.html:48
 msgid ""
 "Excel (.xlsx, first sheet only) or CSV (semicolons). Row 1 is the header; "

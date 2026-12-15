@@ -15,7 +15,8 @@ from accounts.mixins import TenantAdminRequiredMixin, TenantAuditFormMixin, Tena
 
 from .deletion import (CannotDelete, article_used, category_has_articles, category_used, delete_article,
                        delete_category, delete_element, element_used)
-from .export import article_header, article_rows, element_header, element_rows, export
+from .export import (article_header, article_rows, element_header, element_rows, export, nominal_header,
+                     nominal_rows)
 from .forms import ArticleForm, CategoryElementForm, CategoryForm, CsvImportForm, ElementForm
 from .importers import InvalidFile, import_articles, import_elements
 from .models import Article, ArticleElement, Category, CategoryElement, Element
@@ -359,6 +360,18 @@ class NominalValueListView(TenantAdminRequiredMixin, ListView):
         query.pop('page', None)
         context['filter_query'] = query.urlencode()
         return context
+
+
+class NominalValueExportView(TenantAdminRequiredMixin, View):
+    """
+    Excel export of the nominal values list: all article-colours, whatever the list's filters, with the
+    list's columns. Inactive articles (sizes) are left out.
+    """
+
+    def get(self, request):
+        colours = article_colours(request.tenant, active_only=True)
+        return export('xlsx', _('Nominal values'), nominal_header(), nominal_rows(colours),
+                      f'zadane_vrijednosti_{timezone.localdate()}')
 
 
 class NominalValueImportView(TenantAdminRequiredMixin, View):
