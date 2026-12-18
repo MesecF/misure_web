@@ -2,12 +2,12 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 10:32+0100\n"
+"POT-Creation-Date: 2026-12-17 09:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,8 +55,7 @@ msgstr "Mot de passe"
 #, python-format
 msgid "Too many failed login attempts. Try again in %(minutes)d minutes."
 msgstr ""
-"Trop de tentatives de connexion échouées. Réessayez dans %(minutes)d "
-"minutes."
+"Trop de tentatives de connexion échouées. Réessayez dans %(minutes)d minutes."
 
 #: accounts/forms.py:40
 msgid "Invalid company, username or password."
@@ -71,19 +70,20 @@ msgid "code"
 msgstr "code"
 
 #: accounts/models.py:14 catalog/models.py:15 catalog/models.py:72
-#: templates/catalog/element_import.html:26
+#: mes/models.py:25 templates/catalog/element_import.html:26
 #: templates/catalog/element_import.html:32
 msgid "name"
 msgstr "nom"
 
 #: accounts/models.py:15 catalog/models.py:16 catalog/models.py:39
-#: catalog/models.py:74
+#: catalog/models.py:74 mes/models.py:29
 msgid "active"
 msgstr "actif"
 
 #: accounts/models.py:20 accounts/models.py:54 accounts/models.py:123
 #: catalog/models.py:13 catalog/models.py:33 catalog/models.py:70
 #: catalog/models.py:98 catalog/models.py:154 measurements/models.py:42
+#: mes/models.py:24 mes/models.py:63
 msgid "tenant"
 msgstr "société"
 
@@ -138,7 +138,7 @@ msgstr ""
 "Les utilisateurs d'une société doivent avoir un rôle ; les superadmins ne "
 "doivent avoir ni société ni rôle."
 
-#: accounts/models.py:98
+#: accounts/models.py:98 mes/models.py:30 mes/models.py:70
 msgid "created at"
 msgstr "créé le"
 
@@ -181,8 +181,8 @@ msgid ""
 "\"%(record)s\" cannot be deleted because it has measured values. You can "
 "deactivate it."
 msgstr ""
-"« %(record)s » ne peut pas être supprimé car il a des valeurs mesurées. Vous"
-" pouvez le désactiver."
+"« %(record)s » ne peut pas être supprimé car il a des valeurs mesurées. Vous "
+"pouvez le désactiver."
 
 #: catalog/deletion.py:76
 #, python-format
@@ -193,15 +193,15 @@ msgstr ""
 "« %(record)s » ne peut pas être supprimé car il a des articles. Supprimez "
 "d'abord les articles."
 
-#: catalog/export.py:10
+#: catalog/export.py:12
 msgid "Yes"
 msgstr "Oui"
 
-#: catalog/export.py:10
+#: catalog/export.py:12
 msgid "No"
 msgstr "Non"
 
-#: catalog/export.py:16 templates/catalog/article_list.html:41
+#: catalog/export.py:18 templates/catalog/article_list.html:41
 #: templates/catalog/article_list.html:74
 #: templates/catalog/category_list.html:29
 #: templates/catalog/element_list.html:21
@@ -209,48 +209,49 @@ msgstr "Non"
 msgid "Active"
 msgstr "Actif"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Created by"
 msgstr "Créé par"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Created at"
 msgstr "Créé le"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Changed by"
 msgstr "Modifié par"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Changed at"
 msgstr "Modifié le"
 
-#: catalog/export.py:20 catalog/export.py:30 catalog/importers.py:158
-#: catalog/importers.py:223 templates/catalog/article_list.html:55
+#: catalog/export.py:22 catalog/export.py:32 catalog/export.py:43
+#: catalog/importers.py:158 catalog/importers.py:223
+#: templates/catalog/article_list.html:55
 #: templates/catalog/category_elements.html:22
 #: templates/catalog/category_list.html:16
 #: templates/catalog/element_list.html:32
-#: templates/catalog/nominal_copy.html:96
+#: templates/catalog/nominal_copy.html:105
 #: templates/catalog/nominal_copy_preview.html:34
 #: templates/catalog/nominal_copy_result.html:30
 #: templates/catalog/nominal_import_result.html:20
-#: templates/catalog/nominal_list.html:61
+#: templates/catalog/nominal_list.html:65
 #: templates/measurements/measurement_list.html:94
 msgid "Code"
 msgstr "Code"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
-#: templates/catalog/article_list.html:25
+#: catalog/export.py:22 catalog/export.py:43 catalog/importers.py:158
+#: measurements/export.py:13 templates/catalog/article_list.html:25
 #: templates/catalog/article_list.html:56
 #: templates/catalog/nominal_copy.html:17
-#: templates/catalog/nominal_copy.html:97
+#: templates/catalog/nominal_copy.html:106
 #: templates/catalog/nominal_copy_preview.html:16
 #: templates/catalog/nominal_copy_preview.html:35
 #: templates/catalog/nominal_copy_result.html:16
 #: templates/catalog/nominal_copy_result.html:31
 #: templates/catalog/nominal_edit.html:15
 #: templates/catalog/nominal_import_result.html:21
-#: templates/catalog/nominal_list.html:62
+#: templates/catalog/nominal_list.html:66
 #: templates/measurements/measurement_detail.html:28
 #: templates/measurements/measurement_list.html:56
 #: templates/measurements/measurement_list.html:95
@@ -258,7 +259,7 @@ msgstr "Code"
 msgid "Color"
 msgstr "Couleur"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
+#: catalog/export.py:22 catalog/importers.py:158 measurements/export.py:13
 #: templates/catalog/article_list.html:29
 #: templates/catalog/article_list.html:57
 #: templates/catalog/nominal_copy_preview.html:61
@@ -270,20 +271,20 @@ msgstr "Couleur"
 msgid "Size"
 msgstr "Taille"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:14
-#: templates/catalog/article_list.html:32
+#: catalog/export.py:22 catalog/export.py:43 catalog/importers.py:158
+#: measurements/export.py:14 templates/catalog/article_list.html:32
 #: templates/catalog/article_list.html:58
 #: templates/catalog/nominal_copy.html:18
 #: templates/catalog/nominal_copy.html:60
-#: templates/catalog/nominal_copy.html:98
+#: templates/catalog/nominal_copy.html:107
 #: templates/catalog/nominal_copy_preview.html:17
 #: templates/catalog/nominal_copy_preview.html:36
 #: templates/catalog/nominal_copy_result.html:17
 #: templates/catalog/nominal_copy_result.html:32
 #: templates/catalog/nominal_edit.html:16
 #: templates/catalog/nominal_import_result.html:22
-#: templates/catalog/nominal_list.html:17
-#: templates/catalog/nominal_list.html:63
+#: templates/catalog/nominal_list.html:21
+#: templates/catalog/nominal_list.html:67
 #: templates/measurements/measurement_detail.html:30
 #: templates/measurements/measurement_list.html:37
 #: templates/measurements/measurement_list.html:98
@@ -291,36 +292,65 @@ msgstr "Taille"
 msgid "Category"
 msgstr "Catégorie"
 
-#: catalog/export.py:20
+#: catalog/export.py:22
 msgid "Category name"
 msgstr "Nom de la catégorie"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
-#: templates/catalog/article_list.html:59 templates/measurements/entry.html:36
+#: catalog/export.py:22 catalog/importers.py:158 measurements/export.py:13
+#: templates/catalog/article_list.html:59 templates/measurements/entry.html:43
 #: templates/measurements/measurement_list.html:97
 msgid "Barcode"
 msgstr "Code-barres"
 
-#: catalog/export.py:30 catalog/importers.py:223
+#: catalog/export.py:32 catalog/importers.py:223
 #: templates/catalog/category_elements.html:23
 #: templates/catalog/category_list.html:17
 #: templates/catalog/element_list.html:33
 msgid "Name"
 msgstr "Nom"
 
-#: catalog/export.py:30 catalog/importers.py:223
+#: catalog/export.py:32 catalog/importers.py:223
 #: templates/catalog/category_elements.html:24
 #: templates/catalog/element_list.html:34
 #: templates/catalog/nominal_edit.html:35
 msgid "Unit"
 msgstr "Unité"
 
-#: catalog/export.py:30 templates/base.html:34
+#: catalog/export.py:32 templates/base.html:34
 #: templates/catalog/category_list.html:4
 #: templates/catalog/category_list.html:8
 #: templates/catalog/element_list.html:35
 msgid "Categories"
 msgstr "Catégories"
+
+#: catalog/export.py:43 templates/catalog/nominal_copy.html:108
+#: templates/catalog/nominal_list.html:68
+msgid "Sizes"
+msgstr "Tailles"
+
+#: catalog/export.py:43 catalog/views.py:373 templates/base.html:37
+#: templates/catalog/nominal_copy.html:110
+#: templates/catalog/nominal_edit.html:4 templates/catalog/nominal_edit.html:8
+#: templates/catalog/nominal_list.html:4 templates/catalog/nominal_list.html:8
+#: templates/catalog/nominal_list.html:69
+msgid "Nominal values"
+msgstr "Valeurs nominales"
+
+#: catalog/export.py:49 templates/catalog/nominal_copy.html:133
+#: templates/catalog/nominal_list.html:86
+msgid "None"
+msgstr "Aucune"
+
+#: catalog/export.py:51 templates/catalog/nominal_copy.html:135
+#: templates/catalog/nominal_list.html:88
+msgid "All sizes"
+msgstr "Toutes les tailles"
+
+#: catalog/export.py:52 templates/catalog/nominal_copy.html:138
+#: templates/catalog/nominal_list.html:91
+#, python-format
+msgid "%(count)s of %(total)s sizes"
+msgstr "%(count)s sur %(total)s tailles"
 
 #: catalog/forms.py:36
 msgid "The code cannot be changed because the category has measurements."
@@ -375,7 +405,7 @@ msgstr "Un article avec ce code-barres existe déjà."
 msgid "CSV file"
 msgstr "Fichier CSV"
 
-#: catalog/forms.py:157 catalog/views.py:380
+#: catalog/forms.py:157 catalog/views.py:393
 #, python-format
 msgid "The file is larger than %(size)d MB."
 msgstr "Le fichier dépasse %(size)d Mo."
@@ -409,7 +439,7 @@ msgstr "La catégorie « %(code)s » n'existe pas."
 msgid "Category \"%(code)s\" is inactive."
 msgstr "La catégorie « %(code)s » est inactive."
 
-#: catalog/importers.py:177 catalog/validators.py:16
+#: catalog/importers.py:177 catalog/validators.py:19
 #, python-format
 msgid "\"%(value)s\" is not a valid EAN-13 barcode."
 msgstr "« %(value)s » n'est pas un code-barres EAN-13 valide."
@@ -459,7 +489,7 @@ msgstr "couleur"
 msgid "size"
 msgstr "taille"
 
-#: catalog/models.py:38 measurements/models.py:53
+#: catalog/models.py:38 measurements/models.py:53 mes/models.py:68
 #: templates/catalog/article_import.html:26
 #: templates/catalog/article_import.html:34
 msgid "barcode"
@@ -553,8 +583,8 @@ msgid ""
 "%(column)s: \"%(value)s\" is not a number of 0 or more with at most one "
 "decimal place."
 msgstr ""
-"%(column)s : « %(value)s » n'est pas un nombre supérieur ou égal à 0 avec au"
-" plus une décimale."
+"%(column)s : « %(value)s » n'est pas un nombre supérieur ou égal à 0 avec au "
+"plus une décimale."
 
 #: catalog/nominal_import.py:149
 msgid "The file is empty."
@@ -566,49 +596,47 @@ msgstr "Le code de l'élément apparaît plusieurs fois dans le fichier."
 
 #: catalog/nominal_import.py:185
 msgid "The row has nominal values both without tension and in tension."
-msgstr ""
-"La ligne a des valeurs nominales à la fois sans tension et en tension."
+msgstr "La ligne a des valeurs nominales à la fois sans tension et en tension."
 
 #: catalog/nominal_import.py:187
 msgid "The row has no nominal values."
 msgstr "La ligne n'a pas de valeurs nominales."
 
-#: catalog/views.py:28
+#: catalog/views.py:29
 msgid ""
 "The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
 "delimited)\" or \"CSV UTF-8\" and try again."
 msgstr ""
-"Le fichier ne peut pas être lu en CSV. Enregistrez-le depuis Excel au format"
-" « CSV (séparateur : point-virgule) » ou « CSV UTF-8 » et réessayez."
+"Le fichier ne peut pas être lu en CSV. Enregistrez-le depuis Excel au format "
+"« CSV (séparateur : point-virgule) » ou « CSV UTF-8 » et réessayez."
 
-#: catalog/views.py:34
+#: catalog/views.py:35
 #, python-format
 msgid "\"%(record)s\" saved."
 msgstr "« %(record)s » enregistré."
 
-#: catalog/views.py:51
+#: catalog/views.py:52
 #, python-format
 msgid "\"%(record)s\" activated."
 msgstr "« %(record)s » activé."
 
-#: catalog/views.py:53
+#: catalog/views.py:54
 #, python-format
 msgid "\"%(record)s\" deactivated."
 msgstr "« %(record)s » désactivé."
 
-#: catalog/views.py:73
+#: catalog/views.py:74
 #, python-format
 msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
 msgstr ""
-"« %(record)s » ne peut pas être supprimé car il est utilisé dans des "
-"mesures."
+"« %(record)s » ne peut pas être supprimé car il est utilisé dans des mesures."
 
-#: catalog/views.py:76
+#: catalog/views.py:77
 #, python-format
 msgid "\"%(record)s\" deleted."
 msgstr "« %(record)s » supprimé."
 
-#: catalog/views.py:155 templates/base.html:35
+#: catalog/views.py:156 templates/base.html:35
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
@@ -617,35 +645,35 @@ msgstr "« %(record)s » supprimé."
 msgid "Elements"
 msgstr "Éléments"
 
-#: catalog/views.py:217
+#: catalog/views.py:218
 #, python-format
 msgid "\"%(element)s\" added."
 msgstr "« %(element)s » ajouté."
 
-#: catalog/views.py:239
+#: catalog/views.py:240
 #, python-format
 msgid "\"%(element)s\" saved."
 msgstr "« %(element)s » enregistré."
 
-#: catalog/views.py:251
+#: catalog/views.py:252
 #, python-format
 msgid "\"%(element)s\" removed from the category."
 msgstr "« %(element)s » retiré de la catégorie."
 
-#: catalog/views.py:307 templates/base.html:36
+#: catalog/views.py:308 templates/base.html:36
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Articles"
 
-#: catalog/views.py:376 templates/catalog/nominal_list.html:31
+#: catalog/views.py:389 templates/catalog/nominal_list.html:35
 msgid "Select at least one article-colour."
 msgstr "Sélectionnez au moins un article-couleur."
 
-#: catalog/views.py:378
+#: catalog/views.py:391
 msgid "Choose the file to import."
 msgstr "Choisissez le fichier à importer."
 
-#: catalog/views.py:410
+#: catalog/views.py:423
 #, python-format
 msgid ""
 "Nominal values of %(article)s saved: %(created)d new, %(changed)d changed, "
@@ -654,20 +682,20 @@ msgstr ""
 "Valeurs nominales de %(article)s enregistrées : %(created)d nouvelles, "
 "%(changed)d modifiées, %(deleted)d supprimées."
 
-#: catalog/views.py:414
+#: catalog/views.py:427
 #, python-format
 msgid "Nominal values of %(article)s were not changed."
 msgstr "Les valeurs nominales de %(article)s n'ont pas été modifiées."
 
-#: catalog/views.py:541 templates/catalog/nominal_copy.html:29
+#: catalog/views.py:554 templates/catalog/nominal_copy.html:29
 msgid "Select at least one element."
 msgstr "Sélectionnez au moins un élément."
 
-#: catalog/views.py:543 templates/catalog/nominal_copy.html:28
+#: catalog/views.py:556 templates/catalog/nominal_copy.html:28
 msgid "Select at least one article-colour to copy to."
 msgstr "Sélectionnez au moins un article-couleur dans lequel copier."
 
-#: catalog/views.py:565
+#: catalog/views.py:578
 msgid ""
 "The nominal values changed after the preview was shown. Check the preview "
 "again; nothing was copied."
@@ -675,82 +703,82 @@ msgstr ""
 "Les valeurs nominales ont changé après l'affichage de l'aperçu. Vérifiez de "
 "nouveau l'aperçu ; rien n'a été copié."
 
-#: catalog/views.py:569
+#: catalog/views.py:582
 msgid "Confirm that the existing nominal values will be overwritten."
 msgstr "Confirmez que les valeurs nominales existantes seront écrasées."
 
-#: config/settings.py:124
+#: config/settings.py:125
 msgid "English"
 msgstr "Anglais"
 
-#: config/settings.py:125
+#: config/settings.py:126
 msgid "Croatian"
 msgstr "Croate"
 
-#: config/settings.py:126
+#: config/settings.py:127
 msgid "Italian"
 msgstr "Italien"
 
-#: config/settings.py:127
+#: config/settings.py:128
 msgid "French"
 msgstr "Français"
 
-#: config/settings.py:128
+#: config/settings.py:129
 msgid "Arabic"
 msgstr "Arabe"
 
-#: measurements/entry.py:26
+#: measurements/entry.py:37
 msgid "Enter the employee number."
 msgstr "Saisissez le matricule."
 
-#: measurements/entry.py:29
+#: measurements/entry.py:40
 msgid "The employee number must be a positive whole number."
 msgstr "Le matricule doit être un nombre entier positif."
 
-#: measurements/entry.py:37
-msgid "Scan the article barcode."
-msgstr "Scannez le code-barres de l'article."
-
-#: measurements/entry.py:40
-#, python-format
-msgid "No article with barcode %(barcode)s."
-msgstr "Aucun article avec le code-barres %(barcode)s."
-
-#: measurements/entry.py
+#: measurements/entry.py:62 measurements/entry.py:69 measurements/entry.py:77
 #, python-format
 msgid "%(code)s is not a valid EPC code."
 msgstr "%(code)s n'est pas un code EPC valide."
 
-#: measurements/entry.py
+#: measurements/entry.py:66
 #, python-format
 msgid "EPC code %(code)s is not supported (only SGTIN-96)."
 msgstr "Le code EPC %(code)s n'est pas pris en charge (SGTIN-96 uniquement)."
 
-#: measurements/entry.py
+#: measurements/entry.py:79
 #, python-format
 msgid "EPC code %(code)s does not contain an EAN-13 barcode."
 msgstr "Le code EPC %(code)s ne contient pas de code-barres EAN-13."
 
-#: measurements/entry.py:42
+#: measurements/entry.py:88
+msgid "Scan the article barcode."
+msgstr "Scannez le code-barres de l'article."
+
+#: measurements/entry.py:96
+#, python-format
+msgid "No article with barcode %(barcode)s."
+msgstr "Aucun article avec le code-barres %(barcode)s."
+
+#: measurements/entry.py:98
 #, python-format
 msgid "Article %(article)s is inactive."
 msgstr "L'article %(article)s est inactif."
 
-#: measurements/entry.py:44
+#: measurements/entry.py:100
 #, python-format
 msgid "Category %(category)s is inactive."
 msgstr "La catégorie %(category)s est inactive."
 
-#: measurements/entry.py:59
+#: measurements/entry.py:115
 msgid "Enter a number of 0 or more with at most one decimal place."
 msgstr "Saisissez un nombre supérieur ou égal à 0 avec au plus une décimale."
 
-#: measurements/entry.py:68
+#: measurements/entry.py:124
 #, python-format
 msgid "The note can have at most %(max)d characters."
 msgstr "La note peut comporter au plus %(max)d caractères."
 
-#: measurements/entry.py:108
+#: measurements/entry.py:164
 msgid "Enter at least one value."
 msgstr "Saisissez au moins une valeur."
 
@@ -758,7 +786,7 @@ msgstr "Saisissez au moins une valeur."
 msgid "Measured at"
 msgstr "Date de mesure"
 
-#: measurements/export.py:13 templates/measurements/entry.html:31
+#: measurements/export.py:13 templates/measurements/entry.html:38
 #: templates/measurements/measurement_detail.html:39
 #: templates/measurements/measurement_detail.html:74
 #: templates/measurements/measurement_list.html:52
@@ -782,14 +810,13 @@ msgstr "Hors tolérance"
 msgid "Note"
 msgstr "Note"
 
-#: measurements/export.py:16 measurements/models.py:60
+#: measurements/export.py:16 measurements/models.py:60 mes/models.py:69
 #: templates/measurements/measurement_detail.html:69
 #: templates/measurements/measurement_detail.html:77
 msgid "MES reference"
 msgstr "Référence MES"
 
-#: measurements/export.py:16
-#: templates/measurements/measurement_detail.html:111
+#: measurements/export.py:16 templates/measurements/measurement_detail.html:111
 msgid "Entered by"
 msgstr "Saisi par"
 
@@ -801,8 +828,7 @@ msgstr "Corrigé par"
 msgid "Edited at"
 msgstr "Corrigé le"
 
-#: measurements/export.py:18
-#: templates/measurements/measurement_detail.html:116
+#: measurements/export.py:18 templates/measurements/measurement_detail.html:116
 msgid "Deleted by"
 msgstr "Supprimé par"
 
@@ -816,7 +842,7 @@ msgstr "Supprimé le"
 msgid "Measurements"
 msgstr "Mesures"
 
-#: measurements/models.py:47
+#: measurements/models.py:47 mes/models.py:67
 msgid "employee number"
 msgstr "matricule"
 
@@ -876,25 +902,99 @@ msgstr "valeur mesurée"
 msgid "measurement values"
 msgstr "valeurs mesurées"
 
-#: measurements/views.py:129
-#, python-format
+#: measurements/views.py:51
 msgid ""
-"An export can cover at most %(days)d days. Choose a shorter date range."
+"This measurement window is no longer valid. Close it and start the "
+"measurement again."
+msgstr ""
+"Cette fenêtre de mesure n'est plus valide. Fermez-la et relancez la mesure."
+
+#: measurements/views.py:151
+#, python-format
+msgid "An export can cover at most %(days)d days. Choose a shorter date range."
 msgstr ""
 "Un export peut couvrir au maximum %(days)d jours. Choisissez une période "
 "plus courte."
 
-#: measurements/views.py:171
+#: measurements/views.py:193
 msgid "Measurement corrected."
 msgstr "Mesure corrigée."
 
-#: measurements/views.py:219
+#: measurements/views.py:241
 msgid "Measurement deleted."
 msgstr "Mesure supprimée."
 
-#: measurements/views.py:231
+#: measurements/views.py:253
 msgid "Measurement restored."
 msgstr "Mesure restaurée."
+
+#: mes/admin.py:29
+#, python-format
+msgid "New API key: %(key)s. Copy it now: it is not shown again."
+msgstr ""
+"Nouvelle clé API : %(key)s. Copiez-la maintenant : elle ne sera plus "
+"affichée."
+
+#: mes/apps.py:8
+msgid "MES launch"
+msgstr "Lancement depuis le MES"
+
+#: mes/models.py:25
+msgid "Who uses the key, e.g. the MES application."
+msgstr "Qui utilise la clé, par ex. l'application MES."
+
+#: mes/models.py:26
+msgid "prefix"
+msgstr "préfixe"
+
+#: mes/models.py:27
+msgid "Start of the key, to recognise it."
+msgstr "Début de la clé, pour la reconnaître."
+
+#: mes/models.py:31
+msgid "last used at"
+msgstr "dernière utilisation"
+
+#: mes/models.py:36 mes/models.py:65
+msgid "API key"
+msgstr "clé API"
+
+#: mes/models.py:37
+msgid "API keys"
+msgstr "clés API"
+
+#: mes/models.py:71
+msgid "expires at"
+msgstr "expire le"
+
+#: mes/models.py:72
+msgid "used at"
+msgstr "utilisé le"
+
+#: mes/models.py:77
+msgid "launch link"
+msgstr "lien de lancement"
+
+#: mes/models.py:78
+msgid "launch links"
+msgstr "liens de lancement"
+
+#: mes/views.py:52
+msgid "Invalid API key."
+msgstr "Clé API non valide."
+
+#: mes/views.py:58
+msgid "The request is not valid JSON."
+msgstr "La requête n'est pas un JSON valide."
+
+#: mes/views.py:66
+#, python-format
+msgid "The MES reference can have at most %(max)d characters."
+msgstr "La référence MES peut comporter au plus %(max)d caractères."
+
+#: mes/views.py:72
+msgid "The company has no active \"user\" account."
+msgstr "La société n'a pas de compte « utilisateur » actif."
 
 #: templates/403.html:4 templates/403.html:7
 msgid "Access denied"
@@ -934,20 +1034,13 @@ msgid "Menu"
 msgstr "Menu"
 
 #: templates/base.html:27 templates/measurements/entry.html:4
-#: templates/measurements/entry.html:8
+#: templates/measurements/entry.html:8 templates/mes/launch_invalid.html:4
 msgid "New measurement"
 msgstr "Nouvelle mesure"
 
 #: templates/base.html:32
 msgid "Administration"
 msgstr "Administration"
-
-#: templates/base.html:37 templates/catalog/nominal_copy.html:101
-#: templates/catalog/nominal_edit.html:4 templates/catalog/nominal_edit.html:8
-#: templates/catalog/nominal_list.html:4 templates/catalog/nominal_list.html:8
-#: templates/catalog/nominal_list.html:65
-msgid "Nominal values"
-msgstr "Valeurs nominales"
 
 #: templates/base.html:41 templates/help/help.html:4
 #: templates/partials/help_link.html:3
@@ -958,7 +1051,7 @@ msgstr "Aide"
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: templates/base.html:65
+#: templates/base.html:65 templates/mes/launch_invalid.html:10
 msgid "Close"
 msgstr "Fermer"
 
@@ -967,7 +1060,7 @@ msgid "Edit article"
 msgstr "Modifier l'article"
 
 #: templates/catalog/article_form.html:4 templates/catalog/article_form.html:9
-#: templates/catalog/article_list.html:13 templates/measurements/entry.html:16
+#: templates/catalog/article_list.html:13 templates/measurements/entry.html:21
 msgid "New article"
 msgstr "Nouvel article"
 
@@ -975,14 +1068,14 @@ msgstr "Nouvel article"
 #: templates/catalog/category_elements.html:36
 #: templates/catalog/category_form.html:15
 #: templates/catalog/element_form.html:15
-#: templates/catalog/nominal_edit.html:79 templates/measurements/entry.html:70
+#: templates/catalog/nominal_edit.html:79 templates/measurements/entry.html:78
 msgid "Save"
 msgstr "Enregistrer"
 
 #: templates/catalog/article_form.html:16
 #: templates/catalog/category_form.html:16
 #: templates/catalog/element_form.html:16
-#: templates/catalog/nominal_copy.html:164
+#: templates/catalog/nominal_copy.html:87
 #: templates/catalog/nominal_edit.html:80
 msgid "Cancel"
 msgstr "Annuler"
@@ -994,7 +1087,7 @@ msgstr "Importer des articles"
 
 #: templates/catalog/article_import.html:18
 #: templates/catalog/element_import.html:18
-#: templates/catalog/nominal_list.html:44
+#: templates/catalog/nominal_list.html:48
 msgid "Import"
 msgstr "Importer"
 
@@ -1060,6 +1153,7 @@ msgstr "Exemple"
 
 #: templates/catalog/article_list.html:10
 #: templates/catalog/element_list.html:10
+#: templates/catalog/nominal_list.html:11
 #: templates/measurements/measurement_list.html:19
 msgid "Export to Excel"
 msgstr "Exporter vers Excel"
@@ -1083,14 +1177,14 @@ msgstr "Rechercher par code ou code-barres"
 #: templates/catalog/article_list.html:47
 #: templates/catalog/nominal_copy.html:57
 #: templates/catalog/nominal_copy.html:69
-#: templates/catalog/nominal_list.html:14
-#: templates/catalog/nominal_list.html:25
+#: templates/catalog/nominal_list.html:18
+#: templates/catalog/nominal_list.html:29
 msgid "Search"
 msgstr "Rechercher"
 
 #: templates/catalog/article_list.html:33
 #: templates/catalog/nominal_copy.html:61
-#: templates/catalog/nominal_list.html:18
+#: templates/catalog/nominal_list.html:22
 #: templates/measurements/measurement_list.html:39
 msgid "All categories"
 msgstr "Toutes les catégories"
@@ -1122,7 +1216,7 @@ msgstr "Tous"
 #: templates/catalog/article_list.html:80
 #: templates/catalog/category_list.html:36
 #: templates/catalog/element_list.html:61
-#: templates/catalog/nominal_list.html:93
+#: templates/catalog/nominal_list.html:97
 #: templates/measurements/measurement_list.html:112
 msgid "Edit"
 msgstr "Modifier"
@@ -1135,36 +1229,36 @@ msgstr ""
 "irréversible."
 
 #: templates/catalog/article_list.html:91
-#: templates/catalog/nominal_copy.html:135
-#: templates/catalog/nominal_list.html:104
+#: templates/catalog/nominal_copy.html:144
+#: templates/catalog/nominal_list.html:108
 msgid "No articles found."
 msgstr "Aucun article trouvé."
 
 #: templates/catalog/article_list.html:98
-#: templates/catalog/nominal_copy.html:143
-#: templates/catalog/nominal_list.html:112
+#: templates/catalog/nominal_copy.html:152
+#: templates/catalog/nominal_list.html:116
 #: templates/measurements/measurement_list.html:142
 msgid "Pages"
 msgstr "Pages"
 
 #: templates/catalog/article_list.html:100
-#: templates/catalog/nominal_copy.html:145
-#: templates/catalog/nominal_list.html:114
+#: templates/catalog/nominal_copy.html:154
+#: templates/catalog/nominal_list.html:118
 #: templates/measurements/measurement_list.html:145
 #, python-format
 msgid "%(start)s–%(end)s of %(total)s"
 msgstr "%(start)s–%(end)s sur %(total)s"
 
 #: templates/catalog/article_list.html:104
-#: templates/catalog/nominal_copy.html:149
-#: templates/catalog/nominal_list.html:118
+#: templates/catalog/nominal_copy.html:158
+#: templates/catalog/nominal_list.html:122
 #: templates/measurements/measurement_list.html:151
 msgid "Previous"
 msgstr "Précédente"
 
 #: templates/catalog/article_list.html:108
-#: templates/catalog/nominal_copy.html:153
-#: templates/catalog/nominal_list.html:122
+#: templates/catalog/nominal_copy.html:162
+#: templates/catalog/nominal_list.html:126
 #: templates/measurements/measurement_list.html:155
 msgid "Next"
 msgstr "Suivante"
@@ -1189,7 +1283,7 @@ msgid "Remove %(element)s from this category?"
 msgstr "Retirer %(element)s de cette catégorie ?"
 
 #: templates/catalog/category_elements.html:50
-#: templates/catalog/nominal_copy.html:81
+#: templates/catalog/nominal_copy.html:90
 msgid "Remove"
 msgstr "Retirer"
 
@@ -1311,7 +1405,7 @@ msgstr "Copie des valeurs nominales"
 
 #: templates/catalog/nominal_copy.html:9
 #: templates/catalog/nominal_copy_result.html:9
-#: templates/measurements/entry.html:67
+#: templates/measurements/entry.html:75
 msgid "Back"
 msgstr "Retour"
 
@@ -1326,7 +1420,7 @@ msgid "Sizes with nominal values"
 msgstr "Tailles avec valeurs nominales"
 
 #: templates/catalog/nominal_copy.html:25
-#: templates/catalog/nominal_list.html:99
+#: templates/catalog/nominal_list.html:103
 msgid "The article-colour has no nominal values to copy."
 msgstr "L'article-couleur n'a pas de valeurs nominales à copier."
 
@@ -1339,7 +1433,7 @@ msgid "Article-colours to copy to"
 msgstr "Articles-couleurs de destination"
 
 #: templates/catalog/nominal_copy.html:57
-#: templates/catalog/nominal_list.html:14
+#: templates/catalog/nominal_list.html:18
 msgid "Search by code"
 msgstr "Rechercher par code"
 
@@ -1348,63 +1442,42 @@ msgstr "Rechercher par code"
 msgid "Select all other colours of %(code)s"
 msgstr "Sélectionner toutes les autres couleurs de %(code)s"
 
-#: templates/catalog/nominal_copy.html:79
+#: templates/catalog/nominal_copy.html:80
 msgid "Selected"
 msgstr "Sélectionnés"
 
-#: templates/catalog/nominal_copy.html:80
+#: templates/catalog/nominal_copy.html:81
 msgid "Clear selection"
 msgstr "Effacer la sélection"
 
-#: templates/catalog/nominal_copy.html:94
-#: templates/catalog/nominal_list.html:59
-msgid "Select all on this page"
-msgstr "Tout sélectionner sur cette page"
-
-#: templates/catalog/nominal_copy.html:99
-#: templates/catalog/nominal_list.html:64
-msgid "Sizes"
-msgstr "Tailles"
-
-#: templates/catalog/nominal_copy.html:100
-msgid "Sizes that have nominal values in the source article-colour"
-msgstr "Tailles qui ont des valeurs nominales dans l'article-couleur source"
-
-#: templates/catalog/nominal_copy.html:100
-msgid "Common sizes"
-msgstr "Tailles communes"
-
-#: templates/catalog/nominal_copy.html:111
-msgid "No common sizes"
-msgstr "Aucune taille commune"
-
-#: templates/catalog/nominal_copy.html:124
-#: templates/catalog/nominal_list.html:82
-msgid "None"
-msgstr "Aucune"
-
-#: templates/catalog/nominal_copy.html:126
-#: templates/catalog/nominal_list.html:84
-msgid "All sizes"
-msgstr "Toutes les tailles"
-
-#: templates/catalog/nominal_copy.html:129
-#: templates/catalog/nominal_list.html:87
-#, python-format
-msgid "%(count)s of %(total)s sizes"
-msgstr "%(count)s sur %(total)s tailles"
-
-#: templates/catalog/nominal_copy.html:162
-msgid "Preview the copy"
-msgstr "Aperçu de la copie"
-
-#: templates/catalog/nominal_copy.html:166
+#: templates/catalog/nominal_copy.html:84
 msgid ""
 "Nothing is saved yet: the preview shows what will be copied and which "
 "existing values would change."
 msgstr ""
 "Rien n'est encore enregistré : l'aperçu montre ce qui sera copié et quelles "
 "valeurs existantes changeraient."
+
+#: templates/catalog/nominal_copy.html:85
+msgid "Preview the copy"
+msgstr "Aperçu de la copie"
+
+#: templates/catalog/nominal_copy.html:103
+#: templates/catalog/nominal_list.html:63
+msgid "Select all on this page"
+msgstr "Tout sélectionner sur cette page"
+
+#: templates/catalog/nominal_copy.html:109
+msgid "Sizes that have nominal values in the source article-colour"
+msgstr "Tailles qui ont des valeurs nominales dans l'article-couleur source"
+
+#: templates/catalog/nominal_copy.html:109
+msgid "Common sizes"
+msgstr "Tailles communes"
+
+#: templates/catalog/nominal_copy.html:120
+msgid "No common sizes"
+msgstr "Aucune taille commune"
 
 #: templates/catalog/nominal_copy_preview.html:8
 msgid "Copy nominal values: preview"
@@ -1494,8 +1567,7 @@ msgstr ""
 msgid "I confirm that %(counter)s existing nominal value will be overwritten."
 msgid_plural ""
 "I confirm that %(counter)s existing nominal values will be overwritten."
-msgstr[0] ""
-"Je confirme que %(counter)s valeur nominale existante sera écrasée."
+msgstr[0] "Je confirme que %(counter)s valeur nominale existante sera écrasée."
 msgstr[1] ""
 "Je confirme que %(counter)s valeurs nominales existantes seront écrasées."
 
@@ -1586,8 +1658,8 @@ msgstr "Tolérances différentes"
 #: templates/catalog/nominal_edit.html:77
 msgid ""
 "The tolerance applies to all sizes of the element; an empty tolerance is 0. "
-"An empty nominal value means the size has none: emptying a field deletes the"
-" saved value."
+"An empty nominal value means the size has none: emptying a field deletes the "
+"saved value."
 msgstr ""
 "La tolérance s'applique à toutes les tailles de l'élément ; une tolérance "
 "vide vaut 0. Une valeur nominale vide signifie que la taille n'en a pas : "
@@ -1609,7 +1681,7 @@ msgid "Import of nominal values"
 msgstr "Importation des valeurs nominales"
 
 #: templates/catalog/nominal_import_result.html:11
-#: templates/catalog/nominal_list.html:41
+#: templates/catalog/nominal_list.html:45
 msgid "File"
 msgstr "Fichier"
 
@@ -1634,7 +1706,15 @@ msgstr "Tailles de l'article absentes du fichier"
 msgid "Elements of the category that are not in the file"
 msgstr "Éléments de la catégorie absents du fichier"
 
-#: templates/catalog/nominal_list.html:30
+#: templates/catalog/nominal_list.html:11
+msgid ""
+"All article-colours, regardless of the search and category filter; inactive "
+"articles are left out."
+msgstr ""
+"Tous les articles-couleurs, quels que soient la recherche et le filtre de "
+"catégorie ; les articles inactifs sont exclus."
+
+#: templates/catalog/nominal_list.html:34
 msgid ""
 "Import the file into the selected article-colours? Existing nominal values "
 "of the elements in the file are overwritten."
@@ -1642,21 +1722,16 @@ msgstr ""
 "Importer le fichier dans les articles-couleurs sélectionnés ? Les valeurs "
 "nominales existantes des éléments du fichier sont remplacées."
 
-#: templates/catalog/nominal_list.html:36
+#: templates/catalog/nominal_list.html:40
 msgid "Import nominal values into the selected article-colours"
-msgstr ""
-"Importer les valeurs nominales dans les articles-couleurs sélectionnés"
+msgstr "Importer les valeurs nominales dans les articles-couleurs sélectionnés"
 
-#: templates/catalog/nominal_list.html:11
-msgid "All article-colours, regardless of the search and category filter; inactive articles are left out."
-msgstr "Tous les articles-couleurs, quels que soient la recherche et le filtre de catégorie ; les articles inactifs sont exclus."
-
-#: templates/catalog/nominal_list.html:48
+#: templates/catalog/nominal_list.html:52
 msgid ""
 "Excel (.xlsx, first sheet only) or CSV (semicolons). Row 1 is the header; "
 "column D = element code, G = tolerance minus, H = tolerance plus, from "
-"column K on the nominal values per size, the size written in the header. The"
-" sizes are listed twice (without tension, in tension); an element may have "
+"column K on the nominal values per size, the size written in the header. The "
+"sizes are listed twice (without tension, in tension); an element may have "
 "values in one set only."
 msgstr ""
 "Excel (.xlsx, première feuille uniquement) ou CSV (points-virgules). La "
@@ -1666,12 +1741,12 @@ msgstr ""
 "fois (sans tension, en tension) ; un élément ne peut avoir de valeurs que "
 "dans un seul groupe."
 
-#: templates/catalog/nominal_list.html:96
+#: templates/catalog/nominal_list.html:100
 msgid "Copy the nominal values to other article-colours"
 msgstr "Copier les valeurs nominales vers d'autres articles-couleurs"
 
-#: templates/catalog/nominal_list.html:96
-#: templates/catalog/nominal_list.html:99
+#: templates/catalog/nominal_list.html:100
+#: templates/catalog/nominal_list.html:103
 msgid "Copy…"
 msgstr "Copier…"
 
@@ -1693,42 +1768,45 @@ msgid "Logged in as %(username)s."
 msgstr "Connecté en tant que %(username)s."
 
 #: templates/measurements/entry.html:13
+msgid "Measurement from the MES"
+msgstr "Mesure depuis le MES"
+
+#: templates/measurements/entry.html:17
 #: templates/measurements/measurement_detail.html:17
 #: templates/measurements/measurement_list.html:17
 msgid "Show element names"
 msgstr "Afficher les noms des éléments"
 
-#: templates/measurements/entry.html:19
+#: templates/measurements/entry.html:24
 msgid "Change employee"
 msgstr "Changer d'opérateur"
 
-#: templates/measurements/entry.html:46
+#: templates/measurements/entry.html:54
 msgid "Server error: the measurement was NOT saved. Please save again."
 msgstr ""
-"Erreur du serveur : la mesure n'a PAS été enregistrée. Enregistrez à "
-"nouveau."
+"Erreur du serveur : la mesure n'a PAS été enregistrée. Enregistrez à nouveau."
 
-#: templates/measurements/entry.html:47
+#: templates/measurements/entry.html:55
 msgid ""
 "The page is out of date: the measurement was NOT saved. Note the values, "
 "refresh the page (F5) and enter them again."
 msgstr ""
-"La page est obsolète : la mesure n'a PAS été enregistrée. Notez les valeurs,"
-" actualisez la page (F5) et saisissez-les à nouveau."
+"La page est obsolète : la mesure n'a PAS été enregistrée. Notez les valeurs, "
+"actualisez la page (F5) et saisissez-les à nouveau."
 
-#: templates/measurements/entry.html:48
+#: templates/measurements/entry.html:56
 msgid ""
 "No connection to the server: the measurement was NOT saved. Check the "
 "connection and save again."
 msgstr ""
-"Pas de connexion au serveur : la mesure n'a PAS été enregistrée. Vérifiez la"
-" connexion et enregistrez à nouveau."
+"Pas de connexion au serveur : la mesure n'a PAS été enregistrée. Vérifiez la "
+"connexion et enregistrez à nouveau."
 
-#: templates/measurements/entry.html:49
+#: templates/measurements/entry.html:57
 msgid "Server error: the article could not be loaded. Please try again."
 msgstr "Erreur du serveur : impossible de charger l'article. Réessayez."
 
-#: templates/measurements/entry.html:50
+#: templates/measurements/entry.html:58
 msgid ""
 "No connection to the server: the article could not be loaded. Check the "
 "connection and try again."
@@ -1736,11 +1814,11 @@ msgstr ""
 "Pas de connexion au serveur : impossible de charger l'article. Vérifiez la "
 "connexion et réessayez."
 
-#: templates/measurements/entry.html:59
+#: templates/measurements/entry.html:67
 msgid "Save measurement?"
 msgstr "Enregistrer la mesure ?"
 
-#: templates/measurements/entry.html:63
+#: templates/measurements/entry.html:71
 msgid "No values entered."
 msgstr "Aucune valeur saisie."
 
@@ -1868,6 +1946,18 @@ msgstr "Heure"
 #: templates/measurements/partials/article_panel.html:97
 msgid "No measurements yet today."
 msgstr "Aucune mesure aujourd'hui."
+
+#: templates/mes/launch_invalid.html:8
+msgid ""
+"This link has expired or has already been used. Close this window and start "
+"the measurement again."
+msgstr ""
+"Ce lien a expiré ou a déjà été utilisé. Fermez cette fenêtre et relancez la "
+"mesure."
+
+#: templates/mes/launch_saved.html:4
+msgid "Saved."
+msgstr "Enregistré."
 
 #: templates/partials/audit_info.html:4
 #, python-format

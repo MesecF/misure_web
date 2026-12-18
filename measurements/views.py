@@ -13,6 +13,7 @@ from django.views import View
 
 from accounts.mixins import TenantAdminRequiredMixin, TenantRequiredMixin
 from catalog.models import Category, CategoryElement
+from mes.session import allow_opener, current_launch, end_launch
 
 from .entry import (EntryForm, correction_tolerances, elements_for, find_article, parse_employee_number, save_measurement,
                     todays_measurements, tolerances_for, update_measurement)
@@ -31,12 +32,28 @@ class MeasurementEntryView(TenantRequiredMixin, View):
     """
 
     def get(self, request):
+        # Opened from the MES (mes/views.py): employee and article filled in and locked
+        launch = current_launch(request, request.GET.get('launch'))
+        if launch:
+            return allow_opener(render(request, 'measurements/entry.html', {
+                'employee_number': launch['employee_number'],
+                'launch': launch,
+            }))
         return render(request, 'measurements/entry.html', {
             'employee_number': request.session.get(SESSION_EMPLOYEE_NUMBER, ''),
         })
 
     def post(self, request):
-        employee_number, article, error, error_field = self.check_employee_and_article(request, request.POST)
+        launch_id = request.POST.get('launch')
+        launch = current_launch(request, launch_id)
+        if launch_id and not launch:
+            # Saved already, or another launch started in this browser since the page was opened
+            return self.render_panel(request, error=_('This measurement window is no longer valid. Close it and '
+                                                      'start the measurement again.'))
+        # In launch mode the employee and article are those of the launch, whatever the page sent
+        data = ({'employee_number': str(launch['employee_number']), 'barcode': launch['barcode']} if launch
+                else request.POST)
+        employee_number, article, error, error_field = self.check_employee_and_article(request, data)
         if error:
             return self.render_panel(request, error=error, error_field=error_field)
         elements = elements_for(article)
@@ -45,6 +62,11 @@ class MeasurementEntryView(TenantRequiredMixin, View):
         form = EntryForm.from_post(elements, request.POST, tolerances)
         if not form.is_valid:
             return self.render_panel(request, article=article, form=form)
+        if launch:
+            # One measurement per launch: the window tells the MES and closes (measurement_entry.js)
+            save_measurement(article, employee_number, form, request.user, mes_reference=launch['mes_reference'])
+            end_launch(request)
+            return render(request, 'mes/launch_saved.html', {'mes_reference': launch['mes_reference']})
         measurement = save_measurement(article, employee_number, form, request.user)
         # A new measurement starts right away for the same article and employee
         return self.render_panel(request, article=article, form=EntryForm(elements, tolerances=tolerances),

@@ -44,9 +44,8 @@ ar "القيمة الاسمية", "السماحية".
 format), entry (nominal value and tolerance, colours, one decimal, note and F4), list (filter and
 column "out of tolerance", colours, note, first-column button), export (columns, xlsx colours),
 correction, article filters. "?" links on the nominal value pages lead to `#nominal`.
-Still open in phase 6: regenerating `deploy/sql/02_schema.sql`.
+`deploy/sql/02_schema.sql` regenerated on 2026-12-17 (with the MES launch tables).
 **2026-11-19: deployed to production as misure:1.4** (together with the note / MES reference).
-Not done yet: `deploy/sql/02_schema.sql` must be regenerated (pg_dump of a freshly migrated database).
 **2026-12-15: Excel export of the list built, awaiting the user's test** (see below).
 Last updated: 2026-12-15.
 
@@ -254,7 +253,7 @@ None.
 5. ~~Colouring in the confirm dialog, today's measurements and measurement details; admin
    correction.~~ Done, awaiting test.
 6. Deletion rules in `catalog/deletion.py`, translations (en/hr/it/fr/ar), help pages, tests,
-   regenerate `deploy/sql/02_schema.sql`.
+   regenerate `deploy/sql/02_schema.sql` (done 2026-12-17).
 7. ~~Deploy as a new image version (see README "Production").~~ **Done 2026-11-19: misure:1.4 is in
    production** (migrations catalog 0009, measurements 0005 and 0006 applied by the container on start;
    the user skipped the DB backup). Rolling back to 1.3 needs `migrate measurements 0004` and

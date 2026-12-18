@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'accounts',
     'catalog',
     'measurements',
+    'mes',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

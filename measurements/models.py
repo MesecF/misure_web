@@ -56,7 +56,7 @@ class Measurement(AuditModel):
 
     # Typed by the employee when measuring; empty when there is none
     note = models.CharField(_('note'), max_length=200, blank=True, default='')
-    # For measurements entered automatically from the MES; not filled yet (docs/TODO-mes-launch.md)
+    # For measurements opened from the MES (mes/views.py, e.g. the EPC of the item); empty otherwise
     mes_reference = models.CharField(_('MES reference'), max_length=100, blank=True, default='')
 
     deleted_at = models.DateTimeField(_('deleted at'), null=True, blank=True)

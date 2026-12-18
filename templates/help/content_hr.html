@@ -89,6 +89,16 @@
           <tr><td><strong>Prikaži nazive elemenata</strong></td><td>uz polja prikazuje nazive elemenata umjesto šifri; odabir se pamti u pregledniku</td></tr>
         </tbody>
       </table>
+      <h3 class="h6 mt-3" id="entry-mes">Mjerenje iz MES-a</h3>
+      <p>Ako je proizvodni sustav (MES) vaše tvrtke povezan s Misureom, mjerenje se može pokrenuti iz MES-a. On otvara Misure u novom prozoru, već prijavljen; ne morate se prijaviti ni ništa upisivati.</p>
+      <ul>
+        <li>Prozor ima oznaku <span class="badge text-bg-primary">Mjerenje iz MES-a</span>. <strong>Matični broj</strong> i <strong>artikl</strong> dolaze iz MES-a i ne mogu se mijenjati; <strong>Novi artikl</strong>, <strong>Promijeni radnika</strong>, <kbd>F2</kbd> i <kbd>F3</kbd> nisu dostupni. Upišite vrijednosti i spremite kao i inače.</li>
+        <li><strong>Jedno mjerenje po prozoru:</strong> nakon spremanja pojavljuje se poruka <strong>Spremljeno.</strong>, MES dobiva obavijest da je mjerenje gotovo, a prozor se sam zatvara nakon 2 sekunde. Nastavite u MES-u.</li>
+        <li>Mjerenje pamti <strong>MES referencu</strong> (npr. EPC kod komada), koja se vidi u detaljima mjerenja i u izvozu.</li>
+        <li><strong>Ovaj link je istekao ili je već iskorišten…</strong> — prozor je otvoren više od 2 minute nakon što ga je MES pripremio, ili je otvoren drugi put. Zatvorite ga i ponovno pokrenite mjerenje iz MES-a.</li>
+        <li><strong>Ovaj prozor mjerenja više ne vrijedi…</strong> — mjerenje iz ovog prozora je već spremljeno ili je u međuvremenu u ovom pregledniku pokrenuto drugo mjerenje iz MES-a. Zatvorite prozor i ponovno pokrenite mjerenje iz MES-a.</li>
+        <li>Ako se prozor uopće ne otvori, preglednik vjerojatno blokira skočne prozore: dopustite ih za stranicu MES-a.</li>
+      </ul>
       <h3 class="h6 mt-3">Poruke</h3>
       <ul>
         <li><strong>Ne postoji artikl s barkodom …</strong> — artikl nije u šifrarniku. Javite administratoru.</li>

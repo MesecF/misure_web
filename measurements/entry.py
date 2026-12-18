@@ -173,8 +173,11 @@ class EntryForm:
         return [(e, self.raw.get(e.pk, ''), self.errors.get(e.pk), self.tolerances.get(e.pk)) for e in self.elements]
 
 
-def save_measurement(article, employee_number, form, user):
-    """Saves the measurement; each value keeps the nominal value and tolerance it was entered against."""
+def save_measurement(article, employee_number, form, user, mes_reference=''):
+    """
+    Saves the measurement; each value keeps the nominal value and tolerance it was entered against.
+    mes_reference is filled only for a measurement opened from the MES (mes/views.py).
+    """
     with transaction.atomic():
         measurement = Measurement(
             tenant=article.tenant,
@@ -183,6 +186,7 @@ def save_measurement(article, employee_number, form, user):
             measured_at=timezone.now(),
             created_by=user,
             note=form.note,
+            mes_reference=mes_reference,
         )
         measurement.copy_article_data()
         measurement.save()

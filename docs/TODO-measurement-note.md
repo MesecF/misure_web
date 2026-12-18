@@ -3,7 +3,7 @@
 Status: built locally on 2026-11-13, tests pass; tested by the user in the browser 2026-11-19: OK.
 Deployed to production as misure:1.4 on 2026-11-19.
 Translations and help texts are still missing (done together with phase 6 of
-`docs/TODO-nominal-values.md`), and `deploy/sql/02_schema.sql` must be regenerated.
+`docs/TODO-nominal-values.md`). `deploy/sql/02_schema.sql` regenerated on 2026-12-17.
 
 ## Agreed and built
 

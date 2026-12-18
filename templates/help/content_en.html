@@ -89,6 +89,16 @@
           <tr><td><strong>Show element names</strong></td><td>shows element names instead of codes next to the fields; remembered in the browser</td></tr>
         </tbody>
       </table>
+      <h3 class="h6 mt-3" id="entry-mes">Measurement from the MES</h3>
+      <p>If your company's production system (MES) is connected to Misure, a measurement can be started from the MES. It opens Misure in a new window, already logged in; you do not log in or type anything.</p>
+      <ul>
+        <li>The window shows the label <span class="badge text-bg-primary">Measurement from the MES</span>. The <strong>employee number</strong> and the <strong>article</strong> come from the MES and cannot be changed; <strong>New article</strong>, <strong>Change employee</strong>, <kbd>F2</kbd> and <kbd>F3</kbd> are not available. Enter the values and save as usual.</li>
+        <li><strong>One measurement per window:</strong> after saving, the message <strong>Saved.</strong> appears, the MES is told that the measurement is done and the window closes by itself after 2 seconds. Continue in the MES.</li>
+        <li>The measurement keeps the <strong>MES reference</strong> (e.g. the EPC code of the piece), shown in the measurement details and in the export.</li>
+        <li><strong>This link has expired or has already been used…</strong> — the window was opened more than 2 minutes after the MES prepared it, or it was opened a second time. Close it and start the measurement again from the MES.</li>
+        <li><strong>This measurement window is no longer valid…</strong> — the measurement of this window has already been saved, or another measurement from the MES was started in this browser in the meantime. Close the window and start again from the MES.</li>
+        <li>If the window does not open at all, the browser is probably blocking pop-up windows: allow them for the MES page.</li>
+      </ul>
       <h3 class="h6 mt-3">Messages</h3>
       <ul>
         <li><strong>No article with barcode …</strong> — the article is not in the list of articles. Tell an administrator.</li>

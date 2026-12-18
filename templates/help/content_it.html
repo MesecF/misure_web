@@ -89,6 +89,16 @@
           <tr><td><strong>Mostra i nomi degli elementi</strong></td><td>mostra accanto ai campi i nomi degli elementi invece dei codici; la scelta viene memorizzata nel browser</td></tr>
         </tbody>
       </table>
+      <h3 class="h6 mt-3" id="entry-mes">Misurazione dal MES</h3>
+      <p>Se il sistema di produzione (MES) della vostra azienda è collegato a Misure, una misurazione può essere avviata dal MES. Il MES apre Misure in una nuova finestra, già con l'accesso effettuato; non serve accedere né digitare nulla.</p>
+      <ul>
+        <li>La finestra mostra l'etichetta <span class="badge text-bg-primary">Misurazione dal MES</span>. La <strong>matricola</strong> e l'<strong>articolo</strong> arrivano dal MES e non si possono modificare; <strong>Nuovo articolo</strong>, <strong>Cambia operatore</strong>, <kbd>F2</kbd> e <kbd>F3</kbd> non sono disponibili. Inserire i valori e salvare come di consueto.</li>
+        <li><strong>Una misurazione per finestra:</strong> dopo il salvataggio compare il messaggio <strong>Salvato.</strong>, il MES viene avvisato che la misurazione è terminata e la finestra si chiude da sola dopo 2 secondi. Proseguire nel MES.</li>
+        <li>La misurazione conserva il <strong>Riferimento MES</strong> (ad es. il codice EPC del capo), visibile nei dettagli della misurazione e nell'esportazione.</li>
+        <li><strong>Questo link è scaduto o è già stato usato…</strong> — la finestra è stata aperta più di 2 minuti dopo che il MES l'aveva preparata, oppure è stata aperta una seconda volta. Chiuderla e avviare di nuovo la misurazione dal MES.</li>
+        <li><strong>Questa finestra di misurazione non è più valida…</strong> — la misurazione di questa finestra è già stata salvata, oppure nel frattempo in questo browser è stata avviata un'altra misurazione dal MES. Chiudere la finestra e ripartire dal MES.</li>
+        <li>Se la finestra non si apre affatto, probabilmente il browser blocca le finestre pop-up: consentirle per la pagina del MES.</li>
+      </ul>
       <h3 class="h6 mt-3">Messaggi</h3>
       <ul>
         <li><strong>Nessun articolo con codice a barre …</strong> — l'articolo non è in anagrafica. Avvisare l'amministratore.</li>

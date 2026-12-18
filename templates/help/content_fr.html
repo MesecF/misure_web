@@ -89,6 +89,16 @@
           <tr><td><strong>Afficher les noms des éléments</strong></td><td>affiche les noms des éléments au lieu des codes à côté des champs ; mémorisé dans le navigateur</td></tr>
         </tbody>
       </table>
+      <h3 class="h6 mt-3" id="entry-mes">Mesure depuis le MES</h3>
+      <p>Si le système de production (MES) de votre société est relié à Misure, une mesure peut être lancée depuis le MES. Il ouvre Misure dans une nouvelle fenêtre, déjà connecté ; vous n'avez ni à vous connecter ni à saisir quoi que ce soit.</p>
+      <ul>
+        <li>La fenêtre affiche l'étiquette <span class="badge text-bg-primary">Mesure depuis le MES</span>. Le <strong>matricule</strong> et l'<strong>article</strong> viennent du MES et ne peuvent pas être modifiés ; <strong>Nouvel article</strong>, <strong>Changer d'opérateur</strong>, <kbd>F2</kbd> et <kbd>F3</kbd> ne sont pas disponibles. Saisissez les valeurs et enregistrez comme d'habitude.</li>
+        <li><strong>Une mesure par fenêtre :</strong> après l'enregistrement, le message <strong>Enregistré.</strong> s'affiche, le MES est informé que la mesure est terminée et la fenêtre se ferme toute seule après 2 secondes. Continuez dans le MES.</li>
+        <li>La mesure conserve la <strong>Référence MES</strong> (par ex. le code EPC de la pièce), visible dans le détail de la mesure et dans l'export.</li>
+        <li><strong>Ce lien a expiré ou a déjà été utilisé…</strong> — la fenêtre a été ouverte plus de 2 minutes après sa préparation par le MES, ou elle a été ouverte une seconde fois. Fermez-la et relancez la mesure depuis le MES.</li>
+        <li><strong>Cette fenêtre de mesure n'est plus valide…</strong> — la mesure de cette fenêtre a déjà été enregistrée, ou une autre mesure depuis le MES a été lancée entre-temps dans ce navigateur. Fermez la fenêtre et relancez depuis le MES.</li>
+        <li>Si la fenêtre ne s'ouvre pas du tout, le navigateur bloque probablement les fenêtres pop-up : autorisez-les pour la page du MES.</li>
+      </ul>
       <h3 class="h6 mt-3">Messages</h3>
       <ul>
         <li><strong>Aucun article avec le code-barres …</strong> — l'article ne figure pas dans la liste des articles. Prévenez un administrateur.</li>

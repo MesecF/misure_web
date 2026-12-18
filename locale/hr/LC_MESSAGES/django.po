@@ -2,12 +2,12 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 10:32+0100\n"
+"POT-Creation-Date: 2026-12-17 09:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,7 +15,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
 #: accounts/admin.py:19
 msgid "Tenant users cannot have staff or superuser access."
@@ -53,8 +54,7 @@ msgstr "Lozinka"
 #, python-format
 msgid "Too many failed login attempts. Try again in %(minutes)d minutes."
 msgstr ""
-"Previše neuspjelih pokušaja prijave. Pokušajte ponovno za %(minutes)d "
-"minuta."
+"Previše neuspjelih pokušaja prijave. Pokušajte ponovno za %(minutes)d minuta."
 
 #: accounts/forms.py:40
 msgid "Invalid company, username or password."
@@ -69,19 +69,20 @@ msgid "code"
 msgstr "šifra"
 
 #: accounts/models.py:14 catalog/models.py:15 catalog/models.py:72
-#: templates/catalog/element_import.html:26
+#: mes/models.py:25 templates/catalog/element_import.html:26
 #: templates/catalog/element_import.html:32
 msgid "name"
 msgstr "naziv"
 
 #: accounts/models.py:15 catalog/models.py:16 catalog/models.py:39
-#: catalog/models.py:74
+#: catalog/models.py:74 mes/models.py:29
 msgid "active"
 msgstr "aktivan"
 
 #: accounts/models.py:20 accounts/models.py:54 accounts/models.py:123
 #: catalog/models.py:13 catalog/models.py:33 catalog/models.py:70
 #: catalog/models.py:98 catalog/models.py:154 measurements/models.py:42
+#: mes/models.py:24 mes/models.py:63
 msgid "tenant"
 msgstr "tvrtka"
 
@@ -135,7 +136,7 @@ msgid ""
 msgstr ""
 "Korisnik tvrtke mora imati ulogu; superadmin ne smije imati tvrtku ni ulogu."
 
-#: accounts/models.py:98
+#: accounts/models.py:98 mes/models.py:30 mes/models.py:70
 msgid "created at"
 msgstr "kreirano"
 
@@ -188,15 +189,15 @@ msgid ""
 msgstr ""
 "\"%(record)s\" se ne može obrisati jer ima artikle. Prvo obrišite artikle."
 
-#: catalog/export.py:10
+#: catalog/export.py:12
 msgid "Yes"
 msgstr "Da"
 
-#: catalog/export.py:10
+#: catalog/export.py:12
 msgid "No"
 msgstr "Ne"
 
-#: catalog/export.py:16 templates/catalog/article_list.html:41
+#: catalog/export.py:18 templates/catalog/article_list.html:41
 #: templates/catalog/article_list.html:74
 #: templates/catalog/category_list.html:29
 #: templates/catalog/element_list.html:21
@@ -204,48 +205,49 @@ msgstr "Ne"
 msgid "Active"
 msgstr "Aktivan"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Created by"
 msgstr "Kreirao"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Created at"
 msgstr "Kreirano"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Changed by"
 msgstr "Izmijenio"
 
-#: catalog/export.py:16
+#: catalog/export.py:18
 msgid "Changed at"
 msgstr "Izmijenjeno"
 
-#: catalog/export.py:20 catalog/export.py:30 catalog/importers.py:158
-#: catalog/importers.py:223 templates/catalog/article_list.html:55
+#: catalog/export.py:22 catalog/export.py:32 catalog/export.py:43
+#: catalog/importers.py:158 catalog/importers.py:223
+#: templates/catalog/article_list.html:55
 #: templates/catalog/category_elements.html:22
 #: templates/catalog/category_list.html:16
 #: templates/catalog/element_list.html:32
-#: templates/catalog/nominal_copy.html:96
+#: templates/catalog/nominal_copy.html:105
 #: templates/catalog/nominal_copy_preview.html:34
 #: templates/catalog/nominal_copy_result.html:30
 #: templates/catalog/nominal_import_result.html:20
-#: templates/catalog/nominal_list.html:61
+#: templates/catalog/nominal_list.html:65
 #: templates/measurements/measurement_list.html:94
 msgid "Code"
 msgstr "Šifra"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
-#: templates/catalog/article_list.html:25
+#: catalog/export.py:22 catalog/export.py:43 catalog/importers.py:158
+#: measurements/export.py:13 templates/catalog/article_list.html:25
 #: templates/catalog/article_list.html:56
 #: templates/catalog/nominal_copy.html:17
-#: templates/catalog/nominal_copy.html:97
+#: templates/catalog/nominal_copy.html:106
 #: templates/catalog/nominal_copy_preview.html:16
 #: templates/catalog/nominal_copy_preview.html:35
 #: templates/catalog/nominal_copy_result.html:16
 #: templates/catalog/nominal_copy_result.html:31
 #: templates/catalog/nominal_edit.html:15
 #: templates/catalog/nominal_import_result.html:21
-#: templates/catalog/nominal_list.html:62
+#: templates/catalog/nominal_list.html:66
 #: templates/measurements/measurement_detail.html:28
 #: templates/measurements/measurement_list.html:56
 #: templates/measurements/measurement_list.html:95
@@ -253,7 +255,7 @@ msgstr "Šifra"
 msgid "Color"
 msgstr "Boja"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
+#: catalog/export.py:22 catalog/importers.py:158 measurements/export.py:13
 #: templates/catalog/article_list.html:29
 #: templates/catalog/article_list.html:57
 #: templates/catalog/nominal_copy_preview.html:61
@@ -265,20 +267,20 @@ msgstr "Boja"
 msgid "Size"
 msgstr "Veličina"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:14
-#: templates/catalog/article_list.html:32
+#: catalog/export.py:22 catalog/export.py:43 catalog/importers.py:158
+#: measurements/export.py:14 templates/catalog/article_list.html:32
 #: templates/catalog/article_list.html:58
 #: templates/catalog/nominal_copy.html:18
 #: templates/catalog/nominal_copy.html:60
-#: templates/catalog/nominal_copy.html:98
+#: templates/catalog/nominal_copy.html:107
 #: templates/catalog/nominal_copy_preview.html:17
 #: templates/catalog/nominal_copy_preview.html:36
 #: templates/catalog/nominal_copy_result.html:17
 #: templates/catalog/nominal_copy_result.html:32
 #: templates/catalog/nominal_edit.html:16
 #: templates/catalog/nominal_import_result.html:22
-#: templates/catalog/nominal_list.html:17
-#: templates/catalog/nominal_list.html:63
+#: templates/catalog/nominal_list.html:21
+#: templates/catalog/nominal_list.html:67
 #: templates/measurements/measurement_detail.html:30
 #: templates/measurements/measurement_list.html:37
 #: templates/measurements/measurement_list.html:98
@@ -286,36 +288,65 @@ msgstr "Veličina"
 msgid "Category"
 msgstr "Kategorija"
 
-#: catalog/export.py:20
+#: catalog/export.py:22
 msgid "Category name"
 msgstr "Naziv kategorije"
 
-#: catalog/export.py:20 catalog/importers.py:158 measurements/export.py:13
-#: templates/catalog/article_list.html:59 templates/measurements/entry.html:36
+#: catalog/export.py:22 catalog/importers.py:158 measurements/export.py:13
+#: templates/catalog/article_list.html:59 templates/measurements/entry.html:43
 #: templates/measurements/measurement_list.html:97
 msgid "Barcode"
 msgstr "Barkod"
 
-#: catalog/export.py:30 catalog/importers.py:223
+#: catalog/export.py:32 catalog/importers.py:223
 #: templates/catalog/category_elements.html:23
 #: templates/catalog/category_list.html:17
 #: templates/catalog/element_list.html:33
 msgid "Name"
 msgstr "Naziv"
 
-#: catalog/export.py:30 catalog/importers.py:223
+#: catalog/export.py:32 catalog/importers.py:223
 #: templates/catalog/category_elements.html:24
 #: templates/catalog/element_list.html:34
 #: templates/catalog/nominal_edit.html:35
 msgid "Unit"
 msgstr "Jedinica"
 
-#: catalog/export.py:30 templates/base.html:34
+#: catalog/export.py:32 templates/base.html:34
 #: templates/catalog/category_list.html:4
 #: templates/catalog/category_list.html:8
 #: templates/catalog/element_list.html:35
 msgid "Categories"
 msgstr "Kategorije"
+
+#: catalog/export.py:43 templates/catalog/nominal_copy.html:108
+#: templates/catalog/nominal_list.html:68
+msgid "Sizes"
+msgstr "Veličine"
+
+#: catalog/export.py:43 catalog/views.py:373 templates/base.html:37
+#: templates/catalog/nominal_copy.html:110
+#: templates/catalog/nominal_edit.html:4 templates/catalog/nominal_edit.html:8
+#: templates/catalog/nominal_list.html:4 templates/catalog/nominal_list.html:8
+#: templates/catalog/nominal_list.html:69
+msgid "Nominal values"
+msgstr "Zadane vrijednosti"
+
+#: catalog/export.py:49 templates/catalog/nominal_copy.html:133
+#: templates/catalog/nominal_list.html:86
+msgid "None"
+msgstr "Nema"
+
+#: catalog/export.py:51 templates/catalog/nominal_copy.html:135
+#: templates/catalog/nominal_list.html:88
+msgid "All sizes"
+msgstr "Sve veličine"
+
+#: catalog/export.py:52 templates/catalog/nominal_copy.html:138
+#: templates/catalog/nominal_list.html:91
+#, python-format
+msgid "%(count)s of %(total)s sizes"
+msgstr "%(count)s od %(total)s veličina"
 
 #: catalog/forms.py:36
 msgid "The code cannot be changed because the category has measurements."
@@ -369,7 +400,7 @@ msgstr "Artikl s tim barkodom već postoji."
 msgid "CSV file"
 msgstr "CSV datoteka"
 
-#: catalog/forms.py:157 catalog/views.py:380
+#: catalog/forms.py:157 catalog/views.py:393
 #, python-format
 msgid "The file is larger than %(size)d MB."
 msgstr "Datoteka je veća od %(size)d MB."
@@ -403,7 +434,7 @@ msgstr "Kategorija \"%(code)s\" ne postoji."
 msgid "Category \"%(code)s\" is inactive."
 msgstr "Kategorija \"%(code)s\" je neaktivna."
 
-#: catalog/importers.py:177 catalog/validators.py:16
+#: catalog/importers.py:177 catalog/validators.py:19
 #, python-format
 msgid "\"%(value)s\" is not a valid EAN-13 barcode."
 msgstr "\"%(value)s\" nije ispravan EAN-13 barkod."
@@ -451,7 +482,7 @@ msgstr "boja"
 msgid "size"
 msgstr "veličina"
 
-#: catalog/models.py:38 measurements/models.py:53
+#: catalog/models.py:38 measurements/models.py:53 mes/models.py:68
 #: templates/catalog/article_import.html:26
 #: templates/catalog/article_import.html:34
 msgid "barcode"
@@ -562,7 +593,7 @@ msgstr "Redak ima zadane vrijednosti i bez tenzije i u tenziji."
 msgid "The row has no nominal values."
 msgstr "Redak nema zadanih vrijednosti."
 
-#: catalog/views.py:28
+#: catalog/views.py:29
 msgid ""
 "The file cannot be read as CSV. Save it from Excel as \"CSV (semicolon "
 "delimited)\" or \"CSV UTF-8\" and try again."
@@ -570,32 +601,32 @@ msgstr ""
 "Datoteka se ne može pročitati kao CSV. U Excelu je spremite kao \"CSV "
 "(razdvojeno točka-zarezom)\" ili \"CSV UTF-8\" i pokušajte ponovno."
 
-#: catalog/views.py:34
+#: catalog/views.py:35
 #, python-format
 msgid "\"%(record)s\" saved."
 msgstr "\"%(record)s\" spremljeno."
 
-#: catalog/views.py:51
+#: catalog/views.py:52
 #, python-format
 msgid "\"%(record)s\" activated."
 msgstr "\"%(record)s\" aktivirano."
 
-#: catalog/views.py:53
+#: catalog/views.py:54
 #, python-format
 msgid "\"%(record)s\" deactivated."
 msgstr "\"%(record)s\" deaktivirano."
 
-#: catalog/views.py:73
+#: catalog/views.py:74
 #, python-format
 msgid "\"%(record)s\" cannot be deleted because it is used in measurements."
 msgstr "\"%(record)s\" se ne može obrisati jer se koristi u mjerenjima."
 
-#: catalog/views.py:76
+#: catalog/views.py:77
 #, python-format
 msgid "\"%(record)s\" deleted."
 msgstr "\"%(record)s\" obrisano."
 
-#: catalog/views.py:155 templates/base.html:35
+#: catalog/views.py:156 templates/base.html:35
 #: templates/catalog/category_elements.html:4
 #: templates/catalog/category_list.html:35
 #: templates/catalog/element_list.html:4 templates/catalog/element_list.html:8
@@ -604,35 +635,35 @@ msgstr "\"%(record)s\" obrisano."
 msgid "Elements"
 msgstr "Elementi"
 
-#: catalog/views.py:217
+#: catalog/views.py:218
 #, python-format
 msgid "\"%(element)s\" added."
 msgstr "\"%(element)s\" dodano."
 
-#: catalog/views.py:239
+#: catalog/views.py:240
 #, python-format
 msgid "\"%(element)s\" saved."
 msgstr "\"%(element)s\" spremljeno."
 
-#: catalog/views.py:251
+#: catalog/views.py:252
 #, python-format
 msgid "\"%(element)s\" removed from the category."
 msgstr "\"%(element)s\" uklonjeno iz kategorije."
 
-#: catalog/views.py:307 templates/base.html:36
+#: catalog/views.py:308 templates/base.html:36
 #: templates/catalog/article_list.html:4 templates/catalog/article_list.html:8
 msgid "Articles"
 msgstr "Artikli"
 
-#: catalog/views.py:376 templates/catalog/nominal_list.html:31
+#: catalog/views.py:389 templates/catalog/nominal_list.html:35
 msgid "Select at least one article-colour."
 msgstr "Odaberite barem jednu artikl-boju."
 
-#: catalog/views.py:378
+#: catalog/views.py:391
 msgid "Choose the file to import."
 msgstr "Odaberite datoteku za uvoz."
 
-#: catalog/views.py:410
+#: catalog/views.py:423
 #, python-format
 msgid ""
 "Nominal values of %(article)s saved: %(created)d new, %(changed)d changed, "
@@ -641,20 +672,20 @@ msgstr ""
 "Zadane vrijednosti za %(article)s spremljene: novih %(created)d, "
 "izmijenjenih %(changed)d, obrisanih %(deleted)d."
 
-#: catalog/views.py:414
+#: catalog/views.py:427
 #, python-format
 msgid "Nominal values of %(article)s were not changed."
 msgstr "Zadane vrijednosti za %(article)s nisu promijenjene."
 
-#: catalog/views.py:541 templates/catalog/nominal_copy.html:29
+#: catalog/views.py:554 templates/catalog/nominal_copy.html:29
 msgid "Select at least one element."
 msgstr "Odaberite barem jedan element."
 
-#: catalog/views.py:543 templates/catalog/nominal_copy.html:28
+#: catalog/views.py:556 templates/catalog/nominal_copy.html:28
 msgid "Select at least one article-colour to copy to."
 msgstr "Odaberite barem jednu artikl-boju u koju se kopira."
 
-#: catalog/views.py:565
+#: catalog/views.py:578
 msgid ""
 "The nominal values changed after the preview was shown. Check the preview "
 "again; nothing was copied."
@@ -662,82 +693,82 @@ msgstr ""
 "Zadane vrijednosti promijenile su se nakon prikaza pregleda. Ponovno "
 "provjerite pregled; ništa nije kopirano."
 
-#: catalog/views.py:569
+#: catalog/views.py:582
 msgid "Confirm that the existing nominal values will be overwritten."
 msgstr "Potvrdite da će postojeće zadane vrijednosti biti prepisane."
 
-#: config/settings.py:124
+#: config/settings.py:125
 msgid "English"
 msgstr "Engleski"
 
-#: config/settings.py:125
+#: config/settings.py:126
 msgid "Croatian"
 msgstr "Hrvatski"
 
-#: config/settings.py:126
+#: config/settings.py:127
 msgid "Italian"
 msgstr "Talijanski"
 
-#: config/settings.py:127
+#: config/settings.py:128
 msgid "French"
 msgstr "Francuski"
 
-#: config/settings.py:128
+#: config/settings.py:129
 msgid "Arabic"
 msgstr "Arapski"
 
-#: measurements/entry.py:26
+#: measurements/entry.py:37
 msgid "Enter the employee number."
 msgstr "Upišite matični broj."
 
-#: measurements/entry.py:29
+#: measurements/entry.py:40
 msgid "The employee number must be a positive whole number."
 msgstr "Matični broj mora biti pozitivan cijeli broj."
 
-#: measurements/entry.py:37
-msgid "Scan the article barcode."
-msgstr "Skenirajte barkod artikla."
-
-#: measurements/entry.py:40
-#, python-format
-msgid "No article with barcode %(barcode)s."
-msgstr "Ne postoji artikl s barkodom %(barcode)s."
-
-#: measurements/entry.py
+#: measurements/entry.py:62 measurements/entry.py:69 measurements/entry.py:77
 #, python-format
 msgid "%(code)s is not a valid EPC code."
 msgstr "%(code)s nije ispravan EPC kod."
 
-#: measurements/entry.py
+#: measurements/entry.py:66
 #, python-format
 msgid "EPC code %(code)s is not supported (only SGTIN-96)."
 msgstr "EPC kod %(code)s nije podržan (samo SGTIN-96)."
 
-#: measurements/entry.py
+#: measurements/entry.py:79
 #, python-format
 msgid "EPC code %(code)s does not contain an EAN-13 barcode."
 msgstr "EPC kod %(code)s ne sadrži EAN-13 barkod."
 
-#: measurements/entry.py:42
+#: measurements/entry.py:88
+msgid "Scan the article barcode."
+msgstr "Skenirajte barkod artikla."
+
+#: measurements/entry.py:96
+#, python-format
+msgid "No article with barcode %(barcode)s."
+msgstr "Ne postoji artikl s barkodom %(barcode)s."
+
+#: measurements/entry.py:98
 #, python-format
 msgid "Article %(article)s is inactive."
 msgstr "Artikl %(article)s je neaktivan."
 
-#: measurements/entry.py:44
+#: measurements/entry.py:100
 #, python-format
 msgid "Category %(category)s is inactive."
 msgstr "Kategorija %(category)s je neaktivna."
 
-#: measurements/entry.py:59
+#: measurements/entry.py:115
 msgid "Enter a number of 0 or more with at most one decimal place."
 msgstr "Upišite broj 0 ili veći, s najviše jednom decimalom."
 
-#: measurements/entry.py:68
+#: measurements/entry.py:124
 #, python-format
 msgid "The note can have at most %(max)d characters."
 msgstr "Napomena može imati najviše %(max)d znakova."
 
-#: measurements/entry.py:108
+#: measurements/entry.py:164
 msgid "Enter at least one value."
 msgstr "Upišite barem jednu vrijednost."
 
@@ -745,7 +776,7 @@ msgstr "Upišite barem jednu vrijednost."
 msgid "Measured at"
 msgstr "Vrijeme mjerenja"
 
-#: measurements/export.py:13 templates/measurements/entry.html:31
+#: measurements/export.py:13 templates/measurements/entry.html:38
 #: templates/measurements/measurement_detail.html:39
 #: templates/measurements/measurement_detail.html:74
 #: templates/measurements/measurement_list.html:52
@@ -769,14 +800,13 @@ msgstr "Izvan tolerancije"
 msgid "Note"
 msgstr "Napomena"
 
-#: measurements/export.py:16 measurements/models.py:60
+#: measurements/export.py:16 measurements/models.py:60 mes/models.py:69
 #: templates/measurements/measurement_detail.html:69
 #: templates/measurements/measurement_detail.html:77
 msgid "MES reference"
 msgstr "MES referenca"
 
-#: measurements/export.py:16
-#: templates/measurements/measurement_detail.html:111
+#: measurements/export.py:16 templates/measurements/measurement_detail.html:111
 msgid "Entered by"
 msgstr "Unio"
 
@@ -788,8 +818,7 @@ msgstr "Ispravio"
 msgid "Edited at"
 msgstr "Ispravljeno"
 
-#: measurements/export.py:18
-#: templates/measurements/measurement_detail.html:116
+#: measurements/export.py:18 templates/measurements/measurement_detail.html:116
 msgid "Deleted by"
 msgstr "Obrisao"
 
@@ -803,7 +832,7 @@ msgstr "Obrisano"
 msgid "Measurements"
 msgstr "Mjerenja"
 
-#: measurements/models.py:47
+#: measurements/models.py:47 mes/models.py:67
 msgid "employee number"
 msgstr "matični broj"
 
@@ -863,24 +892,96 @@ msgstr "vrijednost mjerenja"
 msgid "measurement values"
 msgstr "vrijednosti mjerenja"
 
-#: measurements/views.py:129
-#, python-format
+#: measurements/views.py:51
 msgid ""
-"An export can cover at most %(days)d days. Choose a shorter date range."
+"This measurement window is no longer valid. Close it and start the "
+"measurement again."
+msgstr ""
+"Ovaj prozor mjerenja više ne vrijedi. Zatvori ga i ponovno pokreni mjerenje."
+
+#: measurements/views.py:151
+#, python-format
+msgid "An export can cover at most %(days)d days. Choose a shorter date range."
 msgstr ""
 "Izvoz može obuhvatiti najviše %(days)d dana. Odaberite kraće razdoblje."
 
-#: measurements/views.py:171
+#: measurements/views.py:193
 msgid "Measurement corrected."
 msgstr "Mjerenje je ispravljeno."
 
-#: measurements/views.py:219
+#: measurements/views.py:241
 msgid "Measurement deleted."
 msgstr "Mjerenje je obrisano."
 
-#: measurements/views.py:231
+#: measurements/views.py:253
 msgid "Measurement restored."
 msgstr "Mjerenje je vraćeno."
+
+#: mes/admin.py:29
+#, python-format
+msgid "New API key: %(key)s. Copy it now: it is not shown again."
+msgstr "Novi API ključ: %(key)s. Kopiraj ga sada: više se neće prikazati."
+
+#: mes/apps.py:8
+msgid "MES launch"
+msgstr "Pokretanje iz MES-a"
+
+#: mes/models.py:25
+msgid "Who uses the key, e.g. the MES application."
+msgstr "Tko koristi ključ, npr. MES aplikacija."
+
+#: mes/models.py:26
+msgid "prefix"
+msgstr "prefiks"
+
+#: mes/models.py:27
+msgid "Start of the key, to recognise it."
+msgstr "Početak ključa, za prepoznavanje."
+
+#: mes/models.py:31
+msgid "last used at"
+msgstr "zadnje korišteno"
+
+#: mes/models.py:36 mes/models.py:65
+msgid "API key"
+msgstr "API ključ"
+
+#: mes/models.py:37
+msgid "API keys"
+msgstr "API ključevi"
+
+#: mes/models.py:71
+msgid "expires at"
+msgstr "vrijedi do"
+
+#: mes/models.py:72
+msgid "used at"
+msgstr "iskorišteno"
+
+#: mes/models.py:77
+msgid "launch link"
+msgstr "link za pokretanje"
+
+#: mes/models.py:78
+msgid "launch links"
+msgstr "linkovi za pokretanje"
+
+#: mes/views.py:52
+msgid "Invalid API key."
+msgstr "Neispravan API ključ."
+
+#: mes/views.py:58
+msgid "The request is not valid JSON."
+msgstr "Zahtjev nije ispravan JSON."
+
+#: mes/views.py:66
+#, python-format
+msgid "The MES reference can have at most %(max)d characters."
+msgstr "MES referenca može imati najviše %(max)d znakova."
+
+#: mes/views.py:72
+msgid "The company has no active \"user\" account."
+msgstr "Tvrtka nema aktivan račun \"korisnik\"."
 
 #: templates/403.html:4 templates/403.html:7
 msgid "Access denied"
@@ -919,20 +1020,13 @@ msgid "Menu"
 msgstr "Izbornik"
 
 #: templates/base.html:27 templates/measurements/entry.html:4
-#: templates/measurements/entry.html:8
+#: templates/measurements/entry.html:8 templates/mes/launch_invalid.html:4
 msgid "New measurement"
 msgstr "Novo mjerenje"
 
 #: templates/base.html:32
 msgid "Administration"
 msgstr "Administracija"
-
-#: templates/base.html:37 templates/catalog/nominal_copy.html:101
-#: templates/catalog/nominal_edit.html:4 templates/catalog/nominal_edit.html:8
-#: templates/catalog/nominal_list.html:4 templates/catalog/nominal_list.html:8
-#: templates/catalog/nominal_list.html:65
-msgid "Nominal values"
-msgstr "Zadane vrijednosti"
 
 #: templates/base.html:41 templates/help/help.html:4
 #: templates/partials/help_link.html:3
@@ -943,7 +1037,7 @@ msgstr "Pomoć"
 msgid "Log out"
 msgstr "Odjava"
 
-#: templates/base.html:65
+#: templates/base.html:65 templates/mes/launch_invalid.html:10
 msgid "Close"
 msgstr "Zatvori"
 
@@ -952,7 +1046,7 @@ msgid "Edit article"
 msgstr "Uredi artikl"
 
 #: templates/catalog/article_form.html:4 templates/catalog/article_form.html:9
-#: templates/catalog/article_list.html:13 templates/measurements/entry.html:16
+#: templates/catalog/article_list.html:13 templates/measurements/entry.html:21
 msgid "New article"
 msgstr "Novi artikl"
 
@@ -960,14 +1054,14 @@ msgstr "Novi artikl"
 #: templates/catalog/category_elements.html:36
 #: templates/catalog/category_form.html:15
 #: templates/catalog/element_form.html:15
-#: templates/catalog/nominal_edit.html:79 templates/measurements/entry.html:70
+#: templates/catalog/nominal_edit.html:79 templates/measurements/entry.html:78
 msgid "Save"
 msgstr "Spremi"
 
 #: templates/catalog/article_form.html:16
 #: templates/catalog/category_form.html:16
 #: templates/catalog/element_form.html:16
-#: templates/catalog/nominal_copy.html:164
+#: templates/catalog/nominal_copy.html:87
 #: templates/catalog/nominal_edit.html:80
 msgid "Cancel"
 msgstr "Odustani"
@@ -979,7 +1073,7 @@ msgstr "Uvoz artikala"
 
 #: templates/catalog/article_import.html:18
 #: templates/catalog/element_import.html:18
-#: templates/catalog/nominal_list.html:44
+#: templates/catalog/nominal_list.html:48
 msgid "Import"
 msgstr "Uvezi"
 
@@ -1019,8 +1113,8 @@ msgid ""
 "Each barcode and each combination of code, color and size may exist only "
 "once."
 msgstr ""
-"Svaki barkod i svaka kombinacija šifre, boje i veličine smiju postojati samo"
-" jednom."
+"Svaki barkod i svaka kombinacija šifre, boje i veličine smiju postojati samo "
+"jednom."
 
 #: templates/catalog/article_import.html:31
 msgid ""
@@ -1044,6 +1138,7 @@ msgstr "Primjer"
 
 #: templates/catalog/article_list.html:10
 #: templates/catalog/element_list.html:10
+#: templates/catalog/nominal_list.html:11
 #: templates/measurements/measurement_list.html:19
 msgid "Export to Excel"
 msgstr "Izvoz u Excel"
@@ -1067,14 +1162,14 @@ msgstr "Traži po šifri ili barkodu"
 #: templates/catalog/article_list.html:47
 #: templates/catalog/nominal_copy.html:57
 #: templates/catalog/nominal_copy.html:69
-#: templates/catalog/nominal_list.html:14
-#: templates/catalog/nominal_list.html:25
+#: templates/catalog/nominal_list.html:18
+#: templates/catalog/nominal_list.html:29
 msgid "Search"
 msgstr "Traži"
 
 #: templates/catalog/article_list.html:33
 #: templates/catalog/nominal_copy.html:61
-#: templates/catalog/nominal_list.html:18
+#: templates/catalog/nominal_list.html:22
 #: templates/measurements/measurement_list.html:39
 msgid "All categories"
 msgstr "Sve kategorije"
@@ -1106,7 +1201,7 @@ msgstr "Svi"
 #: templates/catalog/article_list.html:80
 #: templates/catalog/category_list.html:36
 #: templates/catalog/element_list.html:61
-#: templates/catalog/nominal_list.html:93
+#: templates/catalog/nominal_list.html:97
 #: templates/measurements/measurement_list.html:112
 msgid "Edit"
 msgstr "Uredi"
@@ -1117,36 +1212,36 @@ msgid "Delete article %(record)s for good? This cannot be undone."
 msgstr "Trajno obrisati artikl %(record)s? Ovo se ne može poništiti."
 
 #: templates/catalog/article_list.html:91
-#: templates/catalog/nominal_copy.html:135
-#: templates/catalog/nominal_list.html:104
+#: templates/catalog/nominal_copy.html:144
+#: templates/catalog/nominal_list.html:108
 msgid "No articles found."
 msgstr "Nema artikala."
 
 #: templates/catalog/article_list.html:98
-#: templates/catalog/nominal_copy.html:143
-#: templates/catalog/nominal_list.html:112
+#: templates/catalog/nominal_copy.html:152
+#: templates/catalog/nominal_list.html:116
 #: templates/measurements/measurement_list.html:142
 msgid "Pages"
 msgstr "Stranice"
 
 #: templates/catalog/article_list.html:100
-#: templates/catalog/nominal_copy.html:145
-#: templates/catalog/nominal_list.html:114
+#: templates/catalog/nominal_copy.html:154
+#: templates/catalog/nominal_list.html:118
 #: templates/measurements/measurement_list.html:145
 #, python-format
 msgid "%(start)s–%(end)s of %(total)s"
 msgstr "%(start)s–%(end)s od %(total)s"
 
 #: templates/catalog/article_list.html:104
-#: templates/catalog/nominal_copy.html:149
-#: templates/catalog/nominal_list.html:118
+#: templates/catalog/nominal_copy.html:158
+#: templates/catalog/nominal_list.html:122
 #: templates/measurements/measurement_list.html:151
 msgid "Previous"
 msgstr "Prethodna"
 
 #: templates/catalog/article_list.html:108
-#: templates/catalog/nominal_copy.html:153
-#: templates/catalog/nominal_list.html:122
+#: templates/catalog/nominal_copy.html:162
+#: templates/catalog/nominal_list.html:126
 #: templates/measurements/measurement_list.html:155
 msgid "Next"
 msgstr "Sljedeća"
@@ -1171,7 +1266,7 @@ msgid "Remove %(element)s from this category?"
 msgstr "Ukloniti %(element)s iz ove kategorije?"
 
 #: templates/catalog/category_elements.html:50
-#: templates/catalog/nominal_copy.html:81
+#: templates/catalog/nominal_copy.html:90
 msgid "Remove"
 msgstr "Ukloni"
 
@@ -1184,8 +1279,8 @@ msgid ""
 "Inactive elements stay in the list but are not offered when measuring. "
 "Removing an element from the category does not change recorded measurements."
 msgstr ""
-"Neaktivni elementi ostaju na popisu, ali se ne nude pri mjerenju. Uklanjanje"
-" elementa iz kategorije ne mijenja već unesena mjerenja."
+"Neaktivni elementi ostaju na popisu, ali se ne nude pri mjerenju. Uklanjanje "
+"elementa iz kategorije ne mijenja već unesena mjerenja."
 
 #: templates/catalog/category_elements.html:68
 msgid "Add element"
@@ -1289,7 +1384,7 @@ msgstr "Kopiranje zadanih vrijednosti"
 
 #: templates/catalog/nominal_copy.html:9
 #: templates/catalog/nominal_copy_result.html:9
-#: templates/measurements/entry.html:67
+#: templates/measurements/entry.html:75
 msgid "Back"
 msgstr "Natrag"
 
@@ -1304,7 +1399,7 @@ msgid "Sizes with nominal values"
 msgstr "Veličine sa zadanim vrijednostima"
 
 #: templates/catalog/nominal_copy.html:25
-#: templates/catalog/nominal_list.html:99
+#: templates/catalog/nominal_list.html:103
 msgid "The article-colour has no nominal values to copy."
 msgstr "Artikl-boja nema zadanih vrijednosti za kopiranje."
 
@@ -1317,7 +1412,7 @@ msgid "Article-colours to copy to"
 msgstr "Artikl-boje u koje se kopira"
 
 #: templates/catalog/nominal_copy.html:57
-#: templates/catalog/nominal_list.html:14
+#: templates/catalog/nominal_list.html:18
 msgid "Search by code"
 msgstr "Traži po šifri"
 
@@ -1326,63 +1421,42 @@ msgstr "Traži po šifri"
 msgid "Select all other colours of %(code)s"
 msgstr "Odaberi sve ostale boje artikla %(code)s"
 
-#: templates/catalog/nominal_copy.html:79
+#: templates/catalog/nominal_copy.html:80
 msgid "Selected"
 msgstr "Odabrano"
 
-#: templates/catalog/nominal_copy.html:80
+#: templates/catalog/nominal_copy.html:81
 msgid "Clear selection"
 msgstr "Poništi odabir"
 
-#: templates/catalog/nominal_copy.html:94
-#: templates/catalog/nominal_list.html:59
-msgid "Select all on this page"
-msgstr "Odaberi sve na ovoj stranici"
-
-#: templates/catalog/nominal_copy.html:99
-#: templates/catalog/nominal_list.html:64
-msgid "Sizes"
-msgstr "Veličine"
-
-#: templates/catalog/nominal_copy.html:100
-msgid "Sizes that have nominal values in the source article-colour"
-msgstr "Veličine koje u ishodišnoj artikl-boji imaju zadane vrijednosti"
-
-#: templates/catalog/nominal_copy.html:100
-msgid "Common sizes"
-msgstr "Zajedničke veličine"
-
-#: templates/catalog/nominal_copy.html:111
-msgid "No common sizes"
-msgstr "Nema zajedničkih veličina"
-
-#: templates/catalog/nominal_copy.html:124
-#: templates/catalog/nominal_list.html:82
-msgid "None"
-msgstr "Nema"
-
-#: templates/catalog/nominal_copy.html:126
-#: templates/catalog/nominal_list.html:84
-msgid "All sizes"
-msgstr "Sve veličine"
-
-#: templates/catalog/nominal_copy.html:129
-#: templates/catalog/nominal_list.html:87
-#, python-format
-msgid "%(count)s of %(total)s sizes"
-msgstr "%(count)s od %(total)s veličina"
-
-#: templates/catalog/nominal_copy.html:162
-msgid "Preview the copy"
-msgstr "Pregled kopiranja"
-
-#: templates/catalog/nominal_copy.html:166
+#: templates/catalog/nominal_copy.html:84
 msgid ""
 "Nothing is saved yet: the preview shows what will be copied and which "
 "existing values would change."
 msgstr ""
 "Još se ništa ne sprema: pregled pokazuje što će se kopirati i koje bi se "
 "postojeće vrijednosti promijenile."
+
+#: templates/catalog/nominal_copy.html:85
+msgid "Preview the copy"
+msgstr "Pregled kopiranja"
+
+#: templates/catalog/nominal_copy.html:103
+#: templates/catalog/nominal_list.html:63
+msgid "Select all on this page"
+msgstr "Odaberi sve na ovoj stranici"
+
+#: templates/catalog/nominal_copy.html:109
+msgid "Sizes that have nominal values in the source article-colour"
+msgstr "Veličine koje u ishodišnoj artikl-boji imaju zadane vrijednosti"
+
+#: templates/catalog/nominal_copy.html:109
+msgid "Common sizes"
+msgstr "Zajedničke veličine"
+
+#: templates/catalog/nominal_copy.html:120
+msgid "No common sizes"
+msgstr "Nema zajedničkih veličina"
 
 #: templates/catalog/nominal_copy_preview.html:8
 msgid "Copy nominal values: preview"
@@ -1451,8 +1525,7 @@ msgstr "Iz ishodišta"
 msgid "%(counter)s existing nominal value differs from the source."
 msgid_plural "%(counter)s existing nominal values differ from the source."
 msgstr[0] "%(counter)s postojeća zadana vrijednost razlikuje se od ishodišta."
-msgstr[1] ""
-"%(counter)s postojeće zadane vrijednosti razlikuju se od ishodišta."
+msgstr[1] "%(counter)s postojeće zadane vrijednosti razlikuju se od ishodišta."
 msgstr[2] ""
 "%(counter)s postojećih zadanih vrijednosti razlikuje se od ishodišta."
 
@@ -1567,8 +1640,8 @@ msgstr "Različite tolerancije"
 #: templates/catalog/nominal_edit.html:77
 msgid ""
 "The tolerance applies to all sizes of the element; an empty tolerance is 0. "
-"An empty nominal value means the size has none: emptying a field deletes the"
-" saved value."
+"An empty nominal value means the size has none: emptying a field deletes the "
+"saved value."
 msgstr ""
 "Tolerancija vrijedi za sve veličine elementa; prazna tolerancija je 0. "
 "Prazna zadana vrijednost znači da je veličina nema: pražnjenjem polja briše "
@@ -1590,7 +1663,7 @@ msgid "Import of nominal values"
 msgstr "Uvoz zadanih vrijednosti"
 
 #: templates/catalog/nominal_import_result.html:11
-#: templates/catalog/nominal_list.html:41
+#: templates/catalog/nominal_list.html:45
 msgid "File"
 msgstr "Datoteka"
 
@@ -1615,7 +1688,15 @@ msgstr "Veličine artikla kojih nema u datoteci"
 msgid "Elements of the category that are not in the file"
 msgstr "Elementi kategorije kojih nema u datoteci"
 
-#: templates/catalog/nominal_list.html:30
+#: templates/catalog/nominal_list.html:11
+msgid ""
+"All article-colours, regardless of the search and category filter; inactive "
+"articles are left out."
+msgstr ""
+"Sve artikl-boje, bez obzira na pretragu i filter kategorije; neaktivni "
+"artikli se izostavljaju."
+
+#: templates/catalog/nominal_list.html:34
 msgid ""
 "Import the file into the selected article-colours? Existing nominal values "
 "of the elements in the file are overwritten."
@@ -1623,20 +1704,16 @@ msgstr ""
 "Uvesti datoteku u odabrane artikl-boje? Postojeće zadane vrijednosti "
 "elemenata iz datoteke bit će prepisane."
 
-#: templates/catalog/nominal_list.html:36
+#: templates/catalog/nominal_list.html:40
 msgid "Import nominal values into the selected article-colours"
 msgstr "Uvoz zadanih vrijednosti u odabrane artikl-boje"
 
-#: templates/catalog/nominal_list.html:11
-msgid "All article-colours, regardless of the search and category filter; inactive articles are left out."
-msgstr "Sve artikl-boje, bez obzira na pretragu i filter kategorije; neaktivni artikli se izostavljaju."
-
-#: templates/catalog/nominal_list.html:48
+#: templates/catalog/nominal_list.html:52
 msgid ""
 "Excel (.xlsx, first sheet only) or CSV (semicolons). Row 1 is the header; "
 "column D = element code, G = tolerance minus, H = tolerance plus, from "
-"column K on the nominal values per size, the size written in the header. The"
-" sizes are listed twice (without tension, in tension); an element may have "
+"column K on the nominal values per size, the size written in the header. The "
+"sizes are listed twice (without tension, in tension); an element may have "
 "values in one set only."
 msgstr ""
 "Excel (.xlsx, samo prvi list) ili CSV (točka-zarez). Redak 1 je zaglavlje; "
@@ -1645,12 +1722,12 @@ msgstr ""
 "zaglavlju. Veličine su navedene dvaput (bez tenzije, u tenziji); element "
 "smije imati vrijednosti samo u jednom setu."
 
-#: templates/catalog/nominal_list.html:96
+#: templates/catalog/nominal_list.html:100
 msgid "Copy the nominal values to other article-colours"
 msgstr "Kopiraj zadane vrijednosti u druge artikl-boje"
 
-#: templates/catalog/nominal_list.html:96
-#: templates/catalog/nominal_list.html:99
+#: templates/catalog/nominal_list.html:100
+#: templates/catalog/nominal_list.html:103
 msgid "Copy…"
 msgstr "Kopiraj…"
 
@@ -1672,20 +1749,24 @@ msgid "Logged in as %(username)s."
 msgstr "Prijavljeni ste kao %(username)s."
 
 #: templates/measurements/entry.html:13
+msgid "Measurement from the MES"
+msgstr "Mjerenje iz MES-a"
+
+#: templates/measurements/entry.html:17
 #: templates/measurements/measurement_detail.html:17
 #: templates/measurements/measurement_list.html:17
 msgid "Show element names"
 msgstr "Prikaži nazive elemenata"
 
-#: templates/measurements/entry.html:19
+#: templates/measurements/entry.html:24
 msgid "Change employee"
 msgstr "Promijeni radnika"
 
-#: templates/measurements/entry.html:46
+#: templates/measurements/entry.html:54
 msgid "Server error: the measurement was NOT saved. Please save again."
 msgstr "Greška na serveru: mjerenje NIJE spremljeno. Spremite ponovno."
 
-#: templates/measurements/entry.html:47
+#: templates/measurements/entry.html:55
 msgid ""
 "The page is out of date: the measurement was NOT saved. Note the values, "
 "refresh the page (F5) and enter them again."
@@ -1693,7 +1774,7 @@ msgstr ""
 "Stranica je zastarjela: mjerenje NIJE spremljeno. Zapišite vrijednosti, "
 "osvježite stranicu (F5) i unesite ih ponovno."
 
-#: templates/measurements/entry.html:48
+#: templates/measurements/entry.html:56
 msgid ""
 "No connection to the server: the measurement was NOT saved. Check the "
 "connection and save again."
@@ -1701,11 +1782,11 @@ msgstr ""
 "Nema veze sa serverom: mjerenje NIJE spremljeno. Provjerite vezu i spremite "
 "ponovno."
 
-#: templates/measurements/entry.html:49
+#: templates/measurements/entry.html:57
 msgid "Server error: the article could not be loaded. Please try again."
 msgstr "Greška na serveru: artikl nije učitan. Pokušajte ponovno."
 
-#: templates/measurements/entry.html:50
+#: templates/measurements/entry.html:58
 msgid ""
 "No connection to the server: the article could not be loaded. Check the "
 "connection and try again."
@@ -1713,11 +1794,11 @@ msgstr ""
 "Nema veze sa serverom: artikl nije učitan. Provjerite vezu i pokušajte "
 "ponovno."
 
-#: templates/measurements/entry.html:59
+#: templates/measurements/entry.html:67
 msgid "Save measurement?"
 msgstr "Spremiti mjerenje?"
 
-#: templates/measurements/entry.html:63
+#: templates/measurements/entry.html:71
 msgid "No values entered."
 msgstr "Nije upisana nijedna vrijednost."
 
@@ -1845,6 +1926,18 @@ msgstr "Vrijeme"
 #: templates/measurements/partials/article_panel.html:97
 msgid "No measurements yet today."
 msgstr "Danas još nema mjerenja."
+
+#: templates/mes/launch_invalid.html:8
+msgid ""
+"This link has expired or has already been used. Close this window and start "
+"the measurement again."
+msgstr ""
+"Ovaj link je istekao ili je već iskorišten. Zatvori ovaj prozor i ponovno "
+"pokreni mjerenje."
+
+#: templates/mes/launch_saved.html:4
+msgid "Saved."
+msgstr "Spremljeno."
 
 #: templates/partials/audit_info.html:4
 #, python-format

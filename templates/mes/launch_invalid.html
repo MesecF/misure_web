@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'New measurement' %} · Misure{% endblock %}
+
+{% block content %}
+  <div class="alert alert-danger fs-5">
+    {% translate 'This link has expired or has already been used. Close this window and start the measurement again.' %}
+  </div>
+  <button type="button" class="btn btn-outline-secondary" onclick="window.close()">{% translate 'Close' %}</button>
+{% endblock %}

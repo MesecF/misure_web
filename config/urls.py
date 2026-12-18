@@ -17,5 +17,6 @@ urlpatterns = [
     path('catalog/', include('catalog.urls')),
     path('measurements/', include('measurements.urls')),
     path('help/', HelpView.as_view(), name='help'),
+    path('', include('mes.urls')),
     path('', HomeView.as_view(), name='home'),
 ]

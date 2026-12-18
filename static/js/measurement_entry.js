@@ -2,6 +2,8 @@
 // Both send Tab after each reading. Tab after the barcode loads the article's elements,
 // Tab moves from element to element, and Tab after the last element asks to save.
 // Enter behaves like Tab. F2 = new article, F3 = change employee, F4 = note.
+// Opened from the MES (form data-launch, mes/views.py): employee and article are locked, F2 and F3
+// do nothing, and after the save the window tells the MES page and closes.
 // The colours of values within and outside tolerance come from tolerance.js and the limit of one
 // decimal place from decimal_input.js, both loaded before this file.
 (function () {
@@ -17,6 +19,9 @@
   const namesSwitch = document.getElementById('show-element-names');
   const message = document.getElementById('entry-message');
   const LABELS_KEY = 'misure.showElementNames';
+  const launchMode = form.dataset.launch !== undefined;
+  // The MES page learns that the measurement was saved; the window then closes
+  const LAUNCH_CLOSE_DELAY_MS = 2000;
   let saving = false;
   // A save request is on its way: no second save (Enter pressed again on a slow server)
   let busy = false;
@@ -143,8 +148,10 @@
     modal.show();
   }
 
-  document.getElementById('new-article').addEventListener('click', newArticle);
-  document.getElementById('change-employee').addEventListener('click', changeEmployee);
+  if (!launchMode) {
+    document.getElementById('new-article').addEventListener('click', newArticle);
+    document.getElementById('change-employee').addEventListener('click', changeEmployee);
+  }
 
   document.addEventListener('keydown', (event) => {
     if (modalElement.classList.contains('show')) {
@@ -152,10 +159,14 @@
     }
     if (event.key === 'F2') {
       event.preventDefault();
-      newArticle();
+      if (!launchMode) {
+        newArticle();
+      }
     } else if (event.key === 'F3') {
       event.preventDefault();
-      changeEmployee();
+      if (!launchMode) {
+        changeEmployee();
+      }
     } else if (event.key === 'F4' && noteInput()) {
       event.preventDefault();
       focusNote();
@@ -230,6 +241,11 @@
     if (event.detail.target !== panel) {
       return;
     }
+    const launchSaved = panel.querySelector('[data-launch-saved]');
+    if (launchSaved) {
+      finishLaunch(launchSaved.dataset.launchSaved);
+      return;
+    }
     const errorField = panel.querySelector('[data-focus]');
     if (errorField && errorField.dataset.focus) {
       focusAndSelect(document.getElementById(errorField.dataset.focus));
@@ -242,6 +258,15 @@
     const invalidNote = note && note.classList.contains('is-invalid') ? note : null;
     focusAndSelect(inputs.find((input) => input.classList.contains('is-invalid')) || invalidNote || inputs[0]);
   });
+
+  // The MES page (mes/views.py) waits for this message before the employee may go on. Any origin:
+  // the message only carries the MES's own reference, and the page checks where it comes from.
+  function finishLaunch(mesReference) {
+    if (window.opener) {
+      window.opener.postMessage({ type: 'misure:saved', mes_reference: mesReference }, '*');
+    }
+    setTimeout(() => window.close(), LAUNCH_CLOSE_DELAY_MS);
+  }
 
   document.body.addEventListener('htmx:beforeRequest', (event) => {
     const source = event.detail.elt;
